@@ -1,0 +1,47 @@
+# Competency Questions
+
+- **CQ-01.** What ingredients, ingredient quantities, process conditions, and ordered process steps are required to synthesize a polymer material with a specified BigSMILES identifier and target mechanical property, such as tensile modulus?
+- **CQ-02.** Which experimental workflows connect a specified polymer matrix to thermal or viscoelastic characterization data files, such as DSC profiles or complex-modulus traces?
+- **CQ-03.** How do temperature, pressure, stirring rate, and other process conditions relate to final molecular mass, crystallinity, or other structural characteristics of a synthesized block copolymer?
+- **CQ-04.** What computational forcefield and building blocks were used for a material, what simulated computational process produced the result, and which resulting properties were derived?
+- **CQ-05.** Which characterization methods provide microstructural image files for a multi-component polymer nanocomposite with defined mass or volume fractions?
+- **CQ-06.** How do additives, their quantities, and their order of addition affect the measured rheological properties of a composite material?
+- **CQ-07.** What material components, identifiers, and exact quantity ratios are associated with an experiment for anionic polymerization or block-copolymer synthesis?
+- **CQ-08.** Which raw molecular-trajectory files match specified algorithms, integration timesteps, thermodynamic ensembles, and other simulation parameters?
+- **CQ-09.** Which citations and references support a property measurement, equipment calibration file, or computational algorithm across published collections?
+- **CQ-10.** Which ingredients and chemical components recur across independent collections and are associated with target electrical conductivity values in multi-phase materials?
+- **CQ-11.** Which processes, data records, citations, funding sources, locations, and materials belong to a given experiment?
+- **CQ-12.** Which experiments belong to a project, and which inventory materials are available to that project?
+- **CQ-13.** Which experiments tested a material under a specified condition and produced a particular property result?
+- **CQ-14.** What source collection or ingestion activity produced the records for an experiment?
+- **CQ-15.** What physical, virtual, or computational processes comprise a workflow, and in what prerequisite/order relationship do they occur?
+- **CQ-16.** What ingredients, quantities, roles, and addition order are used by a process?
+- **CQ-17.** What conditions, equipment, location, and process type apply to a process?
+- **CQ-18.** What material is consumed, transformed, produced, or discarded by a process?
+- **CQ-19.** What software, version, configuration, algorithms, parameters, and input/output data were used by a virtual process?
+- **CQ-20.** What matrix, filler, additive, and particle-surface-treatment components make up a material?
+- **CQ-21.** What stable identifiers, names, descriptions, and chemical representations identify a material or component?
+- **CQ-22.** What mass/volume fractions and component-specific properties characterize a composite?
+- **CQ-23.** Which computational forcefields and building blocks are assigned to a material?
+- **CQ-24.** Which generic, mechanical, viscoelastic, electrical, dielectric, and component properties are asserted for a material, process, or result?
+- **CQ-25.** What numerical value, unit, uncertainty, uncertainty type, and measurement/simulation condition qualify a property assertion?
+- **CQ-26.** Which property is targeted, measured, predicted, or derived by a process or characterization activity?
+- **CQ-27.** Which properties are comparable across records because they share a normalized property type, unit, condition, and material context?
+- **CQ-28.** Which characterization method and equipment produced a result for a particular material or sample?
+- **CQ-29.** What method settings, calibration, and environmental conditions applied to the characterization?
+- **CQ-30.** Which properties and quantities were measured, and which result data/file records contain the output?
+- **CQ-31.** Which microscopy methods and settings produced image data for a material with a specified component composition?
+- **CQ-32.** Which files, formats, locations, and persistent identifiers belong to a data record?
+- **CQ-33.** Which experiment, process, material, result, and citation support a data record?
+- **CQ-34.** Which authors, publications, journals, publishers, and identifiers describe a citation’s academic reference?
+- **CQ-35.** Which source collection, dataset, import activity, or transformation produced an asserted record?
+- **CQ-36.** What are the recorded ingredients, process conditions, and sequences of process nodes required to synthesize a polymer material with a specific BigSMILES identifier and target mechanical properties (e.g., tensile modulus)?
+- **CQ-37.** Which specific experimental workflows or processing methods link a defined polymer matrix to its subsequent thermal and viscoelastic characterization datafiles (e.g., DSC profiles, complex modulus traces)?
+- **CQ-38.** How do the global conditions (e.g., temperature, pressure, stirring rate) specified within a process node correlate to the final structural characteristics (e.g., molecular mass, crystallinity) of a synthesized block copolymer?
+- **CQ-39.** What is the relationship between the computational forcefields (e.g., CHARMM27, OPLS-AA) and building blocks assigned to a material node and the resulting properties derived from simulated computational processes?
+- **CQ-40.** Which characterization methods (e.g., transmission electron microscopy, dynamic light scattering) provide microstructural image datafiles for multi-component polymer nanocomposites with defined mass or volume fractions?
+- **CQ-41.** How do specific additives, quantities, and their order of addition during the experimental procedure influence the measured rheological properties of a composite material?
+- **CQ-42.** What are the constituent material components, identifiers, and exact quantity ratios linked to an experiment node representing an anionic polymerization or block copolymer synthesis?
+- **CQ-43.** Which data nodes contain raw molecular trajectory files (e.g., LAMMPS outputs) matching a specific set of algorithmic parameters, integration time steps, and thermodynamic ensembles?
+- **CQ-44.** How can researchers retrieve all citation and reference nodes linked to a specific property measurement, equipment calibration file, or computational algorithm across multiple published collections?
+- **CQ-45.** Which specific ingredients and chemical components are repeatedly utilized across independent collections to achieve target electrical conductivity values in multi-phase materials?
