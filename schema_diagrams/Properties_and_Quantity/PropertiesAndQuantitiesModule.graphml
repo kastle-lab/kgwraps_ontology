@@ -94,8 +94,8 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="30.0" width="105.62890625" x="5.183058590814085" y="1334.6898862150902"/>
-          <y:Fill color="#FFCC00" transparent="false"/>
-          <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+          <y:Fill color="#CCFFFF" transparent="false"/>
+          <y:BorderStyle color="#000000" raised="false" type="dashed" width="2.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="95.62890625" x="5.0" xml:space="preserve" y="5.93359375">FractureProcess<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
@@ -148,7 +148,7 @@
               <y:Geometry height="30.0" width="100.4814453125" x="816.7692301934283" y="1011.5828074776409"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="89.6640625" x="5.40869140625" xml:space="preserve" y="5.933593749999886">RealPermitivity<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="89.6640625" x="5.40869140625" xml:space="preserve" y="5.93359375">RealPermitivity<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -227,7 +227,7 @@
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
             <y:GroupNode>
-              <y:Geometry height="132.74414062496407" width="235.77880859375" x="96.39433247604154" y="1651.488501622628"/>
+              <y:Geometry height="132.74414062496407" width="235.77880859375" x="104.12124306621479" y="1792.4211188101192"/>
               <y:Fill color="#F5F5F5" transparent="false"/>
               <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
               <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" height="21.666015625" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="235.77880859375" x="0.0" xml:space="preserve" y="0.0">CompressiveCreep</y:NodeLabel>
@@ -254,7 +254,7 @@
         <node id="n10::n0">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="218.29296875" x="108.88017231979154" y="1678.154517247628"/>
+              <y:Geometry height="30.0" width="218.29296875" x="116.60708290996479" y="1819.0871344351192"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="208.29296875" x="5.0" xml:space="preserve" y="5.93359375">CompressiveCreepRuptureStrength<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
@@ -265,7 +265,7 @@
         <node id="n10::n1">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="218.29296875" x="108.88017231979154" y="1749.2326422475921"/>
+              <y:Geometry height="30.0" width="218.29296875" x="116.60708290996479" y="1890.1652594350833"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="146.166015625" x="36.0634765625" xml:space="preserve" y="5.93359375">CompressiveCreepStrain<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
@@ -276,7 +276,7 @@
         <node id="n10::n2">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="218.29296875" x="108.88017231979154" y="1713.6935797476099"/>
+              <y:Geometry height="30.0" width="218.29296875" x="116.60708290996479" y="1854.626196935101"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="187.826171875" x="15.2333984375" xml:space="preserve" y="5.93359375">CompressiveCreepRuptureTime<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
@@ -390,7 +390,7 @@
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
             <y:GroupNode>
-              <y:Geometry height="132.4785156237067" width="200.068359375" x="-116.18818705520846" y="1651.488501622628"/>
+              <y:Geometry height="132.4785156237067" width="200.068359375" x="-104.2791475587851" y="1792.4211188101192"/>
               <y:Fill color="#F5F5F5" transparent="false"/>
               <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
               <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" height="21.666015625" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="200.068359375" x="0.0" xml:space="preserve" y="0.0">FlexuralCreep</y:NodeLabel>
@@ -417,7 +417,7 @@
         <node id="n12::n0">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="190.068359375" x="-111.18818705520846" y="1748.9670172463348"/>
+              <y:Geometry height="30.0" width="190.068359375" x="-99.2791475587851" y="1889.899634433826"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="164.060546875" x="13.00390625" xml:space="preserve" y="5.93359375">FlexuralCreepRuptureStrain<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
@@ -428,7 +428,7 @@
         <node id="n12::n1">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="190.068359375" x="-111.18818705520846" y="1678.154517247628"/>
+              <y:Geometry height="30.0" width="190.068359375" x="-99.2791475587851" y="1819.0871344351192"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="180.068359375" x="5.0" xml:space="preserve" y="5.93359375">FlexuralCreepRuptureStrength<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
@@ -439,7 +439,7 @@
         <node id="n12::n2">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="190.068359375" x="-111.18818705520846" y="1713.5607672469814"/>
+              <y:Geometry height="30.0" width="190.068359375" x="-99.2791475587851" y="1854.4933844344725"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="159.6015625" x="15.2333984375" xml:space="preserve" y="5.93359375">FlexuralCreepRuptureTime<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
@@ -484,12 +484,11 @@
     </node>
     <node id="n16" yfiles.foldertype="group">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5"/>
       <data key="d6">
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
             <y:GroupNode>
-              <y:Geometry height="64.0" width="504.8840114212368" x="-167.71087035144524" y="1572.488501622628"/>
+              <y:Geometry height="211.9003906243538" width="504.8840114212368" x="-167.71087035144524" y="1572.488501622628"/>
               <y:Fill color="#F5F5F5" transparent="false"/>
               <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
               <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="504.8840114212368" x="0.0" y="0.0"/>
@@ -546,11 +545,76 @@
             </y:ShapeNode>
           </data>
         </node>
+        <node id="n16::n3" yfiles.foldertype="group">
+          <data key="d4" xml:space="preserve"/>
+          <data key="d6">
+            <y:ProxyAutoBoundsNode>
+              <y:Realizers active="0">
+                <y:GroupNode>
+                  <y:Geometry height="134.99414062500045" width="135.8203125" x="-145.22503050769524" y="1634.3947516219814"/>
+                  <y:Fill color="#F5F5F5" transparent="false"/>
+                  <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
+                  <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" height="21.666015625" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="135.8203125" x="0.0" xml:space="preserve" y="0.0">Shear</y:NodeLabel>
+                  <y:Shape type="roundrectangle"/>
+                  <y:State closed="false" closedHeight="50.0" closedWidth="50.0" innerGraphDisplayEnabled="false"/>
+                  <y:NodeBounds considerNodeLabelSize="true"/>
+                  <y:Insets bottom="5" bottomF="5.0" left="5" leftF="5.0" right="5" rightF="5.0" top="5" topF="5.0"/>
+                  <y:BorderInsets bottom="0" bottomF="0.0" left="0" leftF="0.0" right="0" rightF="0.0" top="0" topF="0.0"/>
+                </y:GroupNode>
+                <y:GroupNode>
+                  <y:Geometry height="50.0" width="65.0" x="381.0" y="197.666015625"/>
+                  <y:Fill color="#F5F5F5" transparent="false"/>
+                  <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
+                  <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" height="21.666015625" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="65.0" x="0.0" xml:space="preserve" y="0.0">Shear</y:NodeLabel>
+                  <y:Shape type="roundrectangle"/>
+                  <y:State closed="true" closedHeight="50.0" closedWidth="65.0" innerGraphDisplayEnabled="false"/>
+                  <y:NodeBounds considerNodeLabelSize="true"/>
+                  <y:Insets bottom="5" bottomF="5.0" left="5" leftF="5.0" right="5" rightF="5.0" top="5" topF="5.0"/>
+                  <y:BorderInsets bottom="0" bottomF="0.0" left="0" leftF="0.0" right="0" rightF="0.0" top="0" topF="0.0"/>
+                </y:GroupNode>
+              </y:Realizers>
+            </y:ProxyAutoBoundsNode>
+          </data>
+          <graph edgedefault="directed" id="n16::n3:">
+            <node id="n16::n3::n0">
+              <data key="d6">
+                <y:ShapeNode>
+                  <y:Geometry height="30.0" width="125.8203125" x="-140.22503050769524" y="1697.7248297469816"/>
+                  <y:Fill color="#FFCC00" transparent="false"/>
+                  <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="115.8203125" x="5.0" xml:space="preserve" y="5.93359375">ShearStressAtBreak<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+                  <y:Shape type="roundrectangle"/>
+                </y:ShapeNode>
+              </data>
+            </node>
+            <node id="n16::n3::n1">
+              <data key="d6">
+                <y:ShapeNode>
+                  <y:Geometry height="30.0" width="125.8203125" x="-140.22503050769524" y="1734.3888922469819"/>
+                  <y:Fill color="#FFCC00" transparent="false"/>
+                  <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="112.333984375" x="6.7431640625" xml:space="preserve" y="5.93359375">ShearStressAtYield<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+                  <y:Shape type="roundrectangle"/>
+                </y:ShapeNode>
+              </data>
+            </node>
+            <node id="n16::n3::n2">
+              <data key="d6">
+                <y:ShapeNode>
+                  <y:Geometry height="30.0" width="124.349609375" x="-140.22503050769524" y="1661.0607672469814"/>
+                  <y:Fill color="#FFCC00" transparent="false"/>
+                  <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="85.873046875" x="19.23828125" xml:space="preserve" y="5.93359375">ShearModulus<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+                  <y:Shape type="roundrectangle"/>
+                </y:ShapeNode>
+              </data>
+            </node>
+          </graph>
+        </node>
       </graph>
     </node>
     <node id="n17" yfiles.foldertype="group">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5"/>
       <data key="d6">
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
@@ -582,10 +646,10 @@
         <node id="n17::n0">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="30.0" width="130.771484375" x="368.23208290996473" y="1606.3937750594814"/>
+              <y:Geometry height="30.0" width="129.9453125" x="368.64516884746473" y="1606.3937750594814"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="120.771484375" x="5.0" xml:space="preserve" y="5.93359375">ViscoelasticProperty<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="119.9453125" x="5.0" xml:space="preserve" y="5.93359375">RheologicalProperty<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -659,7 +723,7 @@
                   <y:Geometry height="30.0" width="140.08789062499994" x="373.2320829099647" y="1776.7238531844816"/>
                   <y:Fill color="#FFCC00" transparent="false"/>
                   <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="114.103515625" x="12.992187499999943" xml:space="preserve" y="5.93359375">FlexuralToughness<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="114.103515625" x="12.9921875" xml:space="preserve" y="5.93359375">FlexuralToughness<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
                   <y:Shape type="roundrectangle"/>
                 </y:ShapeNode>
               </data>
@@ -846,72 +910,6 @@
             <y:ProxyAutoBoundsNode>
               <y:Realizers active="0">
                 <y:GroupNode>
-                  <y:Geometry height="134.99414062500045" width="135.8203125" x="690.0246012871783" y="1465.768775059478"/>
-                  <y:Fill color="#F5F5F5" transparent="false"/>
-                  <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
-                  <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" height="21.666015625" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="135.8203125" x="0.0" xml:space="preserve" y="0.0">Shear</y:NodeLabel>
-                  <y:Shape type="roundrectangle"/>
-                  <y:State closed="false" closedHeight="50.0" closedWidth="50.0" innerGraphDisplayEnabled="false"/>
-                  <y:NodeBounds considerNodeLabelSize="true"/>
-                  <y:Insets bottom="5" bottomF="5.0" left="5" leftF="5.0" right="5" rightF="5.0" top="5" topF="5.0"/>
-                  <y:BorderInsets bottom="0" bottomF="0.0" left="0" leftF="0.0" right="0" rightF="0.0" top="0" topF="0.0"/>
-                </y:GroupNode>
-                <y:GroupNode>
-                  <y:Geometry height="50.0" width="65.0" x="381.0" y="197.666015625"/>
-                  <y:Fill color="#F5F5F5" transparent="false"/>
-                  <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
-                  <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#EBEBEB" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="plain" hasLineColor="false" height="21.666015625" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="65.0" x="0.0" xml:space="preserve" y="0.0">Shear</y:NodeLabel>
-                  <y:Shape type="roundrectangle"/>
-                  <y:State closed="true" closedHeight="50.0" closedWidth="65.0" innerGraphDisplayEnabled="false"/>
-                  <y:NodeBounds considerNodeLabelSize="true"/>
-                  <y:Insets bottom="5" bottomF="5.0" left="5" leftF="5.0" right="5" rightF="5.0" top="5" topF="5.0"/>
-                  <y:BorderInsets bottom="0" bottomF="0.0" left="0" leftF="0.0" right="0" rightF="0.0" top="0" topF="0.0"/>
-                </y:GroupNode>
-              </y:Realizers>
-            </y:ProxyAutoBoundsNode>
-          </data>
-          <graph edgedefault="directed" id="n17::n5:">
-            <node id="n17::n5::n0">
-              <data key="d6">
-                <y:ShapeNode>
-                  <y:Geometry height="30.0" width="125.8203125" x="695.0246012871783" y="1529.0988531844782"/>
-                  <y:Fill color="#FFCC00" transparent="false"/>
-                  <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="115.8203125" x="5.0" xml:space="preserve" y="5.93359375">ShearStressAtBreak<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
-                  <y:Shape type="roundrectangle"/>
-                </y:ShapeNode>
-              </data>
-            </node>
-            <node id="n17::n5::n1">
-              <data key="d6">
-                <y:ShapeNode>
-                  <y:Geometry height="30.0" width="125.8203125" x="695.0246012871783" y="1565.7629156844785"/>
-                  <y:Fill color="#FFCC00" transparent="false"/>
-                  <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="112.333984375" x="6.7431640625" xml:space="preserve" y="5.93359375">ShearStressAtYield<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
-                  <y:Shape type="roundrectangle"/>
-                </y:ShapeNode>
-              </data>
-            </node>
-            <node id="n17::n5::n2">
-              <data key="d6">
-                <y:ShapeNode>
-                  <y:Geometry height="30.0" width="124.349609375" x="695.0246012871783" y="1492.434790684478"/>
-                  <y:Fill color="#FFCC00" transparent="false"/>
-                  <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-                  <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="85.873046875" x="19.23828125" xml:space="preserve" y="5.93359375">ShearModulus<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
-                  <y:Shape type="roundrectangle"/>
-                </y:ShapeNode>
-              </data>
-            </node>
-          </graph>
-        </node>
-        <node id="n17::n6" yfiles.foldertype="group">
-          <data key="d4" xml:space="preserve"/>
-          <data key="d6">
-            <y:ProxyAutoBoundsNode>
-              <y:Realizers active="0">
-                <y:GroupNode>
                   <y:Geometry height="204.29101562500387" width="298.5093152522136" x="527.3355985349647" y="1607.4328375594778"/>
                   <y:Fill color="#F5F5F5" transparent="false"/>
                   <y:BorderStyle color="#000000" type="dashed" width="1.0"/>
@@ -935,8 +933,8 @@
               </y:Realizers>
             </y:ProxyAutoBoundsNode>
           </data>
-          <graph edgedefault="directed" id="n17::n6:">
-            <node id="n17::n6::n0">
+          <graph edgedefault="directed" id="n17::n5:">
+            <node id="n17::n5::n0">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="146.3515625" x="674.4933512871783" y="1669.7551031844791"/>
@@ -947,7 +945,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n1">
+            <node id="n17::n5::n1">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="144.880859375" x="674.4933512871783" y="1776.7238531844816"/>
@@ -958,7 +956,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n2">
+            <node id="n17::n5::n2">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="134.984375" x="532.3355985349647" y="1705.4113531844798"/>
@@ -969,7 +967,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n3">
+            <node id="n17::n5::n3">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="134.984375" x="532.3355985349647" y="1634.0988531844778"/>
@@ -980,7 +978,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n4">
+            <node id="n17::n5::n4">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="146.1875" x="674.6574137871783" y="1741.0676031844807"/>
@@ -991,7 +989,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n5">
+            <node id="n17::n5::n5">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="133.8828125" x="532.3355985349647" y="1741.0676031844807"/>
@@ -1002,7 +1000,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n6">
+            <node id="n17::n5::n6">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="146.1875" x="674.6574137871783" y="1705.4113531844798"/>
@@ -1013,7 +1011,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n7">
+            <node id="n17::n5::n7">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="135.1484375" x="532.3355985349647" y="1669.755103184479"/>
@@ -1024,7 +1022,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n8">
+            <node id="n17::n5::n8">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="135.1484375" x="532.3355985349647" y="1776.7238531844816"/>
@@ -1035,7 +1033,7 @@
                 </y:ShapeNode>
               </data>
             </node>
-            <node id="n17::n6::n9">
+            <node id="n17::n5::n9">
               <data key="d6">
                 <y:ShapeNode>
                   <y:Geometry height="30.0" width="147.248046875" x="673.5968669121783" y="1634.0988531844782"/>
@@ -1048,7 +1046,7 @@
             </node>
           </graph>
         </node>
-        <node id="n17::n7">
+        <node id="n17::n6">
           <data key="d6">
             <y:ShapeNode>
               <y:Geometry height="30.0" width="130.771484375" x="368.23208290996473" y="1454.3908453719964"/>
@@ -1059,7 +1057,7 @@
             </y:ShapeNode>
           </data>
         </node>
-        <node id="n17::n8">
+        <node id="n17::n7">
           <data key="d6">
             <y:ShapeNode>
               <y:Geometry height="30.0" width="130.771484375" x="368.23208290996473" y="1492.434790684478"/>
@@ -1070,7 +1068,7 @@
             </y:ShapeNode>
           </data>
         </node>
-        <node id="n17::n9">
+        <node id="n17::n8">
           <data key="d6">
             <y:ShapeNode>
               <y:Geometry height="30.0" width="130.771484375" x="368.23208290996473" y="1530.7078386424073"/>
@@ -1085,7 +1083,6 @@
     </node>
     <node id="n18" yfiles.foldertype="group">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5"/>
       <data key="d6">
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
@@ -1118,8 +1115,8 @@
           <data key="d6">
             <y:ShapeNode>
               <y:Geometry height="30.0" width="199.8476562500001" x="8.192938242304763" y="1480.6581452993353"/>
-              <y:Fill color="#FFCC00" transparent="false"/>
-              <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+              <y:Fill color="#CCFFFF" transparent="false"/>
+              <y:BorderStyle color="#000000" raised="false" type="dashed" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="189.84765625" x="5.000000000000057" xml:space="preserve" y="5.93359375">EssentialWorkOfFractureProcess<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
@@ -1129,8 +1126,8 @@
           <data key="d6">
             <y:ShapeNode>
               <y:Geometry height="30.0" width="200.71484375000006" x="8.192938242304763" y="1516.488501622628"/>
-              <y:Fill color="#FFCC00" transparent="false"/>
-              <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+              <y:Fill color="#CCFFFF" transparent="false"/>
+              <y:BorderStyle color="#000000" raised="false" type="dashed" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="121.75" x="39.48242187500003" xml:space="preserve" y="5.93359375">PlasticElasticProcess<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
@@ -1140,8 +1137,8 @@
           <data key="d6">
             <y:ShapeNode>
               <y:Geometry height="30.0" width="200.71484375000006" x="8.192938242304763" y="1444.8277889760425"/>
-              <y:Fill color="#FFCC00" transparent="false"/>
-              <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
+              <y:Fill color="#CCFFFF" transparent="false"/>
+              <y:BorderStyle color="#000000" raised="false" type="dashed" width="2.0"/>
               <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="120.337890625" x="40.18847656250003" xml:space="preserve" y="5.93359375">LinearElasticProcess<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
@@ -1151,7 +1148,6 @@
     </node>
     <node id="n19" yfiles.foldertype="group">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5"/>
       <data key="d6">
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
@@ -1327,7 +1323,6 @@
     </node>
     <node id="n20" yfiles.foldertype="group">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5"/>
       <data key="d6">
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
@@ -1395,7 +1390,7 @@
               <y:Geometry height="30.0" width="130.689453125" x="468.6281571120465" y="1263.4230772041199"/>
               <y:Fill color="#FFCC00" transparent="false"/>
               <y:BorderStyle color="#000000" raised="false" type="line" width="2.0"/>
-              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="120.689453125" x="5.0" xml:space="preserve" y="5.93359375">ComponentProperty<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+              <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="120.689453125" x="4.999999999999943" xml:space="preserve" y="5.93359375">ComponentProperty<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
               <y:Shape type="roundrectangle"/>
             </y:ShapeNode>
           </data>
@@ -1404,7 +1399,6 @@
     </node>
     <node id="n21" yfiles.foldertype="group">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5"/>
       <data key="d6">
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
@@ -1531,7 +1525,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e6" source="n18::n2" target="n17::n7">
+    <edge id="e6" source="n18::n2" target="n17::n6">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="100.33188938251763" sy="-6.075651987616766" tx="0.0" ty="0.0"/>
@@ -1542,7 +1536,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e7" source="n18::n2" target="n17::n8">
+    <edge id="e7" source="n18::n2" target="n17::n7">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="100.33045359843874" sy="10.829029327559056" tx="0.0" ty="0.0"/>
@@ -1553,7 +1547,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e8" source="n18::n1" target="n17::n9">
+    <edge id="e8" source="n18::n1" target="n17::n8">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="-40.78236120012095" sy="15.005465115316383" tx="-65.37302438377958" ty="0.0"/>
@@ -1564,7 +1558,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e9" source="n18::n1" target="n17::n8">
+    <edge id="e9" source="n18::n1" target="n17::n7">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="100.40921404691984" sy="0.0" tx="-65.37308915418573" ty="8.727711542089082"/>
@@ -1585,17 +1579,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e11" source="n3" target="n13">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="white_delta"/>
-          <y:BendStyle smoothed="true"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e12" source="n1" target="n4">
+    <edge id="e11" source="n1" target="n4">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -1606,7 +1590,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e13" source="n1" target="n20::n0">
+    <edge id="e12" source="n1" target="n20::n0">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="-0.95848752128353" ty="1.8431423805736813"/>
@@ -1617,7 +1601,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e14" source="n13" target="n1">
+    <edge id="e13" source="n13" target="n1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -1628,7 +1612,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e15" source="n5" target="n19::n6">
+    <edge id="e14" source="n5" target="n19::n6">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="7.32568359375" sy="66.58451412005502" tx="0.0" ty="0.0"/>
@@ -1638,7 +1622,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e16" source="n19" target="n20::n2">
+    <edge id="e15" source="n19" target="n20::n2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="-186.26613371863073" sy="75.3330078125" tx="0.0" ty="0.0"/>
@@ -1648,7 +1632,7 @@
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e17" source="n6" target="n7">
+    <edge id="e16" source="n6" target="n7">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -1660,7 +1644,7 @@ hasUncertainityValue<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="fa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e18" source="n6" target="n8">
+    <edge id="e17" source="n6" target="n8">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -1671,7 +1655,7 @@ hasUncertainityValue<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="fa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e19" source="n6" target="n9">
+    <edge id="e18" source="n6" target="n9">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -1682,7 +1666,7 @@ hasUncertainityValue<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="fa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e20" source="n17" target="n20::n1">
+    <edge id="e19" source="n17" target="n20::n1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="-205.00869421709672" sy="-195.63493748727456" tx="0.0" ty="0.0"/>
@@ -1692,7 +1676,7 @@ hasUncertainityValue<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="fa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e21" source="n11" target="n16::n0">
+    <edge id="e20" source="n11" target="n16::n0">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="98.07084960148399" sy="-58.73925781185335" tx="0.0" ty="0.0"/>
@@ -1702,37 +1686,37 @@ hasUncertainityValue<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="fa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e22" source="n16" target="n17::n0">
+    <edge id="e21" source="n16" target="n17::n0">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="248.71370511837728" sy="16.882394417603564" tx="0.0" ty="0.0"/>
+          <y:Path sx="252.43190909443405" sy="-57.04492187532355" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="white_delta"/>
           <y:BendStyle smoothed="true"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e23" source="n10" target="n16::n2">
+    <edge id="e22" source="n10" target="n16::n2">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="22.098388671875" sy="-66.38394110862737" tx="0.0" ty="0.0"/>
+          <y:Path sx="14.371478081701753" sy="-66.4059412736533" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="white_delta"/>
           <y:BendStyle smoothed="true"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e24" source="n12" target="n16::n1">
+    <edge id="e23" source="n12" target="n16::n1">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="88.51149639126322" sy="-66.21888517004368" tx="0.0" ty="0.0"/>
+          <y:Path sx="76.60245689483986" sy="-66.22181540182532" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="white_delta"/>
           <y:BendStyle smoothed="true"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e25" source="n14" target="n6">
+    <edge id="e24" source="n14" target="n6">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -1743,18 +1727,18 @@ hasUncertainityValue<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="fa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e26" source="n0" target="n13">
+    <edge id="e25" source="n13" target="n0">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="73.01171875" x="-75.21412185368573" xml:space="preserve" y="23.83701995170827">hasProperty<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="0.0" distance="30.0" distanceToCenter="true" position="center" ratio="0.24245725128802198" segment="-1"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" height="18.1328125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="73.01171875" x="44.47310281744427" xml:space="preserve" y="-77.90149231760802">hasProperty<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="0.0" distance="30.0" distanceToCenter="true" position="center" ratio="0.7047164328642033" segment="-1"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="true"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e27" source="n15" target="n0">
+    <edge id="e26" source="n15" target="n0">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
