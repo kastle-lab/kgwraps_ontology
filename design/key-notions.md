@@ -1,6 +1,6 @@
 # Key Notions
 
-This record follows the MOMo key-notion format: every distinct, non-datatype class label in the schema diagrams is one key notion. A notion shown in multiple diagrams is documented once; its diagram locations are recorded in the rationale. The class spellings below intentionally match the GraphML sources exactly.
+A notion shown in multiple modules is documented once; its module locations are recorded in the rationale.
 
 `xsd:*` datatypes and `rdfs:Literal` are excluded because they are external datatypes, not PolyMoDO classes. ‘Candidate’ marks a pattern comparison to be validated in the pattern-selection and OWL-axiomatization steps; it is not a claim of formal reuse.
 
