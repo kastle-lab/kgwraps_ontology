@@ -1,12 +1,12 @@
-# KGWRAPS Ontology Modules
+# PolyMoDO Ontology Modules
 
-This directory contains the six current visual modules for the single, composed KGWRAPS ontology. E
+This directory contains the six current visual modules for the single, composed PolyMoDO ontology.
 
 | Module | Artifacts | Scope |
 | --- | --- | --- |
-| Research Activity | [GraphML](Research_Activity/ResearchActivityModule.graphml) · [PNG](Research_Activity/ResearchActivityModule.png) | Experiments, projects, funding, locations, and inventory. |
-| Process | [GraphML](Process/ProcessModule.graphml) · [PNG](Process/ProcessModule.png) | Physical, virtual, and computational processes; ingredients, conditions, sequencing, software, and configurations. |
-| Materials | [GraphML](Materials/MaterialsModule.graphml) · [PNG](Materials/MaterialsModule.png) | Materials, matrices, fillers, particle surface treatments, identifiers, components, and computation forcefields. |
-| Properties and Quantities | [GraphML](Properties_and_Quantity/PropertiesAndQuantitiesModule.graphml) · [PNG](Properties_and_Quantity/PropertiesAndQuantitiesModule.png) | Generic, component, mechanical, viscoelastic, electrical, and dielectric properties, plus quantities and uncertainty. |
-| Measurement | [GraphML](Measurement/MeasurementModule.graphml) · [PNG](Measurement/MeasurementModule.png) | Characterization methods, microscopy, equipment, result data, and method settings. |
-| Provenance | [GraphML](Material_Provenance/ProvenanceModule.graphml) · [PNG](Material_Provenance/ProvenanceModule.png) | Data, files, formats, citations, references, authors, journals, and publishers. |
+| Research Activity | [GraphML](Research_Activity/ResearchActivityModule.graphml) · [PDF](Research_Activity/ResearchActivityModule.pdf) | Experiments, projects, funding, locations, inventory, and participants. |
+| Process | [GraphML](Process/ProcessModule.graphml) · [PDF](Process/ProcessModule.pdf) | Physical, virtual, and computational processes; ingredients, conditions, sequencing, software, and configurations. |
+| Material | [GraphML](Materials/MaterialsModule.graphml) · [PDF](Materials/MaterialsModule.pdf) | Materials, matrices, fillers, particle-surface treatments, identifiers, components, and computational force fields. |
+| Property | [GraphML](Property/Property.graphml) · [PDF](Property/Property.pdf) | Generic, component, mechanical, viscoelastic, electrical, and dielectric properties; quantities; and uncertainty. |
+| Measurement | [GraphML](Measurement/MeasurementModule.graphml) · [PDF](Measurement/MeasurementModule.pdf) | Characterization methods, microscopy, equipment, result data, and method settings. |
+| Provenance | [GraphML](Material_Provenance/ProvenanceModule.graphml) · [PDF](Material_Provenance/ProvenanceModule.pdf) | Data, files, formats, citations, references, authors, journals, and publishers. |
