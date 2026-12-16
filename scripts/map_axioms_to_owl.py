@@ -12,14 +12,13 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 
 DEFAULT_PREFIXES = {
-    "": "https://kastle-lab.org/aplo/lod/ontology#",
+    "": "https://kastle-lab.org/polymodo/lod/ontology#",
     "owl": str(OWL),
     "rdf": str(RDF),
     "rdfs": str(RDFS),
     "xsd": str(XSD),
     "dcterms": "http://purl.org/dc/terms/",
-    "aplo-ont": "https://kastle-lab.org/aplo/lod/ontology#",
-    "currkg": "https://kastle-lab.org/currkg/lod/ontology#",
+    "polymodo-ont": "https://kastle-lab.org/polymodo/lod/ontology#",
 }
 
 DATATYPE_PREFIXES = {"xsd", "rdf", "rdfs"}
