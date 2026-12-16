@@ -1610,7 +1610,7 @@
 
 - **Weibull Plot**
   - <u><b>Rationale</b></u>: Needed to represent a visual result produced by Weibull analysis.
-  - <u>**Working `definition`**</u>: A Weibull plot is a graphical representation used to inspect or communicate a Weibull distribution or fitted reliability model.
+  - <u>**Working `definition`**</u>: A Weibull plot is data representing a graphical view used to inspect or communicate a Weibull distribution or fitted reliability model.
   - <u>**Connected Pattern**</u>: To be documented during pattern selection.
   - <u>**Source Dataset(s)**</u>: NanoMine
 
