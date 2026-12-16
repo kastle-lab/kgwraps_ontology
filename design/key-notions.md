@@ -1424,3 +1424,139 @@
 
 ---
 
+- **Additive Component Composition Volume Fraction**
+  - <u><b>Rationale</b></u>: Needed to represent the volumetric contribution of an additive within a material formulation.
+  - <u>**Working `definition`**</u>: Additive component composition volume fraction is the fraction of a material component's volume attributable to an additive.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Additive Component Composition Weight Fraction**
+  - <u><b>Rationale</b></u>: Needed to represent the mass contribution of an additive within a material formulation.
+  - <u>**Working `definition`**</u>: Additive component composition weight fraction is the fraction of a material component's mass attributable to an additive.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Additive Property**
+  - <u><b>Rationale</b></u>: Needed to distinguish characteristics of an additive from properties of the overall material or other component kinds.
+  - <u>**Working `definition`**</u>: An additive property is a component property that characterizes an additive used in a material formulation.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Component Composition Volume Fraction**
+  - <u><b>Rationale</b></u>: Needed to represent composition consistently across matrix, filler, particle-surface-treatment, and additive components.
+  - <u>**Working `definition`**</u>: Component composition volume fraction is the fraction of a material's volume represented by a specified material component.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Component Composition Weight Fraction**
+  - <u><b>Rationale</b></u>: Needed to represent composition consistently across matrix, filler, particle-surface-treatment, and additive components.
+  - <u>**Working `definition`**</u>: Component composition weight fraction is the fraction of a material's mass represented by a specified material component.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Compressive Property**
+  - <u><b>Rationale</b></u>: Needed to group properties measured under compressive loading.
+  - <u>**Working `definition`**</u>: A compressive property is a mechanical property that characterizes material behavior under compression.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Dielectric Property**
+  - <u><b>Rationale</b></u>: Needed to group electrical properties describing dielectric response.
+  - <u>**Working `definition`**</u>: A dielectric property is an electrical property that characterizes a material's polarization, permittivity, dielectric loss, or breakdown behavior.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Flexural Property**
+  - <u><b>Rationale</b></u>: Needed to group properties measured under bending or flexural loading.
+  - <u>**Working `definition`**</u>: A flexural property is a mechanical property that characterizes material behavior under bending.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Impact Property**
+  - <u><b>Rationale</b></u>: Needed to group properties measured under impact loading.
+  - <u>**Working `definition`**</u>: An impact property is a mechanical property that characterizes a material's response to impact or sudden loading.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Material Component**
+  - <u><b>Rationale</b></u>: Needed to represent matrix, filler, additive, and particle-surface-treatment entities through a shared material-composition abstraction.
+  - <u>**Working `definition`**</u>: A material component is a constituent of a material formulation, such as a matrix, filler, additive, or particle-surface treatment.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Matrix Additive**
+  - <u><b>Rationale</b></u>: Needed to distinguish additives associated specifically with a matrix component.
+  - <u>**Working `definition`**</u>: A matrix additive is an additive associated with the matrix portion of a material formulation.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Pressure**
+  - <u><b>Rationale</b></u>: Needed to represent a condition that can qualify a property or process observation.
+  - <u>**Working `definition`**</u>: Pressure is a condition describing force per unit area under which a process occurs or a property is measured.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Shear Property**
+  - <u><b>Rationale</b></u>: Needed to group properties measured under shearing deformation or loading.
+  - <u>**Working `definition`**</u>: A shear property is a mechanical property that characterizes a material's response to shear stress or strain.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Temperature**
+  - <u><b>Rationale</b></u>: Needed to represent a condition that can qualify a property or process observation.
+  - <u>**Working `definition`**</u>: Temperature is a thermal condition under which a process occurs or a property is measured.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: CRIPT; NanoMine
+
+---
+
+- **Tensile Property**
+  - <u><b>Rationale</b></u>: Needed to group properties measured under tensile loading.
+  - <u>**Working `definition`**</u>: A tensile property is a mechanical property that characterizes material behavior under tension.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Thermal Property**
+  - <u><b>Rationale</b></u>: Needed to group properties that characterize thermal behavior.
+  - <u>**Working `definition`**</u>: A thermal property is a property that characterizes a material's response to temperature, heat transfer, or thermal energy.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Volumetric Property**
+  - <u><b>Rationale</b></u>: Needed to group properties that characterize volume or volume change.
+  - <u>**Working `definition`**</u>: A volumetric property is a property that characterizes a material's volume, volume fraction, or volume response.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
