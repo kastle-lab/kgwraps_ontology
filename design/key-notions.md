@@ -1416,9 +1416,9 @@
 
 ---
 
-- **Xray Photonelectron Spectroscopy**
+- **Xray Photoelectron Spectroscopy**
   - <u><b>Rationale</b></u>: Needed to distinguish this concept from related PolyMoDO notions in machine-readable polymer research records.
-  - <u>**Working `definition`**</u>: XrayPhotonelectronSpectroscopy is the PolyMoDO label for X-ray photoelectron spectroscopy, a surface-sensitive method that measures the kinetic energy of emitted photoelectrons.
+  - <u>**Working `definition`**</u>: XrayPhotoelectronSpectroscopy is the PolyMoDO label for X-ray photoelectron spectroscopy, a surface-sensitive method that measures the kinetic energy of emitted photoelectrons.
   - <u>**Connected Pattern**</u>: [Observation](https://github.com/kastle-lab/modular-ontology-design-library/tree/master/modl/observation) (candidate)
   -  <u>**Source Dataset(s)**</u>: NanoMine
 
@@ -1587,6 +1587,30 @@
 - **Weibull Analysis**
   - <u><b>Rationale</b></u>: Needed to represent computational analysis based on a Weibull distribution.
   - <u>**Working `definition`**</u>: Weibull analysis is a computational process that fits, estimates, or interprets a Weibull distribution for material data or reliability analysis.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Thermochemical Process**
+  - <u><b>Rationale</b></u>: Needed to represent characterization processes based on thermal or calorimetric response.
+  - <u>**Working `definition`**</u>: A thermochemical process is a characterization process that measures or analyzes thermal, calorimetric, or thermochemical behavior.
+  - <u>**Connected Pattern**</u>: [Observation](https://github.com/kastle-lab/modular-ontology-design-library/tree/master/modl/observation) (candidate)
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Weibull Parameter**
+  - <u><b>Rationale</b></u>: Needed to represent a parameter produced or used by Weibull analysis.
+  - <u>**Working `definition`**</u>: A Weibull parameter is a property estimated or used by a Weibull analysis, such as a shape or scale parameter.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Weibull Plot**
+  - <u><b>Rationale</b></u>: Needed to represent a visual result produced by Weibull analysis.
+  - <u>**Working `definition`**</u>: A Weibull plot is a graphical representation used to inspect or communicate a Weibull distribution or fitted reliability model.
   - <u>**Connected Pattern**</u>: To be documented during pattern selection.
   - <u>**Source Dataset(s)**</u>: NanoMine
 
