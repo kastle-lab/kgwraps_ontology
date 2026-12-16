@@ -1560,3 +1560,35 @@
 
 ---
 
+- **Characterization Process**
+  - <u><b>Rationale</b></u>: Needed to distinguish material-characterization activities from other physical processes.
+  - <u>**Working `definition`**</u>: A characterization process is a physical process performed to determine, measure, or assess one or more material properties.
+  - <u>**Connected Pattern**</u>: [Observation](https://github.com/kastle-lab/modular-ontology-design-library/tree/master/modl/observation) (candidate)
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **First Process**
+  - <u><b>Rationale</b></u>: Needed to identify the initial process in an ordered process sequence.
+  - <u>**Working `definition`**</u>: A first process is a process that has no preceding process within a specified process sequence.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Last Process**
+  - <u><b>Rationale</b></u>: Needed to identify the terminal process in an ordered process sequence.
+  - <u>**Working `definition`**</u>: A last process is a process that has no succeeding process within a specified process sequence.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
+- **Weibull Analysis**
+  - <u><b>Rationale</b></u>: Needed to represent computational analysis based on a Weibull distribution.
+  - <u>**Working `definition`**</u>: Weibull analysis is a computational process that fits, estimates, or interprets a Weibull distribution for material data or reliability analysis.
+  - <u>**Connected Pattern**</u>: To be documented during pattern selection.
+  - <u>**Source Dataset(s)**</u>: NanoMine
+
+---
+
