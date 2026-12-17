@@ -1,0 +1,26 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix : <> .
+<https://kastle-lab.org/polymodo/lod/ontology/1.0.0> a prov:Entity;
+	 dc:title "PolyMoDO: A Modular, Multi-Level Domain Ontology for Polymer Science Research";
+	 prov:wasAttributedTo <https://orcid.org/0009-0000-1735-2377>;
+	 dc:creator <https://orcid.org/0009-0000-1735-2377>;
+	 prov:wasAttributedTo <https://orcid.org/0009-0000-2287-1198>;
+	 dc:creator <https://orcid.org/0009-0000-2287-1198>;
+	 prov:wasAttributedTo <https://orcid.org/0000-0001-7987-4058>;
+	 dc:creator <https://orcid.org/0000-0001-7987-4058>;
+	 prov:wasAttributedTo <https://orcid.org/0000-0003-4283-8701>;
+	 dc:creator <https://orcid.org/0000-0003-4283-8701>;
+	 prov:wasAttributedTo <https://orcid.org/0009-0000-1735-2377>;
+	 dc:contributor <https://orcid.org/0009-0000-1735-2377>;
+	 prov:wasAttributedTo <https://orcid.org/0009-0000-2287-1198>;
+	 dc:contributor <https://orcid.org/0009-0000-2287-1198>;
+	 prov:wasAttributedTo <https://orcid.org/0000-0001-7987-4058>;
+	 dc:contributor <https://orcid.org/0000-0001-7987-4058>;
+	 prov:wasAttributedTo <https://orcid.org/0000-0003-4283-8701>;
+	 dc:contributor <https://orcid.org/0000-0003-4283-8701>;
+	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
+	 prov:specializationOf <https://kastle-lab.org/polymodo/lod/ontology#>;
+	 prov:wasGeneratedAt "2026-12-10";
+.
