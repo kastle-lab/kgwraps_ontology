@@ -1,0 +1,7 @@
+{
+  "exit": 0,
+  "status": "pass",
+  "output": "hermit.owl",
+  "tool": "hermit",
+  "source_sha256": "722a9b0c59c26d90bd9158bc74103bf5ba0b7b79b906a5d15562601b0b9ec9e1"
+}
