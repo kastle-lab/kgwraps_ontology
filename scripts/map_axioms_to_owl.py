@@ -244,6 +244,10 @@ def validate_row(row: AxiomRow) -> None:
             f"CSV line {row.line_number}: inverse functionality is only "
             "available for object properties."
         )
+    if row.property_type == "D" and set(row.axiom_numbers).intersection({8, 13, 14, 15, 16}):
+        raise ValueError(
+            f"CSV line {row.line_number}: inverse axioms require an object property."
+        )
     if row.property_type != "O" and any(
         value for value in (row.symmetry, row.transitivity, row.reflexivity)
     ):
@@ -428,13 +432,23 @@ def add_axiom(graph: Graph, row: AxiomRow, number: int, ctx: OntologyContext) ->
     elif number == 2:
         graph.add((subject, OWL.disjointWith, obj))
     elif number == 3:
-        graph.add((predicate, RDFS.domain, subject))
+        if row.property_type == "A":
+            # Annotation properties cannot appear in OWL DL restrictions.
+            graph.add((predicate, RDFS.domain, subject))
+        else:
+            top = RDFS.Literal if row.property_type == "D" else OWL.Thing
+            restriction = add_restriction(graph, predicate, OWL.someValuesFrom, top)
+            graph.add((restriction, RDFS.subClassOf, subject))
     elif number == 4:
         restriction = add_restriction(
             graph, predicate, OWL.someValuesFrom, obj)
         graph.add((restriction, RDFS.subClassOf, subject))
     elif number == 5:
-        graph.add((predicate, RDFS.range, obj))
+        if row.property_type == "A":
+            graph.add((predicate, RDFS.range, obj))
+        else:
+            restriction = add_restriction(graph, predicate, OWL.allValuesFrom, obj)
+            graph.add((OWL.Thing, RDFS.subClassOf, restriction))
     elif number == 6:
         restriction = add_restriction(graph, predicate, OWL.allValuesFrom, obj)
         graph.add((subject, RDFS.subClassOf, restriction))
@@ -449,7 +463,8 @@ def add_axiom(graph: Graph, row: AxiomRow, number: int, ctx: OntologyContext) ->
             graph, predicate), OWL.someValuesFrom, subject)
         graph.add((obj, RDFS.subClassOf, restriction))
     elif number == 9:
-        graph.add((predicate, RDF.type, OWL.FunctionalProperty))
+        restriction = add_restriction(graph, predicate, OWL.maxCardinality, cardinality(1))
+        graph.add((OWL.Thing, RDFS.subClassOf, restriction))
     elif number == 10:
         restriction = add_restriction(
             graph,
@@ -473,7 +488,12 @@ def add_axiom(graph: Graph, row: AxiomRow, number: int, ctx: OntologyContext) ->
         )
         graph.add((subject, RDFS.subClassOf, restriction))
     elif number == 13:
-        graph.add((predicate, RDF.type, OWL.InverseFunctionalProperty))
+        if row.property_type != "O":
+            raise ValueError(f"CSV line {row.line_number}: axiom 13 requires an object property.")
+        restriction = add_restriction(
+            graph, inverse_property_node(graph, predicate), OWL.maxCardinality, cardinality(1)
+        )
+        graph.add((OWL.Thing, RDFS.subClassOf, restriction))
     elif number == 14:
         if is_datatype(row.subject):
             return False
@@ -649,7 +669,10 @@ def add_rows_to_graph(
 
     emitted_count = 0
     for row in rows:
-        for number in row.axiom_numbers:
+        # Hierarchy rows already specify their axiom in the predicate column.
+        hierarchy = SUBCLASS_PREDICATES | SUBPROPERTY_PREDICATES
+        numbers = row.axiom_numbers or ((1,) if row.predicate in hierarchy else ())
+        for number in numbers:
             if add_axiom(graph, row, number, ctx):
                 emitted_count += 1
         if include_characteristics:

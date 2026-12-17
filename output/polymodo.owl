@@ -1,0 +1,3416 @@
+@prefix : <https://kastle-lab.org/polymodo/lod/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@base <https://kastle-lab.org/polymodo/lod/ontology> .
+
+<https://kastle-lab.org/polymodo/lod/ontology> rdf:type owl:Ontology .
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#gYear
+xsd:gYear rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://purl.org/dc/terms/publisher
+dcterms:publisher rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#asAcademicReference
+polymodo-ont:asAcademicReference rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#assumesAuthorship
+polymodo-ont:assumesAuthorship rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf polymodo-ont:performsAgentRole .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#assumesExperimenterRole
+polymodo-ont:assumesExperimenterRole rdf:type owl:ObjectProperty ;
+                                     rdfs:subPropertyOf polymodo-ont:performsAgentRole .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#atQuantity
+polymodo-ont:atQuantity rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf polymodo-ont:hasQuantity .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#contains
+polymodo-ont:contains rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#dependsOnCondition
+polymodo-ont:dependsOnCondition rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf polymodo-ont:hasCondition .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#endsAt
+polymodo-ont:endsAt rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAcceleratingVoltage
+polymodo-ont:hasAcceleratingVoltage rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAdditiveComponent
+polymodo-ont:hasAdditiveComponent rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf polymodo-ont:hasComponent .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAuthor
+polymodo-ont:hasAuthor rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCapillarySize
+polymodo-ont:hasCapillarySize rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCitation
+polymodo-ont:hasCitation rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCitationType
+polymodo-ont:hasCitationType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComponent
+polymodo-ont:hasComponent rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComponentProperty
+polymodo-ont:hasComponentProperty rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComputationForcefield
+polymodo-ont:hasComputationForcefield rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCondition
+polymodo-ont:hasCondition rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCoolingRate
+polymodo-ont:hasCoolingRate rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCycleInformation
+polymodo-ont:hasCycleInformation rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasData
+polymodo-ont:hasData rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasEmissionCurrent
+polymodo-ont:hasEmissionCurrent rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasEquipment
+polymodo-ont:hasEquipment rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasExperiment
+polymodo-ont:hasExperiment rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasExposureTime
+polymodo-ont:hasExposureTime rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFile
+polymodo-ont:hasFile rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFillerComponent
+polymodo-ont:hasFillerComponent rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf polymodo-ont:hasComponent .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFillerCompositionFractionType
+polymodo-ont:hasFillerCompositionFractionType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFunding
+polymodo-ont:hasFunding rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasHeatingRate
+polymodo-ont:hasHeatingRate rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasIngredient
+polymodo-ont:hasIngredient rdf:type owl:ObjectProperty ;
+                           rdfs:subPropertyOf polymodo-ont:hasInputMaterial .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasInputData
+polymodo-ont:hasInputData rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasInputMaterial
+polymodo-ont:hasInputMaterial rdf:type owl:ObjectProperty ;
+                              rdfs:subPropertyOf polymodo-ont:hasMaterial .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasInventory
+polymodo-ont:hasInventory rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasJIntegral
+polymodo-ont:hasJIntegral rdf:type owl:ObjectProperty ;
+                          rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasJournal
+polymodo-ont:hasJournal rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasKFactor
+polymodo-ont:hasKFactor rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasLiteratureType
+polymodo-ont:hasLiteratureType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasLocation
+polymodo-ont:hasLocation rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasMagnification
+polymodo-ont:hasMagnification rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasMaterial
+polymodo-ont:hasMaterial rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasMatrixComponent
+polymodo-ont:hasMatrixComponent rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf polymodo-ont:hasComponent .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasMicroscopicCondition
+polymodo-ont:hasMicroscopicCondition rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasOutputData
+polymodo-ont:hasOutputData rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasOutputMaterial
+polymodo-ont:hasOutputMaterial rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf polymodo-ont:hasMaterial .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasParticleSurfaceTreatmentComponent
+polymodo-ont:hasParticleSurfaceTreatmentComponent rdf:type owl:ObjectProperty ;
+                                                  rdfs:subPropertyOf polymodo-ont:hasComponent .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPlasticType
+polymodo-ont:hasPlasticType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPlot
+polymodo-ont:hasPlot rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf polymodo-ont:hasOutputData .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerClassType
+polymodo-ont:hasPolymerClassType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerMolecularWeightType
+polymodo-ont:hasPolymerMolecularWeightType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerType
+polymodo-ont:hasPolymerType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPrerequisiteProcess
+polymodo-ont:hasPrerequisiteProcess rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasProcess
+polymodo-ont:hasProcess rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasProduct
+polymodo-ont:hasProduct rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf polymodo-ont:hasOutputMaterial .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasProperty
+polymodo-ont:hasProperty rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasQuantity
+polymodo-ont:hasQuantity rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasReferenceSystem
+polymodo-ont:hasReferenceSystem rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasResultData
+polymodo-ont:hasResultData rdf:type owl:ObjectProperty ;
+                           rdfs:subPropertyOf polymodo-ont:hasOutputData .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasResultProperty
+polymodo-ont:hasResultProperty rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasRheometricCondition
+polymodo-ont:hasRheometricCondition rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasRheometryType
+polymodo-ont:hasRheometryType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSamplePreparation
+polymodo-ont:hasSamplePreparation rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf polymodo-ont:hasProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSampleShape
+polymodo-ont:hasSampleShape rdf:type owl:ObjectProperty ;
+                            rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSoftwareConfiguration
+polymodo-ont:hasSoftwareConfiguration rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSourceMaterial
+polymodo-ont:hasSourceMaterial rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasTacticityType
+polymodo-ont:hasTacticityType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasTemporalExtent
+polymodo-ont:hasTemporalExtent rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasThermalCondition
+polymodo-ont:hasThermalCondition rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasType
+polymodo-ont:hasType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasUncertaintyType
+polymodo-ont:hasUncertaintyType rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasWaste
+polymodo-ont:hasWaste rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf polymodo-ont:hasOutputMaterial .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasWeibullParameter
+polymodo-ont:hasWeibullParameter rdf:type owl:ObjectProperty ;
+                                 rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasWorkingDistance
+polymodo-ont:hasWorkingDistance rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#includes
+polymodo-ont:includes rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#isDerivedFromData
+polymodo-ont:isDerivedFromData rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#isGeneratedBy
+polymodo-ont:isGeneratedBy rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#isMeasuredUnderCondition
+polymodo-ont:isMeasuredUnderCondition rdf:type owl:ObjectProperty ;
+                                      rdfs:subPropertyOf polymodo-ont:hasCondition .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#isPartOfExperiment
+polymodo-ont:isPartOfExperiment rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#isPartOfProject
+polymodo-ont:isPartOfProject rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#measuresProperty
+polymodo-ont:measuresProperty rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#observesProperty
+polymodo-ont:observesProperty rdf:type owl:ObjectProperty ;
+                              rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#performsAgentRole
+polymodo-ont:performsAgentRole rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#predictsProperty
+polymodo-ont:predictsProperty rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#qualifiesProperty
+polymodo-ont:qualifiesProperty rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#reportsProperty
+polymodo-ont:reportsProperty rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#startsFrom
+polymodo-ont:startsFrom rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#targetsProperty
+polymodo-ont:targetsProperty rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf polymodo-ont:hasProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#underConfiguration
+polymodo-ont:underConfiguration rdf:type owl:ObjectProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#usesEquipment
+polymodo-ont:usesEquipment rdf:type owl:ObjectProperty ;
+                           rdfs:subPropertyOf polymodo-ont:hasEquipment .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#usesMeasurementData
+polymodo-ont:usesMeasurementData rdf:type owl:ObjectProperty ;
+                                 rdfs:subPropertyOf polymodo-ont:hasInputData .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#usesSoftware
+polymodo-ont:usesSoftware rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://kastle-lab.org/polymodo/lod/ontology#asString
+polymodo-ont:asString rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAbbreviation
+polymodo-ont:hasAbbreviation rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAlgorithm
+polymodo-ont:hasAlgorithm rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasArXivID
+polymodo-ont:hasArXivID rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAwardNumber
+polymodo-ont:hasAwardNumber rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasBigSMILES
+polymodo-ont:hasBigSMILES rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasBuildingBlockType
+polymodo-ont:hasBuildingBlockType rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasChemicalName
+polymodo-ont:hasChemicalName rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCoarseGrainedMapping
+polymodo-ont:hasCoarseGrainedMapping rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasConstitutionalUnit
+polymodo-ont:hasConstitutionalUnit rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCrystalPhase
+polymodo-ont:hasCrystalPhase rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasDOI
+polymodo-ont:hasDOI rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasDescription
+polymodo-ont:hasDescription rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFilePath
+polymodo-ont:hasFilePath rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFileURI
+polymodo-ont:hasFileURI rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasHardener
+polymodo-ont:hasHardener rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasISSN
+polymodo-ont:hasISSN rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasIdentifier
+polymodo-ont:hasIdentifier rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasImplicitSolvent
+polymodo-ont:hasImplicitSolvent rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasIssue
+polymodo-ont:hasIssue rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasKeyword
+polymodo-ont:hasKeyword rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasManufacturerName
+polymodo-ont:hasManufacturerName rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasName
+polymodo-ont:hasName rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasNotes
+polymodo-ont:hasNotes rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPMID
+polymodo-ont:hasPMID rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPageEnd
+polymodo-ont:hasPageEnd rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPageStart
+polymodo-ont:hasPageStart rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasParameter
+polymodo-ont:hasParameter rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolydispersity
+polymodo-ont:hasPolydispersity rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPubChemReference
+polymodo-ont:hasPubChemReference rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPublicationYear
+polymodo-ont:hasPublicationYear rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSource
+polymodo-ont:hasSource rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSourceName
+polymodo-ont:hasSourceName rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasTitle
+polymodo-ont:hasTitle rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasTradeName
+polymodo-ont:hasTradeName rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasUncertaintyValue
+polymodo-ont:hasUncertaintyValue rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasUnit
+polymodo-ont:hasUnit rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasValue
+polymodo-ont:hasValue rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasVersion
+polymodo-ont:hasVersion rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasVolume
+polymodo-ont:hasVolume rdf:type owl:DatatypeProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasWebsite
+polymodo-ont:hasWebsite rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/2002/07/owl#Thing
+owl:Thing rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty dcterms:publisher ;
+                            owl:allValuesFrom polymodo-ont:Publisher
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:asAcademicReference ;
+                            owl:allValuesFrom polymodo-ont:Reference
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:assumesAuthorship ;
+                            owl:allValuesFrom polymodo-ont:Author
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:assumesExperimenterRole ;
+                            owl:allValuesFrom polymodo-ont:Experimenter
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:atQuantity ;
+                            owl:allValuesFrom polymodo-ont:Quantity
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:contains ;
+                            owl:allValuesFrom polymodo-ont:ComplexTemporalExtent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:dependsOnCondition ;
+                            owl:allValuesFrom polymodo-ont:Condition
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:endsAt ;
+                            owl:allValuesFrom polymodo-ont:PointInTime
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAcceleratingVoltage ;
+                            owl:allValuesFrom polymodo-ont:AcceleratingVoltage
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAdditiveComponent ;
+                            owl:allValuesFrom polymodo-ont:Additive
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAuthor ;
+                            owl:allValuesFrom polymodo-ont:Author
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCapillarySize ;
+                            owl:allValuesFrom polymodo-ont:CapillarySize
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCitation ;
+                            owl:allValuesFrom polymodo-ont:Citation
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCitationType ;
+                            owl:allValuesFrom polymodo-ont:CitationType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComponent ;
+                            owl:allValuesFrom polymodo-ont:MaterialComponent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComponentProperty ;
+                            owl:allValuesFrom polymodo-ont:ComponentProperty
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComputationForcefield ;
+                            owl:allValuesFrom polymodo-ont:ComputationForcefield
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCondition ;
+                            owl:allValuesFrom polymodo-ont:Condition
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCoolingRate ;
+                            owl:allValuesFrom polymodo-ont:CoolingRate
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCycleInformation ;
+                            owl:allValuesFrom polymodo-ont:CycleInformation
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasData ;
+                            owl:allValuesFrom polymodo-ont:Data
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasEmissionCurrent ;
+                            owl:allValuesFrom polymodo-ont:EmissionCurrent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasEquipment ;
+                            owl:allValuesFrom polymodo-ont:Equipment
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasExperiment ;
+                            owl:allValuesFrom polymodo-ont:Experiment
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasExposureTime ;
+                            owl:allValuesFrom polymodo-ont:ExposureTime
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFile ;
+                            owl:allValuesFrom polymodo-ont:File
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFillerComponent ;
+                            owl:allValuesFrom polymodo-ont:Filler
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFillerCompositionFractionType ;
+                            owl:allValuesFrom polymodo-ont:FillerCompositionFractionType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFunding ;
+                            owl:allValuesFrom polymodo-ont:Funding
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasHeatingRate ;
+                            owl:allValuesFrom polymodo-ont:HeatingRate
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasIngredient ;
+                            owl:allValuesFrom polymodo-ont:Ingredient
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasInputData ;
+                            owl:allValuesFrom polymodo-ont:Data
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasInputMaterial ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasInventory ;
+                            owl:allValuesFrom polymodo-ont:Inventory
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasJIntegral ;
+                            owl:allValuesFrom polymodo-ont:JIntegral
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasJournal ;
+                            owl:allValuesFrom polymodo-ont:Journal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasKFactor ;
+                            owl:allValuesFrom polymodo-ont:KFactor
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasLiteratureType ;
+                            owl:allValuesFrom polymodo-ont:LiteratureType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasLocation ;
+                            owl:allValuesFrom polymodo-ont:Location
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasMagnification ;
+                            owl:allValuesFrom polymodo-ont:Magnification
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasMaterial ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasMatrixComponent ;
+                            owl:allValuesFrom polymodo-ont:Matrix
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasOutputData ;
+                            owl:allValuesFrom polymodo-ont:Data
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasOutputMaterial ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasParticleSurfaceTreatmentComponent ;
+                            owl:allValuesFrom polymodo-ont:ParticleSurfaceTreatment
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPlasticType ;
+                            owl:allValuesFrom polymodo-ont:PolymerPlasticType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPlot ;
+                            owl:allValuesFrom polymodo-ont:WeibullPlot
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolymerClassType ;
+                            owl:allValuesFrom polymodo-ont:PolymerClassType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolymerMolecularWeightType ;
+                            owl:allValuesFrom polymodo-ont:PolymerMolecularWeightType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolymerType ;
+                            owl:allValuesFrom polymodo-ont:PolymerType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPrerequisiteProcess ;
+                            owl:allValuesFrom polymodo-ont:Process
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasProcess ;
+                            owl:allValuesFrom polymodo-ont:Process
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasProduct ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasQuantity ;
+                            owl:allValuesFrom polymodo-ont:Quantity
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasReferenceSystem ;
+                            owl:allValuesFrom polymodo-ont:ReferenceSystem
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasResultData ;
+                            owl:allValuesFrom polymodo-ont:ResultData
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasResultProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasRheometryType ;
+                            owl:allValuesFrom polymodo-ont:RheometerType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSamplePreparation ;
+                            owl:allValuesFrom polymodo-ont:Process
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSampleShape ;
+                            owl:allValuesFrom polymodo-ont:SampleShape
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSoftwareConfiguration ;
+                            owl:allValuesFrom polymodo-ont:SoftwareConfiguration
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSourceMaterial ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasTacticityType ;
+                            owl:allValuesFrom polymodo-ont:TacticityType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasTemporalExtent ;
+                            owl:allValuesFrom polymodo-ont:TemporalExtent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUncertaintyType ;
+                            owl:allValuesFrom polymodo-ont:UncertaintyType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasWaste ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasWeibullParameter ;
+                            owl:allValuesFrom polymodo-ont:WeibullParameter
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasWorkingDistance ;
+                            owl:allValuesFrom polymodo-ont:WorkingDistance
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:includes ;
+                            owl:allValuesFrom polymodo-ont:Software
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:isDerivedFromData ;
+                            owl:allValuesFrom polymodo-ont:Data
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:isGeneratedBy ;
+                            owl:allValuesFrom polymodo-ont:Process
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:isMeasuredUnderCondition ;
+                            owl:allValuesFrom polymodo-ont:Condition
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:isPartOfExperiment ;
+                            owl:allValuesFrom polymodo-ont:Experiment
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:isPartOfProject ;
+                            owl:allValuesFrom polymodo-ont:Project
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:measuresProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:observesProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:performsAgentRole ;
+                            owl:allValuesFrom polymodo-ont:AgentRole
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:predictsProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:qualifiesProperty ;
+                            owl:allValuesFrom polymodo-ont:ConditionalProperty
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:reportsProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:startsFrom ;
+                            owl:allValuesFrom polymodo-ont:PointInTime
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:targetsProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:underConfiguration ;
+                            owl:allValuesFrom polymodo-ont:SoftwareConfiguration
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:usesEquipment ;
+                            owl:allValuesFrom polymodo-ont:Equipment
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:usesMeasurementData ;
+                            owl:allValuesFrom polymodo-ont:Data
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:usesSoftware ;
+                            owl:allValuesFrom polymodo-ont:Software
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:asAcademicReference ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:endsAt ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasReferenceSystem ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:startsFrom ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:asString ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAbbreviation ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAlgorithm ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasArXivID ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAwardNumber ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasBigSMILES ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasBuildingBlockType ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasChemicalName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCoarseGrainedMapping ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasConstitutionalUnit ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCrystalPhase ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasDOI ;
+                            owl:allValuesFrom xsd:anyURI
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasDescription ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFilePath ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFileURI ;
+                            owl:allValuesFrom xsd:anyURI
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasHardener ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasISSN ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasIdentifier ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasImplicitSolvent ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasIssue ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasKeyword ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasManufacturerName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasNotes ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPMID ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPageEnd ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPageStart ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasParameter ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolydispersity ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPubChemReference ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPublicationYear ;
+                            owl:allValuesFrom xsd:gYear
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSource ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSourceName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasTitle ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasTradeName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUncertaintyValue ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUnit ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasValue ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasVersion ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasVolume ;
+                            owl:allValuesFrom rdfs:Literal
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasWebsite ;
+                            owl:allValuesFrom xsd:anyURI
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUnit ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ACDielectricDispersion
+polymodo-ont:ACDielectricDispersion rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:DielectricProperty ,
+                                                    polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AcceleratingVoltage
+polymodo-ont:AcceleratingVoltage rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Additive
+polymodo-ont:Additive rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:MaterialComponent .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveComponentCompositionVolumeFraction
+polymodo-ont:AdditiveComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                        rdfs:subClassOf polymodo-ont:AdditiveProperty ,
+                                                                        polymodo-ont:ComponentCompositionVolumeFraction .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveComponentCompositionWeightFraction
+polymodo-ont:AdditiveComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                        rdfs:subClassOf polymodo-ont:AdditiveProperty ,
+                                                                        polymodo-ont:ComponentCompositionWeightFraction .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveProperty
+polymodo-ont:AdditiveProperty rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:ComponentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Agent
+polymodo-ont:Agent rdf:type owl:Class ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty polymodo-ont:hasIdentifier ;
+                                     owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                     owl:onDataRange xsd:string
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty polymodo-ont:hasName ;
+                                     owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                     owl:onDataRange xsd:string
+                                   ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AgentRole
+polymodo-ont:AgentRole rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty [ owl:inverseOf polymodo-ont:performsAgentRole
+                                                        ] ;
+                                         owl:someValuesFrom polymodo-ont:Agent
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasTemporalExtent ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onClass polymodo-ont:TemporalExtent
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:asString ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ArcResistance
+polymodo-ont:ArcResistance rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AspectRatio
+polymodo-ont:AspectRatio rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AtomicForceMicroscopy
+polymodo-ont:AtomicForceMicroscopy rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:Microscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Author
+polymodo-ont:Author rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:AgentRole .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CapillarySize
+polymodo-ont:CapillarySize rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CharacterizationProcess
+polymodo-ont:CharacterizationProcess rdf:type owl:Class ;
+                                     rdfs:subClassOf polymodo-ont:PhysicalProcess ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty polymodo-ont:hasCondition ;
+                                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                       owl:onClass polymodo-ont:Condition
+                                                     ] ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty polymodo-ont:hasInputMaterial ;
+                                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                       owl:onClass polymodo-ont:Material
+                                                     ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CharpyImpactEnergy
+polymodo-ont:CharpyImpactEnergy rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Citation
+polymodo-ont:Citation rdf:type owl:Class ;
+                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:asAcademicReference ;
+                                        owl:someValuesFrom polymodo-ont:Reference
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:asString ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CitationType
+polymodo-ont:CitationType rdf:type owl:Class ;
+                          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                            owl:onProperty polymodo-ont:asString ;
+                                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                            owl:onDataRange xsd:string
+                                          ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComplexTemporalExtent
+polymodo-ont:ComplexTemporalExtent rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentCompositionVolumeFraction
+polymodo-ont:ComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                rdfs:subClassOf polymodo-ont:ComponentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentCompositionWeightFraction
+polymodo-ont:ComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                rdfs:subClassOf polymodo-ont:ComponentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentProperty
+polymodo-ont:ComponentProperty rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressionModulus
+polymodo-ont:CompressionModulus rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressionStressAtBreak
+polymodo-ont:CompressionStressAtBreak rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressionStressAtYield
+polymodo-ont:CompressionStressAtYield rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepProperty
+polymodo-ont:CompressiveCreepProperty rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:RheologicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepRuptureStrength
+polymodo-ont:CompressiveCreepRuptureStrength rdf:type owl:Class ;
+                                             rdfs:subClassOf polymodo-ont:CompressiveCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepRuptureTime
+polymodo-ont:CompressiveCreepRuptureTime rdf:type owl:Class ;
+                                         rdfs:subClassOf polymodo-ont:CompressiveCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepStrain
+polymodo-ont:CompressiveCreepStrain rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:CompressiveCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveProperty
+polymodo-ont:CompressiveProperty rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveToughness
+polymodo-ont:CompressiveToughness rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComputationForcefield
+polymodo-ont:ComputationForcefield rdf:type owl:Class ;
+                                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                     owl:onProperty polymodo-ont:hasDescription ;
+                                                     owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                     owl:onDataRange xsd:string
+                                                   ] ,
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty polymodo-ont:hasName ;
+                                                     owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                     owl:onDataRange xsd:string
+                                                   ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComputationType
+polymodo-ont:ComputationType rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:ProcessType ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:asString ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onDataRange xsd:string
+                                             ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComputationalProcess
+polymodo-ont:ComputationalProcess rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:VirtualProcess ,
+                                                  [ rdf:type owl:Restriction ;
+                                                    owl:onProperty polymodo-ont:hasType ;
+                                                    owl:allValuesFrom polymodo-ont:ComputationType
+                                                  ] ,
+                                                  [ rdf:type owl:Restriction ;
+                                                    owl:onProperty polymodo-ont:hasMaterial ;
+                                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                    owl:onClass polymodo-ont:Material
+                                                  ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Condition
+polymodo-ont:Condition rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasQuantity ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onClass polymodo-ont:Quantity
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasDescription ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasName ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ConditionalProperty
+polymodo-ont:ConditionalProperty rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:Property ,
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty polymodo-ont:dependsOnCondition ;
+                                                   owl:someValuesFrom polymodo-ont:Condition
+                                                 ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Conductivity
+polymodo-ont:Conductivity rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CoolingRate
+polymodo-ont:CoolingRate rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CurrentDensity
+polymodo-ont:CurrentDensity rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CycleInformation
+polymodo-ont:CycleInformation rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DCDielectricConstant
+polymodo-ont:DCDielectricConstant rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:DielectricProperty ,
+                                                  polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Data
+polymodo-ont:Data rdf:type owl:Class ;
+                  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:hasType ;
+                                    owl:allValuesFrom polymodo-ont:DataFormatType
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:hasCitation ;
+                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                    owl:onClass polymodo-ont:Citation
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:hasMaterial ;
+                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                    owl:onClass polymodo-ont:Material
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:hasProcess ;
+                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                    owl:onClass polymodo-ont:Process
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:isPartOfExperiment ;
+                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                    owl:onClass polymodo-ont:Experiment
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:hasDescription ;
+                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                    owl:onDataRange xsd:string
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty polymodo-ont:hasIdentifier ;
+                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                    owl:onDataRange xsd:string
+                                  ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DataFormatType
+polymodo-ont:DataFormatType rdf:type owl:Class ;
+                            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                              owl:onProperty polymodo-ont:asString ;
+                                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                              owl:onDataRange xsd:string
+                                            ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Density
+polymodo-ont:Density rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DielectricAndImpedanceSpectroscopyAnalysis
+polymodo-ont:DielectricAndImpedanceSpectroscopyAnalysis rdf:type owl:Class ;
+                                                        rdfs:subClassOf polymodo-ont:Spectroscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DielectricBreakdownStrength
+polymodo-ont:DielectricBreakdownStrength rdf:type owl:Class ;
+                                         rdfs:subClassOf polymodo-ont:DielectricProperty ,
+                                                         polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DielectricProperty
+polymodo-ont:DielectricProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DifferentialScanningCalorimetry
+polymodo-ont:DifferentialScanningCalorimetry rdf:type owl:Class ;
+                                             rdfs:subClassOf polymodo-ont:ThermalAnalysis .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DynamicMechanicalAnalysis
+polymodo-ont:DynamicMechanicalAnalysis rdf:type owl:Class ;
+                                       rdfs:subClassOf polymodo-ont:ThermalAnalysis .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ElectricalProperty
+polymodo-ont:ElectricalProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Electrometry
+polymodo-ont:Electrometry rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:CharacterizationProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ElongationAtBreak
+polymodo-ont:ElongationAtBreak rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ElongationAtYield
+polymodo-ont:ElongationAtYield rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#EmissionCurrent
+polymodo-ont:EmissionCurrent rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#EnergyDensity
+polymodo-ont:EnergyDensity rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Equipment
+polymodo-ont:Equipment rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasDescription ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasName ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#EssentialWorkOfFractureProcess
+polymodo-ont:EssentialWorkOfFractureProcess rdf:type owl:Class ;
+                                            rdfs:subClassOf polymodo-ont:FractureProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Experiment
+polymodo-ont:Experiment rdf:type owl:Class ;
+                        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasCitation ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Citation
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasCondition ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Condition
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasEquipment ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Equipment
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasFunding ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Funding
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasLocation ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Location
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasMaterial ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Material
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasProcess ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Process
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasResultProperty ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Property
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasTemporalExtent ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:TemporalExtent
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:targetsProperty ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Property
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasDescription ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onDataRange xsd:string
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasIdentifier ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onDataRange xsd:string
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasName ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onDataRange xsd:string
+                                        ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Experimenter
+polymodo-ont:Experimenter rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:AgentRole ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty polymodo-ont:isPartOfExperiment ;
+                                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                            owl:onClass polymodo-ont:Experiment
+                                          ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ExposureTime
+polymodo-ont:ExposureTime rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FiberTensileElongation
+polymodo-ont:FiberTensileElongation rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FiberTensileModulus
+polymodo-ont:FiberTensileModulus rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FiberTensileStrength
+polymodo-ont:FiberTensileStrength rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#File
+polymodo-ont:File rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Filler
+polymodo-ont:Filler rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:MaterialComponent ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty polymodo-ont:hasProperty ;
+                                      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                      owl:onClass polymodo-ont:FillerProperty
+                                    ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerComponentCompositionVolumeFraction
+polymodo-ont:FillerComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionVolumeFraction ,
+                                                                      polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerComponentCompositionWeightFraction
+polymodo-ont:FillerComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionWeightFraction ,
+                                                                      polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerCompositionFraction
+polymodo-ont:FillerCompositionFraction rdf:type owl:Class ;
+                                       rdfs:subClassOf polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerCompositionFractionType
+polymodo-ont:FillerCompositionFractionType rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerProperty
+polymodo-ont:FillerProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ComponentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FirstProcess
+polymodo-ont:FirstProcess rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:Process .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepProperty
+polymodo-ont:FlexuralCreepProperty rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:RheologicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepRuptureStrain
+polymodo-ont:FlexuralCreepRuptureStrain rdf:type owl:Class ;
+                                        rdfs:subClassOf polymodo-ont:FlexuralCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepRuptureStrength
+polymodo-ont:FlexuralCreepRuptureStrength rdf:type owl:Class ;
+                                          rdfs:subClassOf polymodo-ont:FlexuralCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepRuptureTime
+polymodo-ont:FlexuralCreepRuptureTime rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:FlexuralCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralModulus
+polymodo-ont:FlexuralModulus rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralProperty
+polymodo-ont:FlexuralProperty rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralStressAtBreak
+polymodo-ont:FlexuralStressAtBreak rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralStressAtYield
+polymodo-ont:FlexuralStressAtYield rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralToughness
+polymodo-ont:FlexuralToughness rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FourierTransformInfraredSpectroscopy
+polymodo-ont:FourierTransformInfraredSpectroscopy rdf:type owl:Class ;
+                                                  rdfs:subClassOf polymodo-ont:Spectroscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FractureProcess
+polymodo-ont:FractureProcess rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:PhysicalProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Funding
+polymodo-ont:Funding rdf:type owl:Class ;
+                     rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:asString ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasDescription ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Hardness
+polymodo-ont:Hardness rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#HeatingRate
+polymodo-ont:HeatingRate rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#IZODArea
+polymodo-ont:IZODArea rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#IZODImpactEnergy
+polymodo-ont:IZODImpactEnergy rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ImpactProperty
+polymodo-ont:ImpactProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ImpactToughness
+polymodo-ont:ImpactToughness rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Impedance
+polymodo-ont:Impedance rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Ingredient
+polymodo-ont:Ingredient rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Material .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Inventory
+polymodo-ont:Inventory rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasMaterial ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onClass polymodo-ont:Material
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:asString ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#JIntegral
+polymodo-ont:JIntegral rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Journal
+polymodo-ont:Journal rdf:type owl:Class ;
+                     rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:asString ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#KFactor
+polymodo-ont:KFactor rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LastProcess
+polymodo-ont:LastProcess rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:Process .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LinearElasticProcess
+polymodo-ont:LinearElasticProcess rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:FractureProcess ,
+                                                  [ rdf:type owl:Restriction ;
+                                                    owl:onProperty polymodo-ont:hasSampleShape ;
+                                                    owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                    owl:onClass polymodo-ont:SampleShape
+                                                  ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LiteratureType
+polymodo-ont:LiteratureType rdf:type owl:Class ;
+                            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                              owl:onProperty polymodo-ont:asString ;
+                                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                              owl:onDataRange xsd:string
+                                            ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Location
+polymodo-ont:Location rdf:type owl:Class ;
+                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:asString ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LossPermittivity
+polymodo-ont:LossPermittivity rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:DielectricProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LossTangent
+polymodo-ont:LossTangent rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:DielectricProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Magnification
+polymodo-ont:Magnification rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Material
+polymodo-ont:Material rdf:type owl:Class ;
+                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasProperty ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onClass polymodo-ont:Property
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasDescription ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasIdentifier ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasKeyword ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasName ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MaterialComponent
+polymodo-ont:MaterialComponent rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Material ,
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty [ owl:inverseOf polymodo-ont:hasComponent
+                                                                ] ;
+                                                 owl:someValuesFrom polymodo-ont:Material
+                                               ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Matrix
+polymodo-ont:Matrix rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:MaterialComponent ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty polymodo-ont:hasProperty ;
+                                      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                      owl:onClass polymodo-ont:MatrixProperty
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty polymodo-ont:hasConstitutionalUnit ;
+                                      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:string
+                                    ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixAdditive
+polymodo-ont:MatrixAdditive rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:MatrixProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixComponentCompositionVolumeFraction
+polymodo-ont:MatrixComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionVolumeFraction ,
+                                                                      polymodo-ont:MatrixProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixComponentCompositionWeightFraction
+polymodo-ont:MatrixComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionWeightFraction ,
+                                                                      polymodo-ont:MatrixProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixProperty
+polymodo-ont:MatrixProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ComponentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MechanicalProperty
+polymodo-ont:MechanicalProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Microscopy
+polymodo-ont:Microscopy rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:CharacterizationProcess ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasMicroscopicCondition ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:AcceleratingVoltage
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasMicroscopicCondition ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:EmissionCurrent
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasMicroscopicCondition ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:ExposureTime
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasMicroscopicCondition ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Magnification
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasMicroscopicCondition ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:WorkingDistance
+                                        ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeDepth
+polymodo-ont:NonSphericalShapeDepth rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:NonSphericalShapeDimension .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeDimension
+polymodo-ont:NonSphericalShapeDimension rdf:type owl:Class ;
+                                        rdfs:subClassOf polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeLength
+polymodo-ont:NonSphericalShapeLength rdf:type owl:Class ;
+                                     rdfs:subClassOf polymodo-ont:NonSphericalShapeDimension .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeWidth
+polymodo-ont:NonSphericalShapeWidth rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:NonSphericalShapeDimension .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Notch
+polymodo-ont:Notch rdf:type owl:Class ;
+                   rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NuclearMagneticResonance
+polymodo-ont:NuclearMagneticResonance rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:Spectroscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#OpticalMicroscopy
+polymodo-ont:OpticalMicroscopy rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Microscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PSTComponentCompositionVolumeFraction
+polymodo-ont:PSTComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                   rdfs:subClassOf polymodo-ont:ComponentCompositionVolumeFraction ,
+                                                                   polymodo-ont:ParticleSurfaceTreatmentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PSTComponentCompositionWeightFraction
+polymodo-ont:PSTComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                   rdfs:subClassOf polymodo-ont:ComponentCompositionWeightFraction ,
+                                                                   polymodo-ont:ParticleSurfaceTreatmentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PSTMolecularWeight
+polymodo-ont:PSTMolecularWeight rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:ParticleSurfaceTreatmentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleDiameter
+polymodo-ont:ParticleDiameter rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleSurfaceTreatment
+polymodo-ont:ParticleSurfaceTreatment rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:MaterialComponent .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleSurfaceTreatmentProperty
+polymodo-ont:ParticleSurfaceTreatmentProperty rdf:type owl:Class ;
+                                              rdfs:subClassOf polymodo-ont:ComponentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PercolationThreshold
+polymodo-ont:PercolationThreshold rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PhysicalProcess
+polymodo-ont:PhysicalProcess rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Process ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasType ;
+                                               owl:allValuesFrom polymodo-ont:PhysicalProcessType
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasEquipment ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:Equipment
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasInputMaterial ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:Ingredient
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasLocation ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:Location
+                                             ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PhysicalProcessType
+polymodo-ont:PhysicalProcessType rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:ProcessType ,
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty polymodo-ont:asString ;
+                                                   owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                   owl:onDataRange xsd:string
+                                                 ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PlasticElasticProcess
+polymodo-ont:PlasticElasticProcess rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:FractureProcess ,
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty polymodo-ont:hasSampleShape ;
+                                                     owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                                     owl:onClass polymodo-ont:SampleShape
+                                                   ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PointInTime
+polymodo-ont:PointInTime rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:ComplexTemporalExtent ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty polymodo-ont:hasValue ;
+                                           owl:someValuesFrom rdfs:Literal
+                                         ] ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty polymodo-ont:hasValue ;
+                                           owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                         ] ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty polymodo-ont:hasValue ;
+                                           owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                         ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PoissonRatio
+polymodo-ont:PoissonRatio rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Polymer
+polymodo-ont:Polymer rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:Material ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasBigSMILES ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerClassType
+polymodo-ont:PolymerClassType rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerMolecularWeight
+polymodo-ont:PolymerMolecularWeight rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:MatrixProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerMolecularWeightType
+polymodo-ont:PolymerMolecularWeightType rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerPlasticType
+polymodo-ont:PolymerPlasticType rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerType
+polymodo-ont:PolymerType rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PopulationDensity
+polymodo-ont:PopulationDensity rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:ParticleSurfaceTreatmentProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PrecrackingProcess
+polymodo-ont:PrecrackingProcess rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:PhysicalProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Preload
+polymodo-ont:Preload rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:Condition .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Pressure
+polymodo-ont:Pressure rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:Condition .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Process
+polymodo-ont:Process rdf:type owl:Class ;
+                     rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasType ;
+                                       owl:allValuesFrom polymodo-ont:ProcessType
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasCitation ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Citation
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasCondition ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Condition
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasProperty ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Property
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasResultProperty ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Property
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:isPartOfExperiment ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Experiment
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:targetsProperty ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Property
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasDescription ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasKeyword ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasName ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ProcessType
+polymodo-ont:ProcessType rdf:type owl:Class ;
+                         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                           owl:onProperty polymodo-ont:asString ;
+                                           owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                           owl:onDataRange xsd:string
+                                         ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Project
+polymodo-ont:Project rdf:type owl:Class ;
+                     rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasFunding ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:Funding
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasTemporalExtent ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onClass polymodo-ont:TemporalExtent
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasDescription ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasIdentifier ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty polymodo-ont:hasName ;
+                                       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange xsd:string
+                                     ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Property
+polymodo-ont:Property rdf:type owl:Class ;
+                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasCitation ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onClass polymodo-ont:Citation
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasCondition ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onClass polymodo-ont:Condition
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasQuantity ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onClass polymodo-ont:Quantity
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasDescription ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Publisher
+polymodo-ont:Publisher rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:asString ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:string
+                                       ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PulsedElectroAcoustic
+polymodo-ont:PulsedElectroAcoustic rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:CharacterizationProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Quantity
+polymodo-ont:Quantity rdf:type owl:Class ;
+                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasValue ;
+                                        owl:someValuesFrom rdfs:Literal
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasValue ;
+                                        owl:minCardinality "0"^^xsd:nonNegativeInteger
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasValue ;
+                                        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                      ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#RamanSpectroscopy
+polymodo-ont:RamanSpectroscopy rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Spectroscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#RealPermittivity
+polymodo-ont:RealPermittivity rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:DielectricProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Reference
+polymodo-ont:Reference rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ReferenceSystem
+polymodo-ont:ReferenceSystem rdf:type owl:Class ;
+                             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:asString ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onDataRange xsd:string
+                                             ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ResultData
+polymodo-ont:ResultData rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Data ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty [ owl:inverseOf polymodo-ont:hasResultData
+                                                         ] ;
+                                          owl:someValuesFrom polymodo-ont:CharacterizationProcess
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:hasQuantity ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass polymodo-ont:Quantity
+                                        ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#RheologicalProperty
+polymodo-ont:RheologicalProperty rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#RheometerType
+polymodo-ont:RheometerType rdf:type owl:Class ;
+                           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                             owl:onProperty polymodo-ont:asString ;
+                                             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                             owl:onDataRange xsd:string
+                                           ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Rheometry
+polymodo-ont:Rheometry rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:CharacterizationProcess ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasRheometricCondition ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onClass polymodo-ont:CapillarySize
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty polymodo-ont:hasRheometricCondition ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onClass polymodo-ont:RheometerType
+                                       ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SampleShape
+polymodo-ont:SampleShape rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ScanningElectronMicroscopy
+polymodo-ont:ScanningElectronMicroscopy rdf:type owl:Class ;
+                                        rdfs:subClassOf polymodo-ont:Microscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearModulus
+polymodo-ont:ShearModulus rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearProperty
+polymodo-ont:ShearProperty rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearStressAtBreak
+polymodo-ont:ShearStressAtBreak rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearStressAtYield
+polymodo-ont:ShearStressAtYield rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Software
+polymodo-ont:Software rdf:type owl:Class ;
+                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasDescription ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasName ;
+                                        owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SoftwareConfiguration
+polymodo-ont:SoftwareConfiguration rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SpecificSurfaceArea
+polymodo-ont:SpecificSurfaceArea rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:SurfaceArea .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Spectroscopy
+polymodo-ont:Spectroscopy rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:CharacterizationProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#StrainRate
+polymodo-ont:StrainRate rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Condition .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SurfaceArea
+polymodo-ont:SurfaceArea rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:FillerProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SurfaceResistivity
+polymodo-ont:SurfaceResistivity rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TacticityType
+polymodo-ont:TacticityType rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Temperature
+polymodo-ont:Temperature rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:Condition .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TemporalExtent
+polymodo-ont:TemporalExtent rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepCompliance
+polymodo-ont:TensileCreepCompliance rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:TensileCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepModulus
+polymodo-ont:TensileCreepModulus rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:TensileCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepProperty
+polymodo-ont:TensileCreepProperty rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:RheologicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepRecovery
+polymodo-ont:TensileCreepRecovery rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:TensileCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepRuptureStrength
+polymodo-ont:TensileCreepRuptureStrength rdf:type owl:Class ;
+                                         rdfs:subClassOf polymodo-ont:TensileCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepRuptureTime
+polymodo-ont:TensileCreepRuptureTime rdf:type owl:Class ;
+                                     rdfs:subClassOf polymodo-ont:TensileCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepStrain
+polymodo-ont:TensileCreepStrain rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:TensileCreepProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileModulus
+polymodo-ont:TensileModulus rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileProperty
+polymodo-ont:TensileProperty rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileStressAtBreak
+polymodo-ont:TensileStressAtBreak rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileStressAtYield
+polymodo-ont:TensileStressAtYield rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileToughness
+polymodo-ont:TensileToughness rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:MechanicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ThermalAnalysis
+polymodo-ont:ThermalAnalysis rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:CharacterizationProcess ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasThermalCondition ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:CoolingRate
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasThermalCondition ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:CycleInformation
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasThermalCondition ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:HeatingRate
+                                             ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ThermalProperty
+polymodo-ont:ThermalProperty rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ThermogravimetricAnalysis
+polymodo-ont:ThermogravimetricAnalysis rdf:type owl:Class ;
+                                       rdfs:subClassOf polymodo-ont:ThermalAnalysis .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TimeInterval
+polymodo-ont:TimeInterval rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:ComplexTemporalExtent ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty polymodo-ont:endsAt ;
+                                            owl:someValuesFrom polymodo-ont:PointInTime
+                                          ] ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty polymodo-ont:startsFrom ;
+                                            owl:someValuesFrom polymodo-ont:PointInTime
+                                          ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TotalSurfaceArea
+polymodo-ont:TotalSurfaceArea rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:SurfaceArea .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TransmissionElectronMicroscopy
+polymodo-ont:TransmissionElectronMicroscopy rdf:type owl:Class ;
+                                            rdfs:subClassOf polymodo-ont:Microscopy .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#UncertaintyType
+polymodo-ont:UncertaintyType rdf:type owl:Class ;
+                             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:asString ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onDataRange xsd:string
+                                             ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VirtualProcess
+polymodo-ont:VirtualProcess rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:Process ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty polymodo-ont:hasInputData ;
+                                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                              owl:onClass polymodo-ont:Data
+                                            ] ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty polymodo-ont:hasOutputData ;
+                                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                              owl:onClass polymodo-ont:Data
+                                            ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Viscosity
+polymodo-ont:Viscosity rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:RheologicalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VolumeResistivity
+polymodo-ont:VolumeResistivity rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:ElectricalProperty .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VolumetricProperty
+polymodo-ont:VolumetricProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#WeibullAnalysis
+polymodo-ont:WeibullAnalysis rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:ComputationalProcess ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty polymodo-ont:hasInputData ;
+                                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                               owl:onClass polymodo-ont:Data
+                                             ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#WeibullParameter
+polymodo-ont:WeibullParameter rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:Property .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#WeibullPlot
+polymodo-ont:WeibullPlot rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:Data .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#WorkingDistance
+polymodo-ont:WorkingDistance rdf:type owl:Class .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#XrayDiffractionAndScattering
+polymodo-ont:XrayDiffractionAndScattering rdf:type owl:Class ;
+                                          rdfs:subClassOf polymodo-ont:CharacterizationProcess .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#XrayPhotoelectronSpectroscopy
+polymodo-ont:XrayPhotoelectronSpectroscopy rdf:type owl:Class ;
+                                           rdfs:subClassOf polymodo-ont:Spectroscopy .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty dcterms:publisher ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:asAcademicReference ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Citation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:assumesAuthorship ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Agent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:assumesExperimenterRole ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Agent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:atQuantity ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Ingredient
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:contains ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:TemporalExtent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:dependsOnCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:ConditionalProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:endsAt ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:TimeInterval
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAcceleratingVoltage ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Microscopy
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAdditiveComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAuthor ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCapillarySize ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Rheometry
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCitationType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Citation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComponentProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MaterialComponent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComputationForcefield ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCoolingRate ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:DifferentialScanningCalorimetry
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCycleInformation ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:DifferentialScanningCalorimetry
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Experiment
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasEmissionCurrent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Microscopy
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasExperiment ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Project
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasExposureTime ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Microscopy
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFile ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Data
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFillerComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFillerCompositionFractionType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:FillerCompositionFraction
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasHeatingRate ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:DifferentialScanningCalorimetry
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasIngredient ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasInputData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasInputMaterial ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasInventory ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Project
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasJIntegral ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PlasticElasticProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasJournal ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasKFactor ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:LinearElasticProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasLiteratureType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasMagnification ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Microscopy
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasMatrixComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasMicroscopicCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Microscopy
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasOutputData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasOutputMaterial ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasParticleSurfaceTreatmentComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPlasticType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPlot ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:WeibullAnalysis
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolymerClassType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolymerMolecularWeightType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PolymerMolecularWeight
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolymerType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPrerequisiteProcess ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasProduct ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasReferenceSystem ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PointInTime
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasResultData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:CharacterizationProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasRheometricCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Rheometry
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasRheometryType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Rheometry
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasSamplePreparation ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Data
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasSoftwareConfiguration ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:VirtualProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasSourceMaterial ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Ingredient
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasTacticityType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasThermalCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:ThermalAnalysis
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasUncertaintyType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasWaste ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasWeibullParameter ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:WeibullAnalysis
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasWorkingDistance ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Microscopy
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:includes ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:SoftwareConfiguration
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:isDerivedFromData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Data
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:isGeneratedBy ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Data
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:isMeasuredUnderCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Property
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:isPartOfProject ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Experiment
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:measuresProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:observesProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Experiment
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:performsAgentRole ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Agent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:predictsProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:qualifiesProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Condition
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:reportsProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:ResultData
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:startsFrom ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:TimeInterval
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:underConfiguration ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Experiment
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:usesEquipment ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:CharacterizationProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:usesMeasurementData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:WeibullAnalysis
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:usesSoftware ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Experiment
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAbbreviation ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAlgorithm ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:SoftwareConfiguration
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasArXivID ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAwardNumber ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Funding
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasBuildingBlockType ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:ComputationForcefield
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasChemicalName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCoarseGrainedMapping ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:ComputationForcefield
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCrystalPhase ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Filler
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasDOI ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFilePath ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:File
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFileURI ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:File
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasHardener ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Matrix
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasISSN ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasImplicitSolvent ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:ComputationForcefield
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasIssue ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasManufacturerName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasNotes ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPMID ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPageEnd ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPageStart ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasParameter ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:SoftwareConfiguration
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolydispersity ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Matrix
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPubChemReference ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPublicationYear ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasSource ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Software
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasSourceName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasTitle ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasTradeName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasUncertaintyValue ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasUnit ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasVersion ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Software
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasVolume ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasWebsite ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
