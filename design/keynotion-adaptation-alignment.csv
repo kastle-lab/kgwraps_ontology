@@ -7,13 +7,13 @@ AgentRole,Agent-Role,Retain as the participant/role notion that qualifies resear
 ArcResistance,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 AspectRatio,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 AtomicForceMicroscopy,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-Author,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Candidate alignment; mapping not formalized
+Author,Agent-Role,Retain as an authorship role borne by an agent and linked to a referenced work.,prov:Agent; prov:Role; prov:Association; dcterms:creator (candidate),Local adaptation or specialization
 CalorimetryCharacteristic,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 CapillarySize,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-CharacterizationMethod,Observation,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+CharacterizationProcess,Observation,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 CharpyImpactEnergy,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Citation,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Direct source-schema influence; mapping not formalized
-CitationType,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Candidate alignment; mapping not formalized
+CitationType,Explicit Typing extension,"Retain as a classification term in the local hierarchy.",dcterms; PROV-O; BIBO/FaBiO (candidate),Local adaptation or extension
 ComplexTemporalExtent,Temporal Extent,"Retain as a temporal notion used to qualify activities, roles, or property context.",time:TemporalEntity; time:Interval; time:Instant; time:TRS (candidate),Candidate formal alignment
 ComponentProperty,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Compression,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -25,8 +25,8 @@ CompressiveCreepProperty,,Retain as a polymer-specific property subtype; qualify
 CompressiveCreepRuptureStrength,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 CompressiveCreepRuptureTime,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 CompressiveCreepStrain,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-CompressiveTougness,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-ComputationForcefield,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+CompressiveToughness,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+ComputationForcefield,Data Transformation,Retain as a computational-model class associated with a material or computational process.,NanoMine; CRIPT; PMDco (comparison target),Candidate contextual extension
 ComputationType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 ComputationalProcess,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Condition,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
@@ -35,10 +35,10 @@ Conditions,,Retain as a polymer-specific property subtype; qualify with quantity
 Conductivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 CoolingRate,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 CurrentDensity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-CycleInformation,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+CycleInformation,Observation; Sequence,"Retain as a thermal-cycle condition with an additional sequence interpretation.",NanoMine; PMDco; QUDT/SOSA (comparison target),Candidate additional pattern
 DCDielectricConstant,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-Data,Observation,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-DataFormatType,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Candidate alignment; mapping not formalized
+Data,Provenance; Observation where relevant,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Local adaptation
+DataFormatType,Explicit Typing extension,"Retain as a classification term in the local hierarchy.",dcterms; PROV-O; BIBO/FaBiO (candidate),Local adaptation or extension
 Density,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 DielectricAndImpedanceSpectroscopyAnalysis,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 DielectricBreakdownStrength,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -51,7 +51,7 @@ ElongationAtYield,,Retain as a polymer-specific property subtype; qualify with q
 EmissionCurrent,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 EnergyDensity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Equipment,Observation,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-EssentialWorkOfFractureProcess,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+EssentialWorkOfFractureProcess,Local fracture process specialization,Retain as a local fracture-process specialization.,NanoMine; CRIPT; PMDco (comparison target),Domain specialization
 Experiment,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Experimenter,Agent-Role,Retain as the participant/role notion that qualifies research activity and provenance relationships.,prov:Agent; prov:Role; prov:Association,Candidate formal alignment
 ExposureTime,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -64,7 +64,7 @@ FillerComponentCompositionVolumeFraction,,"Retain as a polymer-material composit
 FillerComponentCompositionWeightFraction,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 FillerCompositionFraction,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 FillerCompositionFractionType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-FillerProperty,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+FillerProperty,Part-Whole and Quantity,Retain as a domain specialization through ComponentProperty.,NanoMine; CRIPT; PMDco (comparison target),Domain specialization
 Flexural,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 FlexuralCreep,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 FlexuralCreepProperty,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -79,7 +79,7 @@ FourierTransformInfraredSpectroscopy,Observation,"Retain as a polymer-specific c
 FractureProcess,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Funding,,Retain as a scoped class in the Research Activity module.,CRIPT; PROV-O (comparison target),Candidate alignment; mapping not formalized
 Hardness,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-HeatingRate,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+HeatingRate,Observation and Quantity,"Retain as a domain extension for calorimetric conditions.",NanoMine; PMDco; QUDT/SOSA (comparison target),Domain extension
 IZODArea,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 IZODImpactEnergy,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Impact,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -91,13 +91,14 @@ JIntegral,,Retain as a reusable cross-module notion with one canonical class ide
 Journal,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Candidate alignment; mapping not formalized
 KFactor,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 LinearElasticProcess,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-LiteratureType,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Candidate alignment; mapping not formalized
+LiteratureType,Explicit Typing extension,"Retain as a classification term in the local hierarchy.",dcterms; PROV-O; BIBO/FaBiO (candidate),Local adaptation or extension
 Location,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-LossPermitivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+LossPermittivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 LossTangent,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Magnification,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Material,Part-Whole,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Matrix,Part-Whole,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+MatrixAdditive,Local material-component property specialization,Retain as a matrix-specific component-property subtype rather than an additive material.,NanoMine; CRIPT; PMDco (comparison target),Domain specialization
 MatrixComponentCompositionVolumeFraction,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 MatrixComponentCompositionWeightFraction,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 MatrixProperty,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
@@ -117,12 +118,13 @@ PSTMolecularWeight,,"Retain as a polymer-material composition, component, or com
 ParticleDiameter,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 ParticleSurfaceTreatment,Part-Whole,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 ParticleSurfaceTreatmentProperty,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-PercolationThreshold,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-PhysicalProcess,Observation,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+PercolationThreshold,Quantity,Retain as a domain specialization of a quantity representing a critical constituent concentration.,NanoMine; PMDco; QUDT/SOSA (comparison target),Domain specialization
+PhysicalProcess,Sequence or Provenance where applicable,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Candidate or partial adaptation
 PhysicalProcessType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 PlasticElasticProcess,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 PointInTime,Temporal Extent,"Retain as a temporal notion used to qualify activities, roles, or property context.",time:TemporalEntity; time:Interval; time:Instant; time:TRS (candidate),Candidate formal alignment
 PoissonRatio,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+Polymer,Part-Whole,Retain as a domain specialization of Material within the adapted material pattern, with its own polymer-specific identifiers and classifications.,NanoMine; CRIPT; PMDco (comparison target),Domain specialization
 PolymerClassType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 PolymerMolecularWeight,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 PolymerMolecularWeightType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
@@ -130,7 +132,7 @@ PolymerPlasticType,,Retain as a controlled classification term in the local hier
 PolymerType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 PopulationDensity,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 PrecrackingProcess,Sequence,Retain as a scoped class in the Process module.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-Preload,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+Preload,Quantity,Retain as a domain specialization of a quantity used to specify initial loading.,NanoMine; PMDco; QUDT/SOSA (comparison target),Domain specialization
 Process,Sequence,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 ProcessType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Project,,Retain as a scoped class in the Research Activity module.,CRIPT; PROV-O (comparison target),Candidate alignment; mapping not formalized
@@ -139,16 +141,16 @@ Publisher,Provenance,"Retain as a bibliographic or file-provenance notion linked
 PulsedElectroAcoustic,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Quantity,Quantity,Retain as the reusable value-and-unit carrier for measurement and process context.,qudt:QuantityValue; qudt:hasUnit; qudt:value (candidate),Candidate formal alignment
 RamanSpectroscopy,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-RealPermitivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+RealPermittivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Reference,Provenance,"Retain as a bibliographic or file-provenance notion linked to data, citations, and references.",dcterms; PROV-O; BIBO/FaBiO (candidate),Candidate alignment; mapping not formalized
 ReferenceSystem,Temporal Extent,"Retain as a temporal notion used to qualify activities, roles, or property context.",time:TemporalEntity; time:Interval; time:Instant; time:TRS (candidate),Candidate formal alignment
-ResultData,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+ResultData,Observation,Retain as data produced by characterization; it may record observations, measurements, or derived results.,NanoMine; PMDco; SOSA (comparison target),Direct source-schema influence; mapping not formalized
 RheologicalProperty,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 RheometerType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 Rheometry,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 RheometryCharacteristic,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-SampleShape,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
-ScanningElectronMicroscopy,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+SampleShape,,Retain as a geometrical descriptor that is not necessarily quantitative.,NanoMine; CRIPT; PMDco (comparison target),Leave blank
+ScanningElectronMicroscopy,Observation,"Retain as a domain specialization through CharacterizationProcess.",NanoMine; PMDco; QUDT/SOSA (comparison target),Domain specialization
 Shear,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 ShearModulus,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 ShearStressAtBreak,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -157,10 +159,10 @@ Software,,Retain as a scoped class in the Process module.,NanoMine; CRIPT; PMDco
 SoftwareConfiguration,,Retain as a scoped class in the Process module.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 SpecificSurfaceArea,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Spectroscopy,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-StrainRate,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+StrainRate,Quantity,Retain as a domain specialization of a quantity representing the rate of strain change.,NanoMine; PMDco; QUDT/SOSA (comparison target),Domain specialization
 SurfaceArea,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 SurfaceResistivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-TacticityType,,Retain as a controlled classification term in the local hierarchy.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+TacticityType,Explicit Typing,Retain as a domain extension for polymer stereochemical classification.,NanoMine; CRIPT; PMDco (comparison target),Domain extension
 TemporalExtent,Temporal Extent,"Retain as a temporal notion used to qualify activities, roles, or property context.",time:TemporalEntity; time:Interval; time:Instant; time:TRS (candidate),Candidate formal alignment
 Tensile,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 TensileCreep,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
@@ -171,11 +173,11 @@ TensileCreepRecovery,,Retain as a polymer-specific property subtype; qualify wit
 TensileCreepRuptureStrength,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 TensileCreepRuptureTime,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 TensileCreepStrain,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-TensileModulus,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+TensileModulus,Quantity and Observation,Retain as a domain specialization through Property.,NanoMine; PMDco; QUDT/SOSA (comparison target),Domain specialization
 TensileStressAtBreak,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 TensileStressAtYield,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 TensileToughness,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-ThermochemicalMethod,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+ThermochemicalProcess,Observation,"Retain as a polymer-specific characterization process subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 ThermogravimetricAnalysis,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 TimeInterval,Temporal Extent,"Retain as a temporal notion used to qualify activities, roles, or property context.",time:TemporalEntity; time:Interval; time:Instant; time:TRS (candidate),Candidate formal alignment
 TotalSurfaceArea,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
@@ -184,8 +186,9 @@ UncertaintyType,Quantity,Retain as a controlled classification term in the local
 VirtualProcess,,Retain as a reusable cross-module notion with one canonical class identity.,NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 Viscosity,,"Retain as a polymer-material composition, component, or component-property subtype.",NanoMine; CRIPT; PMDco (comparison target),Direct source-schema influence; mapping not formalized
 VolumeResistivity,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-WebullParameter,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-WebullPlot,,Retain as a polymer-specific property subtype; qualify with quantity and condition where applicable.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+WeibullAnalysis,,Retain as a computational analysis process over measurement or other input data.,NanoMine; PMDco (comparison target),Direct source-schema influence; mapping not formalized
+WeibullParameter,,Retain as a property produced or used by Weibull analysis.,NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+WeibullPlot,Provenance,Retain as a data artifact produced by Weibull analysis.,NanoMine; PROV-O (comparison target),Direct source-schema influence; mapping not formalized
 WorkingDistance,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
 XrayDiffractionAndScattering,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
-XrayPhotonelectronSpectroscopy,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
+XrayPhotoelectronSpectroscopy,Observation,"Retain as a polymer-specific characterization method, setting, or result subtype.",NanoMine; PMDco; QUDT/SOSA (comparison target),Direct source-schema influence; mapping not formalized
