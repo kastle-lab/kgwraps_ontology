@@ -1394,6 +1394,7 @@ polymodo-ont:ACDielectricDispersion rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#AcceleratingVoltage
 polymodo-ont:AcceleratingVoltage rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:Condition ;
                                  rdfs:comment "A condition specifying the electrical potential used to accelerate charged particles in an electron microscopy instrument." ;
                                  rdfs:label "Accelerating Voltage" .
 
@@ -1495,6 +1496,7 @@ polymodo-ont:Author rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#CapillarySize
 polymodo-ont:CapillarySize rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:Condition ;
                            rdfs:comment "A condition specifying a characteristic dimension of the capillary used during rheometric characterization." ;
                            rdfs:label "Capillary Size" .
 
@@ -1724,6 +1726,7 @@ polymodo-ont:Conductivity rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#CoolingRate
 polymodo-ont:CoolingRate rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:Condition ;
                          rdfs:comment "A condition specifying the rate at which temperature is decreased during a process." ;
                          rdfs:label "Cooling Rate" .
 
@@ -1737,6 +1740,7 @@ polymodo-ont:CurrentDensity rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#CycleInformation
 polymodo-ont:CycleInformation rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:Condition ;
                               rdfs:comment "A condition describing the sequence or repetition of thermal cycles during characterization." ;
                               rdfs:label "Cycle Information" .
 
@@ -1873,6 +1877,7 @@ polymodo-ont:ElongationAtYield rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#EmissionCurrent
 polymodo-ont:EmissionCurrent rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Condition ;
                              rdfs:comment "A condition specifying the electron emission current during characterization." ;
                              rdfs:label "Emission Current" .
 
@@ -1992,6 +1997,7 @@ polymodo-ont:Experimenter rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#ExposureTime
 polymodo-ont:ExposureTime rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:Condition ;
                           rdfs:comment "A condition specifying the duration over which a signal or image is acquired." ;
                           rdfs:label "Exposure Time" .
 
@@ -2180,6 +2186,7 @@ polymodo-ont:Hardness rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#HeatingRate
 polymodo-ont:HeatingRate rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:Condition ;
                          rdfs:comment "A condition specifying the rate at which temperature is increased during a process." ;
                          rdfs:label "Heating Rate" .
 
@@ -2324,6 +2331,7 @@ polymodo-ont:LossTangent rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#Magnification
 polymodo-ont:Magnification rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:Condition ;
                            rdfs:comment "A condition specifying the ratio of the apparent image size to the corresponding object size." ;
                            rdfs:label "Magnification" .
 
@@ -3290,6 +3298,7 @@ polymodo-ont:WeibullPlot rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#WorkingDistance
 polymodo-ont:WorkingDistance rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Condition ;
                              rdfs:comment "A condition specifying the distance between the specimen and a designated reference point of the imaging instrument." ;
                              rdfs:label "Working Distance" .
 
