@@ -22,6 +22,10 @@ PolyMoDO is a modular ontology design for representing polymer-materials researc
 | Measurement | Characterization methods, microscopy, equipment, result data, and method settings. |
 | Provenance | Data, files, formats, citations, references, authors, journals, and publishers. |
 
+## Validation
+
+See [Validation instructions](documentation/validation.md).
+
 ## Contributing
 Contributions are welcome by the public. These guidelines help keep the ontology usable, citable, and maintainable, and support its publication as a Semantic Web resource.
 
