@@ -1,0 +1,2846 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://kastle-lab.org/polymodo/shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PolyMoDOShapes a owl:Ontology ;
+    rdfs:label "PolyMoDO SHACL shapes"@en ;
+    rdfs:comment "Checks for contradictions in recorded PolyMoDO values under Open World Assumption, so some missing values will be permitted."@en .
+
+shape:ACDielectricDispersionShape a sh:NodeShape ;
+    sh:node shape:DielectricPropertyShape,
+        shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:ACDielectricDispersion .
+
+shape:AcceleratingVoltageShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:AcceleratingVoltage .
+
+shape:AdditiveComponentCompositionVolumeFractionShape a sh:NodeShape ;
+    sh:node shape:AdditivePropertyShape,
+        shape:ComponentCompositionVolumeFractionShape ;
+    sh:targetClass polymodo-ont:AdditiveComponentCompositionVolumeFraction .
+
+shape:AdditiveComponentCompositionWeightFractionShape a sh:NodeShape ;
+    sh:node shape:AdditivePropertyShape,
+        shape:ComponentCompositionWeightFractionShape ;
+    sh:targetClass polymodo-ont:AdditiveComponentCompositionWeightFraction .
+
+shape:AdditivePropertyShape a sh:NodeShape ;
+    sh:node shape:ComponentPropertyShape ;
+    sh:targetClass polymodo-ont:AdditiveProperty .
+
+shape:AdditiveShape a sh:NodeShape ;
+    sh:node shape:MaterialComponentShape ;
+    sh:targetClass polymodo-ont:Additive .
+
+shape:AgentRoleShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:AgentRole .
+
+shape:AgentShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Agent .
+
+shape:ArcResistanceShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:ArcResistance .
+
+shape:AspectRatioShape a sh:NodeShape ;
+    sh:node shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:AspectRatio .
+
+shape:AtomicForceMicroscopyShape a sh:NodeShape ;
+    sh:node shape:MicroscopyShape ;
+    sh:targetClass polymodo-ont:AtomicForceMicroscopy .
+
+shape:AuthorShape a sh:NodeShape ;
+    sh:node shape:AgentRoleShape ;
+    sh:targetClass polymodo-ont:Author .
+
+shape:CapillarySizeShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:CapillarySize .
+
+shape:CharacterizationProcessShape a sh:NodeShape ;
+    sh:node shape:PhysicalProcessShape ;
+    sh:targetClass polymodo-ont:CharacterizationProcess .
+
+shape:CharpyImpactEnergyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:CharpyImpactEnergy .
+
+shape:CitationShape a sh:NodeShape ;
+    sh:not [ sh:class polymodo-ont:Reference ] ;
+    sh:targetClass polymodo-ont:Citation .
+
+shape:CitationTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:CitationType .
+
+shape:ComplexTemporalExtentShape a sh:NodeShape ;
+    sh:node shape:TemporalExtentShape ;
+    sh:targetClass polymodo-ont:ComplexTemporalExtent .
+
+shape:ComponentCompositionVolumeFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentPropertyShape ;
+    sh:targetClass polymodo-ont:ComponentCompositionVolumeFraction .
+
+shape:ComponentCompositionWeightFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentPropertyShape ;
+    sh:targetClass polymodo-ont:ComponentCompositionWeightFraction .
+
+shape:ComponentPropertyShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:ComponentProperty .
+
+shape:CompressionModulusShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:CompressionModulus .
+
+shape:CompressionStressAtBreakShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:CompressionStressAtBreak .
+
+shape:CompressionStressAtYieldShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:CompressionStressAtYield .
+
+shape:CompressiveCreepPropertyShape a sh:NodeShape ;
+    sh:node shape:RheologicalPropertyShape ;
+    sh:targetClass polymodo-ont:CompressiveCreepProperty .
+
+shape:CompressiveCreepRuptureStrengthShape a sh:NodeShape ;
+    sh:node shape:CompressiveCreepPropertyShape ;
+    sh:targetClass polymodo-ont:CompressiveCreepRuptureStrength .
+
+shape:CompressiveCreepRuptureTimeShape a sh:NodeShape ;
+    sh:node shape:CompressiveCreepPropertyShape ;
+    sh:targetClass polymodo-ont:CompressiveCreepRuptureTime .
+
+shape:CompressiveCreepStrainShape a sh:NodeShape ;
+    sh:node shape:CompressiveCreepPropertyShape ;
+    sh:targetClass polymodo-ont:CompressiveCreepStrain .
+
+shape:CompressivePropertyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:CompressiveProperty .
+
+shape:CompressiveToughnessShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:CompressiveToughness .
+
+shape:ComputationForcefieldShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:ComputationForcefield .
+
+shape:ComputationTypeShape a sh:NodeShape ;
+    sh:node shape:ProcessTypeShape ;
+    sh:targetClass polymodo-ont:ComputationType .
+
+shape:ComputationalProcessShape a sh:NodeShape ;
+    sh:node shape:VirtualProcessShape ;
+    sh:property [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path polymodo-ont:hasType ] ;
+    sh:targetClass polymodo-ont:ComputationalProcess .
+
+shape:ConditionShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Condition .
+
+shape:ConditionalPropertyShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:ConditionalProperty .
+
+shape:ConductivityShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:Conductivity .
+
+shape:CoolingRateShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:CoolingRate .
+
+shape:CurrentDensityShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:CurrentDensity .
+
+shape:CycleInformationShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:CycleInformation .
+
+shape:DCDielectricConstantShape a sh:NodeShape ;
+    sh:node shape:DielectricPropertyShape,
+        shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:DCDielectricConstant .
+
+shape:DataFormatTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:DataFormatType .
+
+shape:DataShape a sh:NodeShape ;
+    sh:property [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path polymodo-ont:hasType ] ;
+    sh:targetClass polymodo-ont:Data .
+
+shape:DensityShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:Density .
+
+shape:DielectricBreakdownStrengthShape a sh:NodeShape ;
+    sh:node shape:DielectricPropertyShape,
+        shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:DielectricBreakdownStrength .
+
+shape:DielectricImpedanceSpectroscopyAnalysisShape a sh:NodeShape ;
+    sh:node shape:SpectroscopyShape ;
+    sh:targetClass polymodo-ont:DielectricImpedanceSpectroscopyAnalysis .
+
+shape:DielectricPropertyShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:DielectricProperty .
+
+shape:DifferentialScanningCalorimetryShape a sh:NodeShape ;
+    sh:node shape:ThermalAnalysisShape ;
+    sh:targetClass polymodo-ont:DifferentialScanningCalorimetry .
+
+shape:DynamicMechanicalAnalysisShape a sh:NodeShape ;
+    sh:node shape:ThermalAnalysisShape ;
+    sh:targetClass polymodo-ont:DynamicMechanicalAnalysis .
+
+shape:ElectricalPropertyShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:ElectricalProperty .
+
+shape:ElectrometryShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:Electrometry .
+
+shape:ElongationAtBreakShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ElongationAtBreak .
+
+shape:ElongationAtYieldShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ElongationAtYield .
+
+shape:EmissionCurrentShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:EmissionCurrent .
+
+shape:EnergyDensityShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:EnergyDensity .
+
+shape:EquipmentShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Equipment .
+
+shape:EssentialWorkOfFractureProcessShape a sh:NodeShape ;
+    sh:node shape:FractureProcessShape ;
+    sh:targetClass polymodo-ont:EssentialWorkOfFractureProcess .
+
+shape:ExperimentShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Experiment .
+
+shape:ExperimenterShape a sh:NodeShape ;
+    sh:node shape:AgentRoleShape ;
+    sh:targetClass polymodo-ont:Experimenter .
+
+shape:ExposureTimeShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:ExposureTime .
+
+shape:FiberTensileElongationShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FiberTensileElongation .
+
+shape:FiberTensileModulusShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FiberTensileModulus .
+
+shape:FiberTensileStrengthShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FiberTensileStrength .
+
+shape:FileShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:File .
+
+shape:FillerComponentCompositionVolumeFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentCompositionVolumeFractionShape,
+        shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:FillerComponentCompositionVolumeFraction .
+
+shape:FillerComponentCompositionWeightFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentCompositionWeightFractionShape,
+        shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:FillerComponentCompositionWeightFraction .
+
+shape:FillerCompositionFractionShape a sh:NodeShape ;
+    sh:node shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:FillerCompositionFraction .
+
+shape:FillerCompositionFractionTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:FillerCompositionFractionType .
+
+shape:FillerPropertyShape a sh:NodeShape ;
+    sh:node shape:ComponentPropertyShape ;
+    sh:targetClass polymodo-ont:FillerProperty .
+
+shape:FillerShape a sh:NodeShape ;
+    sh:node shape:MaterialComponentShape ;
+    sh:targetClass polymodo-ont:Filler .
+
+shape:FirstProcessShape a sh:NodeShape ;
+    sh:node shape:ProcessShape ;
+    sh:targetClass polymodo-ont:FirstProcess .
+
+shape:FlexuralCreepPropertyShape a sh:NodeShape ;
+    sh:node shape:RheologicalPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralCreepProperty .
+
+shape:FlexuralCreepRuptureStrainShape a sh:NodeShape ;
+    sh:node shape:FlexuralCreepPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralCreepRuptureStrain .
+
+shape:FlexuralCreepRuptureStrengthShape a sh:NodeShape ;
+    sh:node shape:FlexuralCreepPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralCreepRuptureStrength .
+
+shape:FlexuralCreepRuptureTimeShape a sh:NodeShape ;
+    sh:node shape:FlexuralCreepPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralCreepRuptureTime .
+
+shape:FlexuralModulusShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralModulus .
+
+shape:FlexuralPropertyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralProperty .
+
+shape:FlexuralStressAtBreakShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralStressAtBreak .
+
+shape:FlexuralStressAtYieldShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralStressAtYield .
+
+shape:FlexuralToughnessShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:FlexuralToughness .
+
+shape:FourierTransformInfraredSpectroscopyShape a sh:NodeShape ;
+    sh:node shape:SpectroscopyShape ;
+    sh:targetClass polymodo-ont:FourierTransformInfraredSpectroscopy .
+
+shape:FractureProcessShape a sh:NodeShape ;
+    sh:node shape:PhysicalProcessShape ;
+    sh:targetClass polymodo-ont:FractureProcess .
+
+shape:FundingShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Funding .
+
+shape:HardnessShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:Hardness .
+
+shape:HeatingRateShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:HeatingRate .
+
+shape:IZODAreaShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:IZODArea .
+
+shape:IZODImpactEnergyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:IZODImpactEnergy .
+
+shape:ImpactPropertyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ImpactProperty .
+
+shape:ImpactToughnessShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ImpactToughness .
+
+shape:ImpedanceShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:Impedance .
+
+shape:IngredientShape a sh:NodeShape ;
+    sh:node shape:MaterialShape ;
+    sh:targetClass polymodo-ont:Ingredient .
+
+shape:InventoryShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Inventory .
+
+shape:JIntegralShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:JIntegral .
+
+shape:JournalShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Journal .
+
+shape:KFactorShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:KFactor .
+
+shape:LastProcessShape a sh:NodeShape ;
+    sh:node shape:ProcessShape ;
+    sh:targetClass polymodo-ont:LastProcess .
+
+shape:LinearElasticProcessShape a sh:NodeShape ;
+    sh:node shape:FractureProcessShape ;
+    sh:targetClass polymodo-ont:LinearElasticProcess .
+
+shape:LiteratureTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:LiteratureType .
+
+shape:LocationShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Location .
+
+shape:LossPermittivityShape a sh:NodeShape ;
+    sh:node shape:DielectricPropertyShape ;
+    sh:targetClass polymodo-ont:LossPermittivity .
+
+shape:LossTangentShape a sh:NodeShape ;
+    sh:node shape:DielectricPropertyShape ;
+    sh:targetClass polymodo-ont:LossTangent .
+
+shape:MagnificationShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:Magnification .
+
+shape:MaterialComponentShape a sh:NodeShape ;
+    sh:node shape:MaterialShape ;
+    sh:targetClass polymodo-ont:MaterialComponent .
+
+shape:MaterialShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Material .
+
+shape:MatrixAdditiveShape a sh:NodeShape ;
+    sh:node shape:MatrixPropertyShape ;
+    sh:targetClass polymodo-ont:MatrixAdditive .
+
+shape:MatrixComponentCompositionVolumeFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentCompositionVolumeFractionShape,
+        shape:MatrixPropertyShape ;
+    sh:targetClass polymodo-ont:MatrixComponentCompositionVolumeFraction .
+
+shape:MatrixComponentCompositionWeightFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentCompositionWeightFractionShape,
+        shape:MatrixPropertyShape ;
+    sh:targetClass polymodo-ont:MatrixComponentCompositionWeightFraction .
+
+shape:MatrixPropertyShape a sh:NodeShape ;
+    sh:node shape:ComponentPropertyShape ;
+    sh:targetClass polymodo-ont:MatrixProperty .
+
+shape:MatrixShape a sh:NodeShape ;
+    sh:node shape:MaterialComponentShape ;
+    sh:targetClass polymodo-ont:Matrix .
+
+shape:MechanicalPropertyShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:MechanicalProperty .
+
+shape:MicroscopyShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:Microscopy .
+
+shape:NonSphericalShapeDepthShape a sh:NodeShape ;
+    sh:node shape:NonSphericalShapeDimensionShape ;
+    sh:targetClass polymodo-ont:NonSphericalShapeDepth .
+
+shape:NonSphericalShapeDimensionShape a sh:NodeShape ;
+    sh:node shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:NonSphericalShapeDimension .
+
+shape:NonSphericalShapeLengthShape a sh:NodeShape ;
+    sh:node shape:NonSphericalShapeDimensionShape ;
+    sh:targetClass polymodo-ont:NonSphericalShapeLength .
+
+shape:NonSphericalShapeWidthShape a sh:NodeShape ;
+    sh:node shape:NonSphericalShapeDimensionShape ;
+    sh:targetClass polymodo-ont:NonSphericalShapeWidth .
+
+shape:NotchShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:Notch .
+
+shape:NuclearMagneticResonanceShape a sh:NodeShape ;
+    sh:node shape:SpectroscopyShape ;
+    sh:targetClass polymodo-ont:NuclearMagneticResonance .
+
+shape:OpticalMicroscopyShape a sh:NodeShape ;
+    sh:node shape:MicroscopyShape ;
+    sh:targetClass polymodo-ont:OpticalMicroscopy .
+
+shape:PSTComponentCompositionVolumeFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentCompositionVolumeFractionShape,
+        shape:ParticleSurfaceTreatmentPropertyShape ;
+    sh:targetClass polymodo-ont:PSTComponentCompositionVolumeFraction .
+
+shape:PSTComponentCompositionWeightFractionShape a sh:NodeShape ;
+    sh:node shape:ComponentCompositionWeightFractionShape,
+        shape:ParticleSurfaceTreatmentPropertyShape ;
+    sh:targetClass polymodo-ont:PSTComponentCompositionWeightFraction .
+
+shape:PSTMolecularWeightShape a sh:NodeShape ;
+    sh:node shape:ParticleSurfaceTreatmentPropertyShape ;
+    sh:targetClass polymodo-ont:PSTMolecularWeight .
+
+shape:ParticleDiameterShape a sh:NodeShape ;
+    sh:node shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:ParticleDiameter .
+
+shape:ParticleSurfaceTreatmentPropertyShape a sh:NodeShape ;
+    sh:node shape:ComponentPropertyShape ;
+    sh:targetClass polymodo-ont:ParticleSurfaceTreatmentProperty .
+
+shape:ParticleSurfaceTreatmentShape a sh:NodeShape ;
+    sh:node shape:MaterialComponentShape ;
+    sh:targetClass polymodo-ont:ParticleSurfaceTreatment .
+
+shape:PercolationThresholdShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:PercolationThreshold .
+
+shape:PhysicalProcessShape a sh:NodeShape ;
+    sh:node shape:ProcessShape ;
+    sh:property [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path polymodo-ont:hasType ] ;
+    sh:targetClass polymodo-ont:PhysicalProcess .
+
+shape:PhysicalProcessTypeShape a sh:NodeShape ;
+    sh:node shape:ProcessTypeShape ;
+    sh:targetClass polymodo-ont:PhysicalProcessType .
+
+shape:PlasticElasticProcessShape a sh:NodeShape ;
+    sh:node shape:FractureProcessShape ;
+    sh:targetClass polymodo-ont:PlasticElasticProcess .
+
+shape:PointInTimeShape a sh:NodeShape ;
+    sh:node shape:ComplexTemporalExtentShape ;
+    sh:not [ sh:class polymodo-ont:TimeInterval ] ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:hasValue ] ;
+    sh:targetClass polymodo-ont:PointInTime .
+
+shape:PoissonRatioShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:PoissonRatio .
+
+shape:PolyMoDOShapes a owl:Ontology ;
+    rdfs:label "PolyMoDO SHACL shapes"@en ;
+    rdfs:comment "Checks for contradictions in recorded PolyMoDO values. Missing values are permitted."@en .
+
+shape:PolymerClassTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:PolymerClassType .
+
+shape:PolymerMolecularWeightShape a sh:NodeShape ;
+    sh:node shape:MatrixPropertyShape ;
+    sh:targetClass polymodo-ont:PolymerMolecularWeight .
+
+shape:PolymerMolecularWeightTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:PolymerMolecularWeightType .
+
+shape:PolymerPlasticTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:PolymerPlasticType .
+
+shape:PolymerShape a sh:NodeShape ;
+    sh:node shape:MaterialShape ;
+    sh:targetClass polymodo-ont:Polymer .
+
+shape:PolymerTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:PolymerType .
+
+shape:PopulationDensityShape a sh:NodeShape ;
+    sh:node shape:ParticleSurfaceTreatmentPropertyShape ;
+    sh:targetClass polymodo-ont:PopulationDensity .
+
+shape:PrecrackingProcessShape a sh:NodeShape ;
+    sh:node shape:PhysicalProcessShape ;
+    sh:targetClass polymodo-ont:PrecrackingProcess .
+
+shape:PreloadShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:Preload .
+
+shape:PressureShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:Pressure .
+
+shape:ProcessShape a sh:NodeShape ;
+    sh:property [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path polymodo-ont:hasType ] ;
+    sh:targetClass polymodo-ont:Process .
+
+shape:ProcessTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:ProcessType .
+
+shape:ProjectShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Project .
+
+shape:PropertyShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Property .
+
+shape:PublisherShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Publisher .
+
+shape:PulsedElectroAcousticShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:PulsedElectroAcoustic .
+
+shape:QuantityShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:hasValue ] ;
+    sh:targetClass polymodo-ont:Quantity .
+
+shape:RamanSpectroscopyShape a sh:NodeShape ;
+    sh:node shape:SpectroscopyShape ;
+    sh:targetClass polymodo-ont:RamanSpectroscopy .
+
+shape:RealPermittivityShape a sh:NodeShape ;
+    sh:node shape:DielectricPropertyShape ;
+    sh:targetClass polymodo-ont:RealPermittivity .
+
+shape:ReferenceShape a sh:NodeShape ;
+    sh:not [ sh:class polymodo-ont:Citation ] ;
+    sh:targetClass polymodo-ont:Reference .
+
+shape:ReferenceSystemShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:ReferenceSystem .
+
+shape:ResultDataShape a sh:NodeShape ;
+    sh:node shape:DataShape ;
+    sh:targetClass polymodo-ont:ResultData .
+
+shape:RheologicalPropertyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:RheologicalProperty .
+
+shape:RheometerTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:RheometerType .
+
+shape:RheometryShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:Rheometry .
+
+shape:SampleShapeShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:SampleShape .
+
+shape:ScanningElectronMicroscopyShape a sh:NodeShape ;
+    sh:node shape:MicroscopyShape ;
+    sh:targetClass polymodo-ont:ScanningElectronMicroscopy .
+
+shape:ShearModulusShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ShearModulus .
+
+shape:ShearPropertyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ShearProperty .
+
+shape:ShearStressAtBreakShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ShearStressAtBreak .
+
+shape:ShearStressAtYieldShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:ShearStressAtYield .
+
+shape:SoftwareConfigurationShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:SoftwareConfiguration .
+
+shape:SoftwareShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:Software .
+
+shape:SpecificSurfaceAreaShape a sh:NodeShape ;
+    sh:node shape:SurfaceAreaShape ;
+    sh:targetClass polymodo-ont:SpecificSurfaceArea .
+
+shape:SpectroscopyShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:Spectroscopy .
+
+shape:StrainRateShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:StrainRate .
+
+shape:SurfaceAreaShape a sh:NodeShape ;
+    sh:node shape:FillerPropertyShape ;
+    sh:targetClass polymodo-ont:SurfaceArea .
+
+shape:SurfaceResistivityShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:SurfaceResistivity .
+
+shape:TacticityTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:TacticityType .
+
+shape:TemperatureShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:Temperature .
+
+shape:TemporalExtentShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:TemporalExtent .
+
+shape:TensileCreepComplianceShape a sh:NodeShape ;
+    sh:node shape:TensileCreepPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepCompliance .
+
+shape:TensileCreepModulusShape a sh:NodeShape ;
+    sh:node shape:TensileCreepPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepModulus .
+
+shape:TensileCreepPropertyShape a sh:NodeShape ;
+    sh:node shape:RheologicalPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepProperty .
+
+shape:TensileCreepRecoveryShape a sh:NodeShape ;
+    sh:node shape:TensileCreepPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepRecovery .
+
+shape:TensileCreepRuptureStrengthShape a sh:NodeShape ;
+    sh:node shape:TensileCreepPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepRuptureStrength .
+
+shape:TensileCreepRuptureTimeShape a sh:NodeShape ;
+    sh:node shape:TensileCreepPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepRuptureTime .
+
+shape:TensileCreepStrainShape a sh:NodeShape ;
+    sh:node shape:TensileCreepPropertyShape ;
+    sh:targetClass polymodo-ont:TensileCreepStrain .
+
+shape:TensileModulusShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:TensileModulus .
+
+shape:TensilePropertyShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:TensileProperty .
+
+shape:TensileStressAtBreakShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:TensileStressAtBreak .
+
+shape:TensileStressAtYieldShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:TensileStressAtYield .
+
+shape:TensileToughnessShape a sh:NodeShape ;
+    sh:node shape:MechanicalPropertyShape ;
+    sh:targetClass polymodo-ont:TensileToughness .
+
+shape:ThermalAnalysisShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:ThermalAnalysis .
+
+shape:ThermalPropertyShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:ThermalProperty .
+
+shape:ThermogravimetricAnalysisShape a sh:NodeShape ;
+    sh:node shape:ThermalAnalysisShape ;
+    sh:targetClass polymodo-ont:ThermogravimetricAnalysis .
+
+shape:TimeIntervalShape a sh:NodeShape ;
+    sh:node shape:ComplexTemporalExtentShape ;
+    sh:not [ sh:class polymodo-ont:PointInTime ] ;
+    sh:targetClass polymodo-ont:TimeInterval .
+
+shape:TotalSurfaceAreaShape a sh:NodeShape ;
+    sh:node shape:SurfaceAreaShape ;
+    sh:targetClass polymodo-ont:TotalSurfaceArea .
+
+shape:TransmissionElectronMicroscopyShape a sh:NodeShape ;
+    sh:node shape:MicroscopyShape ;
+    sh:targetClass polymodo-ont:TransmissionElectronMicroscopy .
+
+shape:UncertaintyTypeShape a sh:NodeShape ;
+    sh:targetClass polymodo-ont:UncertaintyType .
+
+shape:VirtualProcessShape a sh:NodeShape ;
+    sh:node shape:ProcessShape ;
+    sh:targetClass polymodo-ont:VirtualProcess .
+
+shape:ViscosityShape a sh:NodeShape ;
+    sh:node shape:RheologicalPropertyShape ;
+    sh:targetClass polymodo-ont:Viscosity .
+
+shape:VolumeResistivityShape a sh:NodeShape ;
+    sh:node shape:ElectricalPropertyShape ;
+    sh:targetClass polymodo-ont:VolumeResistivity .
+
+shape:VolumetricPropertyShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:VolumetricProperty .
+
+shape:WeibullAnalysisShape a sh:NodeShape ;
+    sh:node shape:ComputationalProcessShape ;
+    sh:targetClass polymodo-ont:WeibullAnalysis .
+
+shape:WeibullParameterShape a sh:NodeShape ;
+    sh:node shape:PropertyShape ;
+    sh:targetClass polymodo-ont:WeibullParameter .
+
+shape:WeibullPlotShape a sh:NodeShape ;
+    sh:node shape:DataShape ;
+    sh:targetClass polymodo-ont:WeibullPlot .
+
+shape:WorkingDistanceShape a sh:NodeShape ;
+    sh:node shape:ConditionShape ;
+    sh:targetClass polymodo-ont:WorkingDistance .
+
+shape:XrayDiffractionScatteringShape a sh:NodeShape ;
+    sh:node shape:CharacterizationProcessShape ;
+    sh:targetClass polymodo-ont:XrayDiffractionScattering .
+
+shape:XrayPhotoelectronSpectroscopyShape a sh:NodeShape ;
+    sh:node shape:SpectroscopyShape ;
+    sh:targetClass polymodo-ont:XrayPhotoelectronSpectroscopy .
+
+shape:publisherDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf dcterms:publisher .
+
+shape:publisherRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Publisher ;
+    sh:path dcterms:publisher ;
+    sh:targetSubjectsOf dcterms:publisher .
+
+shape:asAcademicReferenceDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Citation ;
+    sh:targetSubjectsOf polymodo-ont:asAcademicReference .
+
+shape:asAcademicReferenceRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:path polymodo-ont:asAcademicReference ;
+    sh:targetSubjectsOf polymodo-ont:asAcademicReference .
+
+shape:asStringDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:AgentRole ] [ sh:class polymodo-ont:Citation ] [ sh:class polymodo-ont:CitationType ] [ sh:class polymodo-ont:DataFormatType ] [ sh:class polymodo-ont:Funding ] [ sh:class polymodo-ont:Inventory ] [ sh:class polymodo-ont:Journal ] [ sh:class polymodo-ont:LiteratureType ] [ sh:class polymodo-ont:Location ] [ sh:class polymodo-ont:ProcessType ] [ sh:class polymodo-ont:Publisher ] [ sh:class polymodo-ont:ReferenceSystem ] [ sh:class polymodo-ont:RheometerType ] [ sh:class polymodo-ont:UncertaintyType ] ) ;
+    sh:targetSubjectsOf polymodo-ont:asString .
+
+shape:asStringRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:asString ;
+    sh:targetSubjectsOf polymodo-ont:asString .
+
+shape:assumesAuthorshipDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Agent ;
+    sh:targetSubjectsOf polymodo-ont:assumesAuthorship .
+
+shape:assumesAuthorshipRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:path polymodo-ont:assumesAuthorship ;
+    sh:targetSubjectsOf polymodo-ont:assumesAuthorship .
+
+shape:assumesExperimenterRoleDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Agent ;
+    sh:targetSubjectsOf polymodo-ont:assumesExperimenterRole .
+
+shape:assumesExperimenterRoleRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:path polymodo-ont:assumesExperimenterRole ;
+    sh:targetSubjectsOf polymodo-ont:assumesExperimenterRole .
+
+shape:atQuantityDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:atQuantity .
+
+shape:atQuantityRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:path polymodo-ont:atQuantity ;
+    sh:targetSubjectsOf polymodo-ont:atQuantity .
+
+shape:containsDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:contains .
+
+shape:containsRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:contains ;
+    sh:targetSubjectsOf polymodo-ont:contains .
+
+shape:dependsOnConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:dependsOnCondition .
+
+shape:dependsOnConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:dependsOnCondition ;
+    sh:targetSubjectsOf polymodo-ont:dependsOnCondition .
+
+shape:endsAtDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:endsAt .
+
+shape:endsAtRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:endsAt ;
+    sh:targetSubjectsOf polymodo-ont:endsAt .
+
+shape:hasAbbreviationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasAbbreviation .
+
+shape:hasAbbreviationRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasAbbreviation ;
+    sh:targetSubjectsOf polymodo-ont:hasAbbreviation .
+
+shape:hasAcceleratingVoltageDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasAcceleratingVoltage .
+
+shape:hasAcceleratingVoltageRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasAcceleratingVoltage ;
+    sh:targetSubjectsOf polymodo-ont:hasAcceleratingVoltage .
+
+shape:hasAdditiveComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasAdditiveComponent .
+
+shape:hasAdditiveComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasAdditiveComponent ;
+    sh:targetSubjectsOf polymodo-ont:hasAdditiveComponent .
+
+shape:hasAlgorithmDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:hasAlgorithm .
+
+shape:hasAlgorithmRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasAlgorithm ;
+    sh:targetSubjectsOf polymodo-ont:hasAlgorithm .
+
+shape:hasArXivIDDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasArXivID .
+
+shape:hasArXivIDRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasArXivID ;
+    sh:targetSubjectsOf polymodo-ont:hasArXivID .
+
+shape:hasAuthorDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasAuthor .
+
+shape:hasAuthorRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:path polymodo-ont:hasAuthor ;
+    sh:targetSubjectsOf polymodo-ont:hasAuthor .
+
+shape:hasAwardNumberDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Funding ;
+    sh:targetSubjectsOf polymodo-ont:hasAwardNumber .
+
+shape:hasAwardNumberRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasAwardNumber ;
+    sh:targetSubjectsOf polymodo-ont:hasAwardNumber .
+
+shape:hasBigSMILESDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasBigSMILES .
+
+shape:hasBigSMILESRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasBigSMILES ;
+    sh:targetSubjectsOf polymodo-ont:hasBigSMILES .
+
+shape:hasBuildingBlockTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:ComputationForcefield ;
+    sh:targetSubjectsOf polymodo-ont:hasBuildingBlockType .
+
+shape:hasBuildingBlockTypeRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasBuildingBlockType ;
+    sh:targetSubjectsOf polymodo-ont:hasBuildingBlockType .
+
+shape:hasCapillarySizeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasCapillarySize .
+
+shape:hasCapillarySizeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasCapillarySize ;
+    sh:targetSubjectsOf polymodo-ont:hasCapillarySize .
+
+shape:hasChemicalNameDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasChemicalName .
+
+shape:hasChemicalNameRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasChemicalName ;
+    sh:targetSubjectsOf polymodo-ont:hasChemicalName .
+
+shape:hasCitationDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] [ sh:class polymodo-ont:Property ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasCitation .
+
+shape:hasCitationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Citation ;
+    sh:path polymodo-ont:hasCitation ;
+    sh:targetSubjectsOf polymodo-ont:hasCitation .
+
+shape:hasCitationTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Citation ;
+    sh:targetSubjectsOf polymodo-ont:hasCitationType .
+
+shape:hasCitationTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:CitationType ;
+    sh:path polymodo-ont:hasCitationType ;
+    sh:targetSubjectsOf polymodo-ont:hasCitationType .
+
+shape:hasCoarseGrainedMappingDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:ComputationForcefield ;
+    sh:targetSubjectsOf polymodo-ont:hasCoarseGrainedMapping .
+
+shape:hasCoarseGrainedMappingRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasCoarseGrainedMapping ;
+    sh:targetSubjectsOf polymodo-ont:hasCoarseGrainedMapping .
+
+shape:hasComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasComponent .
+
+shape:hasComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasComponent ;
+    sh:targetSubjectsOf polymodo-ont:hasComponent .
+
+shape:hasComponentPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasComponentProperty .
+
+shape:hasComponentPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasComponentProperty ;
+    sh:targetSubjectsOf polymodo-ont:hasComponentProperty .
+
+shape:hasComputationForcefieldDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasComputationForcefield .
+
+shape:hasComputationForcefieldRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:ComputationForcefield ;
+    sh:path polymodo-ont:hasComputationForcefield ;
+    sh:targetSubjectsOf polymodo-ont:hasComputationForcefield .
+
+shape:hasConditionDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] [ sh:class polymodo-ont:Property ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasCondition .
+
+shape:hasConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasCondition ;
+    sh:targetSubjectsOf polymodo-ont:hasCondition .
+
+shape:hasConstitutionalUnitDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasConstitutionalUnit .
+
+shape:hasConstitutionalUnitRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasConstitutionalUnit ;
+    sh:targetSubjectsOf polymodo-ont:hasConstitutionalUnit .
+
+shape:hasCoolingRateDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasCoolingRate .
+
+shape:hasCoolingRateRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasCoolingRate ;
+    sh:targetSubjectsOf polymodo-ont:hasCoolingRate .
+
+shape:hasCrystalPhaseDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasCrystalPhase .
+
+shape:hasCrystalPhaseRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasCrystalPhase ;
+    sh:targetSubjectsOf polymodo-ont:hasCrystalPhase .
+
+shape:hasCycleInformationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasCycleInformation .
+
+shape:hasCycleInformationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasCycleInformation ;
+    sh:targetSubjectsOf polymodo-ont:hasCycleInformation .
+
+shape:hasDOIDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasDOI .
+
+shape:hasDOIRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:path polymodo-ont:hasDOI ;
+    sh:targetSubjectsOf polymodo-ont:hasDOI .
+
+shape:hasDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:hasData .
+
+shape:hasDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:hasData ;
+    sh:targetSubjectsOf polymodo-ont:hasData .
+
+shape:hasDescriptionDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:ComputationForcefield ] [ sh:class polymodo-ont:Condition ] [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Equipment ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Funding ] [ sh:class polymodo-ont:Material ] [ sh:class polymodo-ont:Process ] [ sh:class polymodo-ont:Project ] [ sh:class polymodo-ont:Property ] [ sh:class polymodo-ont:Software ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasDescription .
+
+shape:hasDescriptionRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasDescription ;
+    sh:targetSubjectsOf polymodo-ont:hasDescription .
+
+shape:hasEmissionCurrentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasEmissionCurrent .
+
+shape:hasEmissionCurrentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasEmissionCurrent ;
+    sh:targetSubjectsOf polymodo-ont:hasEmissionCurrent .
+
+shape:hasEquipmentDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasEquipment .
+
+shape:hasEquipmentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Equipment ;
+    sh:path polymodo-ont:hasEquipment ;
+    sh:targetSubjectsOf polymodo-ont:hasEquipment .
+
+shape:hasExperimentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Project ;
+    sh:targetSubjectsOf polymodo-ont:hasExperiment .
+
+shape:hasExperimentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:hasExperiment ;
+    sh:targetSubjectsOf polymodo-ont:hasExperiment .
+
+shape:hasExposureTimeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasExposureTime .
+
+shape:hasExposureTimeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasExposureTime ;
+    sh:targetSubjectsOf polymodo-ont:hasExposureTime .
+
+shape:hasFileDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:hasFile .
+
+shape:hasFileRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:File ;
+    sh:path polymodo-ont:hasFile ;
+    sh:targetSubjectsOf polymodo-ont:hasFile .
+
+shape:hasFilePathDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:File ;
+    sh:targetSubjectsOf polymodo-ont:hasFilePath .
+
+shape:hasFilePathRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasFilePath ;
+    sh:targetSubjectsOf polymodo-ont:hasFilePath .
+
+shape:hasFileURIDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:File ;
+    sh:targetSubjectsOf polymodo-ont:hasFileURI .
+
+shape:hasFileURIRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:path polymodo-ont:hasFileURI ;
+    sh:targetSubjectsOf polymodo-ont:hasFileURI .
+
+shape:hasFillerComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasFillerComponent .
+
+shape:hasFillerComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasFillerComponent ;
+    sh:targetSubjectsOf polymodo-ont:hasFillerComponent .
+
+shape:hasFillerCompositionFractionTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:hasFillerCompositionFractionType .
+
+shape:hasFillerCompositionFractionTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:FillerCompositionFractionType ;
+    sh:path polymodo-ont:hasFillerCompositionFractionType ;
+    sh:targetSubjectsOf polymodo-ont:hasFillerCompositionFractionType .
+
+shape:hasFundingDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Project ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasFunding .
+
+shape:hasFundingRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Funding ;
+    sh:path polymodo-ont:hasFunding ;
+    sh:targetSubjectsOf polymodo-ont:hasFunding .
+
+shape:hasHardenerDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasHardener .
+
+shape:hasHardenerRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasHardener ;
+    sh:targetSubjectsOf polymodo-ont:hasHardener .
+
+shape:hasHeatingRateDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasHeatingRate .
+
+shape:hasHeatingRateRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasHeatingRate ;
+    sh:targetSubjectsOf polymodo-ont:hasHeatingRate .
+
+shape:hasISSNDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasISSN .
+
+shape:hasISSNRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasISSN ;
+    sh:targetSubjectsOf polymodo-ont:hasISSN .
+
+shape:hasIdentifierDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Agent ] [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Material ] [ sh:class polymodo-ont:Project ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasIdentifier .
+
+shape:hasIdentifierRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasIdentifier ;
+    sh:targetSubjectsOf polymodo-ont:hasIdentifier .
+
+shape:hasImplicitSolventDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:ComputationForcefield ;
+    sh:targetSubjectsOf polymodo-ont:hasImplicitSolvent .
+
+shape:hasImplicitSolventRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasImplicitSolvent ;
+    sh:targetSubjectsOf polymodo-ont:hasImplicitSolvent .
+
+shape:hasIngredientDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasIngredient .
+
+shape:hasIngredientRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasIngredient ;
+    sh:targetSubjectsOf polymodo-ont:hasIngredient .
+
+shape:hasInputDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasInputData .
+
+shape:hasInputDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:hasInputData ;
+    sh:targetSubjectsOf polymodo-ont:hasInputData .
+
+shape:hasInputMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasInputMaterial .
+
+shape:hasInputMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasInputMaterial ;
+    sh:targetSubjectsOf polymodo-ont:hasInputMaterial .
+
+shape:hasInventoryDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Project ;
+    sh:targetSubjectsOf polymodo-ont:hasInventory .
+
+shape:hasInventoryRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Inventory ;
+    sh:path polymodo-ont:hasInventory ;
+    sh:targetSubjectsOf polymodo-ont:hasInventory .
+
+shape:hasIssueDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasIssue .
+
+shape:hasIssueRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasIssue ;
+    sh:targetSubjectsOf polymodo-ont:hasIssue .
+
+shape:hasJIntegralDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasJIntegral .
+
+shape:hasJIntegralRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasJIntegral ;
+    sh:targetSubjectsOf polymodo-ont:hasJIntegral .
+
+shape:hasJournalDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasJournal .
+
+shape:hasJournalRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Journal ;
+    sh:path polymodo-ont:hasJournal ;
+    sh:targetSubjectsOf polymodo-ont:hasJournal .
+
+shape:hasKFactorDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasKFactor .
+
+shape:hasKFactorRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasKFactor ;
+    sh:targetSubjectsOf polymodo-ont:hasKFactor .
+
+shape:hasKeywordDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Material ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasKeyword .
+
+shape:hasKeywordRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasKeyword ;
+    sh:targetSubjectsOf polymodo-ont:hasKeyword .
+
+shape:hasLiteratureTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasLiteratureType .
+
+shape:hasLiteratureTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:LiteratureType ;
+    sh:path polymodo-ont:hasLiteratureType ;
+    sh:targetSubjectsOf polymodo-ont:hasLiteratureType .
+
+shape:hasLocationDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasLocation .
+
+shape:hasLocationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Location ;
+    sh:path polymodo-ont:hasLocation ;
+    sh:targetSubjectsOf polymodo-ont:hasLocation .
+
+shape:hasMagnificationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasMagnification .
+
+shape:hasMagnificationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasMagnification ;
+    sh:targetSubjectsOf polymodo-ont:hasMagnification .
+
+shape:hasManufacturerNameDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasManufacturerName .
+
+shape:hasManufacturerNameRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasManufacturerName ;
+    sh:targetSubjectsOf polymodo-ont:hasManufacturerName .
+
+shape:hasMaterialDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Inventory ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasMaterial .
+
+shape:hasMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasMaterial ;
+    sh:targetSubjectsOf polymodo-ont:hasMaterial .
+
+shape:hasMatrixComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasMatrixComponent .
+
+shape:hasMatrixComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasMatrixComponent ;
+    sh:targetSubjectsOf polymodo-ont:hasMatrixComponent .
+
+shape:hasMicroscopicConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasMicroscopicCondition .
+
+shape:hasMicroscopicConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasMicroscopicCondition ;
+    sh:targetSubjectsOf polymodo-ont:hasMicroscopicCondition .
+
+shape:hasNameDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Agent ] [ sh:class polymodo-ont:ComputationForcefield ] [ sh:class polymodo-ont:Condition ] [ sh:class polymodo-ont:Equipment ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Material ] [ sh:class polymodo-ont:Process ] [ sh:class polymodo-ont:Project ] [ sh:class polymodo-ont:Software ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasName .
+
+shape:hasNameRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasName ;
+    sh:targetSubjectsOf polymodo-ont:hasName .
+
+shape:hasNotesDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasNotes .
+
+shape:hasNotesRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasNotes ;
+    sh:targetSubjectsOf polymodo-ont:hasNotes .
+
+shape:hasOutputDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasOutputData .
+
+shape:hasOutputDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:hasOutputData ;
+    sh:targetSubjectsOf polymodo-ont:hasOutputData .
+
+shape:hasOutputMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasOutputMaterial .
+
+shape:hasOutputMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasOutputMaterial ;
+    sh:targetSubjectsOf polymodo-ont:hasOutputMaterial .
+
+shape:hasPMIDDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasPMID .
+
+shape:hasPMIDRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasPMID ;
+    sh:targetSubjectsOf polymodo-ont:hasPMID .
+
+shape:hasPageEndDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasPageEnd .
+
+shape:hasPageEndRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasPageEnd ;
+    sh:targetSubjectsOf polymodo-ont:hasPageEnd .
+
+shape:hasPageStartDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasPageStart .
+
+shape:hasPageStartRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasPageStart ;
+    sh:targetSubjectsOf polymodo-ont:hasPageStart .
+
+shape:hasParameterDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:hasParameter .
+
+shape:hasParameterRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasParameter ;
+    sh:targetSubjectsOf polymodo-ont:hasParameter .
+
+shape:hasParticleSurfaceTreatmentComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasParticleSurfaceTreatmentComponent .
+
+shape:hasParticleSurfaceTreatmentComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasParticleSurfaceTreatmentComponent ;
+    sh:targetSubjectsOf polymodo-ont:hasParticleSurfaceTreatmentComponent .
+
+shape:hasPlasticTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:hasPlasticType .
+
+shape:hasPlasticTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:PolymerPlasticType ;
+    sh:path polymodo-ont:hasPlasticType ;
+    sh:targetSubjectsOf polymodo-ont:hasPlasticType .
+
+shape:hasPlotDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasPlot .
+
+shape:hasPlotRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:hasPlot ;
+    sh:targetSubjectsOf polymodo-ont:hasPlot .
+
+shape:hasPolydispersityDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasPolydispersity .
+
+shape:hasPolydispersityRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasPolydispersity ;
+    sh:targetSubjectsOf polymodo-ont:hasPolydispersity .
+
+shape:hasPolymerClassTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:hasPolymerClassType .
+
+shape:hasPolymerClassTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:PolymerClassType ;
+    sh:path polymodo-ont:hasPolymerClassType ;
+    sh:targetSubjectsOf polymodo-ont:hasPolymerClassType .
+
+shape:hasPolymerMolecularWeightTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:hasPolymerMolecularWeightType .
+
+shape:hasPolymerMolecularWeightTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:PolymerMolecularWeightType ;
+    sh:path polymodo-ont:hasPolymerMolecularWeightType ;
+    sh:targetSubjectsOf polymodo-ont:hasPolymerMolecularWeightType .
+
+shape:hasPolymerTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:hasPolymerType .
+
+shape:hasPolymerTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:PolymerType ;
+    sh:path polymodo-ont:hasPolymerType ;
+    sh:targetSubjectsOf polymodo-ont:hasPolymerType .
+
+shape:hasPrerequisiteProcessDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasPrerequisiteProcess .
+
+shape:hasPrerequisiteProcessRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:hasPrerequisiteProcess ;
+    sh:targetSubjectsOf polymodo-ont:hasPrerequisiteProcess .
+
+shape:hasProcessDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasProcess .
+
+shape:hasProcessRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:hasProcess ;
+    sh:targetSubjectsOf polymodo-ont:hasProcess .
+
+shape:hasProductDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasProduct .
+
+shape:hasProductRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasProduct ;
+    sh:targetSubjectsOf polymodo-ont:hasProduct .
+
+shape:hasPropertyDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Material ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasProperty .
+
+shape:hasPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasProperty ;
+    sh:targetSubjectsOf polymodo-ont:hasProperty .
+
+shape:hasPubChemReferenceDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasPubChemReference .
+
+shape:hasPubChemReferenceRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasPubChemReference ;
+    sh:targetSubjectsOf polymodo-ont:hasPubChemReference .
+
+shape:hasPublicationYearDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasPublicationYear .
+
+shape:hasPublicationYearRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:gYear ;
+    sh:path polymodo-ont:hasPublicationYear ;
+    sh:targetSubjectsOf polymodo-ont:hasPublicationYear .
+
+shape:hasQuantityDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Condition ] [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Property ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasQuantity .
+
+shape:hasQuantityRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:path polymodo-ont:hasQuantity ;
+    sh:targetSubjectsOf polymodo-ont:hasQuantity .
+
+shape:hasReferenceSystemDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:hasReferenceSystem .
+
+shape:hasReferenceSystemRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:ReferenceSystem ;
+    sh:path polymodo-ont:hasReferenceSystem ;
+    sh:targetSubjectsOf polymodo-ont:hasReferenceSystem .
+
+shape:hasResultDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasResultData .
+
+shape:hasResultDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:hasResultData ;
+    sh:targetSubjectsOf polymodo-ont:hasResultData .
+
+shape:hasResultPropertyDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasResultProperty .
+
+shape:hasResultPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasResultProperty ;
+    sh:targetSubjectsOf polymodo-ont:hasResultProperty .
+
+shape:hasRheometricConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasRheometricCondition .
+
+shape:hasRheometricConditionRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Condition ] [ sh:class polymodo-ont:RheometerType ] ) ;
+    sh:path polymodo-ont:hasRheometricCondition ;
+    sh:targetSubjectsOf polymodo-ont:hasRheometricCondition .
+
+shape:hasRheometryTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasRheometryType .
+
+shape:hasRheometryTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:RheometerType ;
+    sh:path polymodo-ont:hasRheometryType ;
+    sh:targetSubjectsOf polymodo-ont:hasRheometryType .
+
+shape:hasSamplePreparationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:hasSamplePreparation .
+
+shape:hasSamplePreparationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:hasSamplePreparation ;
+    sh:targetSubjectsOf polymodo-ont:hasSamplePreparation .
+
+shape:hasSampleShapeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasSampleShape .
+
+shape:hasSampleShapeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasSampleShape ;
+    sh:targetSubjectsOf polymodo-ont:hasSampleShape .
+
+shape:hasSoftwareConfigurationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasSoftwareConfiguration .
+
+shape:hasSoftwareConfigurationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:path polymodo-ont:hasSoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:hasSoftwareConfiguration .
+
+shape:hasSourceDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Software ;
+    sh:targetSubjectsOf polymodo-ont:hasSource .
+
+shape:hasSourceRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasSource ;
+    sh:targetSubjectsOf polymodo-ont:hasSource .
+
+shape:hasSourceMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasSourceMaterial .
+
+shape:hasSourceMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasSourceMaterial ;
+    sh:targetSubjectsOf polymodo-ont:hasSourceMaterial .
+
+shape:hasSourceNameDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasSourceName .
+
+shape:hasSourceNameRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasSourceName ;
+    sh:targetSubjectsOf polymodo-ont:hasSourceName .
+
+shape:hasTacticityTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:hasTacticityType .
+
+shape:hasTacticityTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TacticityType ;
+    sh:path polymodo-ont:hasTacticityType ;
+    sh:targetSubjectsOf polymodo-ont:hasTacticityType .
+
+shape:hasTemporalExtentDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:AgentRole ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Project ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasTemporalExtent .
+
+shape:hasTemporalExtentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:hasTemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:hasTemporalExtent .
+
+shape:hasThermalConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasThermalCondition .
+
+shape:hasThermalConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasThermalCondition ;
+    sh:targetSubjectsOf polymodo-ont:hasThermalCondition .
+
+shape:hasTitleDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasTitle .
+
+shape:hasTitleRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasTitle ;
+    sh:targetSubjectsOf polymodo-ont:hasTitle .
+
+shape:hasTradeNameDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:hasTradeName .
+
+shape:hasTradeNameRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasTradeName ;
+    sh:targetSubjectsOf polymodo-ont:hasTradeName .
+
+shape:hasTypeDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasType .
+
+shape:hasTypeRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:DataFormatType ] [ sh:class polymodo-ont:ProcessType ] ) ;
+    sh:path polymodo-ont:hasType ;
+    sh:targetSubjectsOf polymodo-ont:hasType .
+
+shape:hasUncertaintyTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:targetSubjectsOf polymodo-ont:hasUncertaintyType .
+
+shape:hasUncertaintyTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:UncertaintyType ;
+    sh:path polymodo-ont:hasUncertaintyType ;
+    sh:targetSubjectsOf polymodo-ont:hasUncertaintyType .
+
+shape:hasUncertaintyValueDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:targetSubjectsOf polymodo-ont:hasUncertaintyValue .
+
+shape:hasUncertaintyValueRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasUncertaintyValue ;
+    sh:targetSubjectsOf polymodo-ont:hasUncertaintyValue .
+
+shape:hasUnitDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:targetSubjectsOf polymodo-ont:hasUnit .
+
+shape:hasUnitRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasUnit ;
+    sh:targetSubjectsOf polymodo-ont:hasUnit .
+
+shape:hasValueDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Quantity ] [ sh:class polymodo-ont:TemporalExtent ] ) ;
+    sh:targetSubjectsOf polymodo-ont:hasValue .
+
+shape:hasValueRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasValue ;
+    sh:targetSubjectsOf polymodo-ont:hasValue .
+
+shape:hasVersionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Software ;
+    sh:targetSubjectsOf polymodo-ont:hasVersion .
+
+shape:hasVersionRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path polymodo-ont:hasVersion ;
+    sh:targetSubjectsOf polymodo-ont:hasVersion .
+
+shape:hasVolumeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasVolume .
+
+shape:hasVolumeRangeShape a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path polymodo-ont:hasVolume ;
+    sh:targetSubjectsOf polymodo-ont:hasVolume .
+
+shape:hasWasteDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasWaste .
+
+shape:hasWasteRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:hasWaste ;
+    sh:targetSubjectsOf polymodo-ont:hasWaste .
+
+shape:hasWebsiteDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:hasWebsite .
+
+shape:hasWebsiteRangeShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:path polymodo-ont:hasWebsite ;
+    sh:targetSubjectsOf polymodo-ont:hasWebsite .
+
+shape:hasWeibullParameterDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasWeibullParameter .
+
+shape:hasWeibullParameterRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:hasWeibullParameter ;
+    sh:targetSubjectsOf polymodo-ont:hasWeibullParameter .
+
+shape:hasWorkingDistanceDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:hasWorkingDistance .
+
+shape:hasWorkingDistanceRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:hasWorkingDistance ;
+    sh:targetSubjectsOf polymodo-ont:hasWorkingDistance .
+
+shape:includesDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:includes .
+
+shape:includesRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Software ;
+    sh:path polymodo-ont:includes ;
+    sh:targetSubjectsOf polymodo-ont:includes .
+
+shape:inverseOfAsAcademicReferenceDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAsAcademicReference .
+
+shape:inverseOfAsAcademicReferenceRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Citation ;
+    sh:path polymodo-ont:inverseOfAsAcademicReference ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAsAcademicReference .
+
+shape:inverseOfAssumesAuthorshipDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAssumesAuthorship .
+
+shape:inverseOfAssumesAuthorshipRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Agent ;
+    sh:path polymodo-ont:inverseOfAssumesAuthorship ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAssumesAuthorship .
+
+shape:inverseOfAssumesExperimenterRoleDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAssumesExperimenterRole .
+
+shape:inverseOfAssumesExperimenterRoleRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Agent ;
+    sh:path polymodo-ont:inverseOfAssumesExperimenterRole ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAssumesExperimenterRole .
+
+shape:inverseOfAtQuantityDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAtQuantity .
+
+shape:inverseOfAtQuantityRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfAtQuantity ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfAtQuantity .
+
+shape:inverseOfContainsDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfContains .
+
+shape:inverseOfContainsRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:inverseOfContains ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfContains .
+
+shape:inverseOfDependsOnConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfDependsOnCondition .
+
+shape:inverseOfDependsOnConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfDependsOnCondition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfDependsOnCondition .
+
+shape:inverseOfEndsAtDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfEndsAt .
+
+shape:inverseOfEndsAtRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:inverseOfEndsAt ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfEndsAt .
+
+shape:inverseOfHasAcceleratingVoltageDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasAcceleratingVoltage .
+
+shape:inverseOfHasAcceleratingVoltageRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasAcceleratingVoltage ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasAcceleratingVoltage .
+
+shape:inverseOfHasAdditiveComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasAdditiveComponent .
+
+shape:inverseOfHasAdditiveComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasAdditiveComponent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasAdditiveComponent .
+
+shape:inverseOfHasAuthorDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasAuthor .
+
+shape:inverseOfHasAuthorRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:path polymodo-ont:inverseOfHasAuthor ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasAuthor .
+
+shape:inverseOfHasCapillarySizeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCapillarySize .
+
+shape:inverseOfHasCapillarySizeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasCapillarySize ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCapillarySize .
+
+shape:inverseOfHasCitationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Citation ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCitation .
+
+shape:inverseOfHasCitationRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] [ sh:class polymodo-ont:Property ] ) ;
+    sh:path polymodo-ont:inverseOfHasCitation ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCitation .
+
+shape:inverseOfHasCitationTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:CitationType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCitationType .
+
+shape:inverseOfHasCitationTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Citation ;
+    sh:path polymodo-ont:inverseOfHasCitationType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCitationType .
+
+shape:inverseOfHasComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasComponent .
+
+shape:inverseOfHasComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasComponent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasComponent .
+
+shape:inverseOfHasComponentPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasComponentProperty .
+
+shape:inverseOfHasComponentPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasComponentProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasComponentProperty .
+
+shape:inverseOfHasComputationForcefieldDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:ComputationForcefield ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasComputationForcefield .
+
+shape:inverseOfHasComputationForcefieldRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasComputationForcefield ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasComputationForcefield .
+
+shape:inverseOfHasConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCondition .
+
+shape:inverseOfHasConditionRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] [ sh:class polymodo-ont:Property ] ) ;
+    sh:path polymodo-ont:inverseOfHasCondition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCondition .
+
+shape:inverseOfHasCoolingRateDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCoolingRate .
+
+shape:inverseOfHasCoolingRateRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasCoolingRate ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCoolingRate .
+
+shape:inverseOfHasCycleInformationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCycleInformation .
+
+shape:inverseOfHasCycleInformationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasCycleInformation ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasCycleInformation .
+
+shape:inverseOfHasDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasData .
+
+shape:inverseOfHasDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:inverseOfHasData ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasData .
+
+shape:inverseOfHasEmissionCurrentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasEmissionCurrent .
+
+shape:inverseOfHasEmissionCurrentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasEmissionCurrent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasEmissionCurrent .
+
+shape:inverseOfHasEquipmentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Equipment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasEquipment .
+
+shape:inverseOfHasEquipmentRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfHasEquipment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasEquipment .
+
+shape:inverseOfHasExperimentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasExperiment .
+
+shape:inverseOfHasExperimentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Project ;
+    sh:path polymodo-ont:inverseOfHasExperiment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasExperiment .
+
+shape:inverseOfHasExposureTimeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasExposureTime .
+
+shape:inverseOfHasExposureTimeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasExposureTime ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasExposureTime .
+
+shape:inverseOfHasFileDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:File ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFile .
+
+shape:inverseOfHasFileRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:inverseOfHasFile ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFile .
+
+shape:inverseOfHasFillerComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFillerComponent .
+
+shape:inverseOfHasFillerComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasFillerComponent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFillerComponent .
+
+shape:inverseOfHasFillerCompositionFractionTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:FillerCompositionFractionType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFillerCompositionFractionType .
+
+shape:inverseOfHasFillerCompositionFractionTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfHasFillerCompositionFractionType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFillerCompositionFractionType .
+
+shape:inverseOfHasFundingDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Funding ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFunding .
+
+shape:inverseOfHasFundingRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Project ] ) ;
+    sh:path polymodo-ont:inverseOfHasFunding ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasFunding .
+
+shape:inverseOfHasHeatingRateDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasHeatingRate .
+
+shape:inverseOfHasHeatingRateRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasHeatingRate ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasHeatingRate .
+
+shape:inverseOfHasIngredientDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasIngredient .
+
+shape:inverseOfHasIngredientRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasIngredient ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasIngredient .
+
+shape:inverseOfHasInputDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasInputData .
+
+shape:inverseOfHasInputDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasInputData ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasInputData .
+
+shape:inverseOfHasInputMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasInputMaterial .
+
+shape:inverseOfHasInputMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasInputMaterial ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasInputMaterial .
+
+shape:inverseOfHasInventoryDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Inventory ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasInventory .
+
+shape:inverseOfHasInventoryRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Project ;
+    sh:path polymodo-ont:inverseOfHasInventory ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasInventory .
+
+shape:inverseOfHasJIntegralDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasJIntegral .
+
+shape:inverseOfHasJIntegralRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasJIntegral ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasJIntegral .
+
+shape:inverseOfHasJournalDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Journal ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasJournal .
+
+shape:inverseOfHasJournalRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:path polymodo-ont:inverseOfHasJournal ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasJournal .
+
+shape:inverseOfHasKFactorDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasKFactor .
+
+shape:inverseOfHasKFactorRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasKFactor ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasKFactor .
+
+shape:inverseOfHasLiteratureTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:LiteratureType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasLiteratureType .
+
+shape:inverseOfHasLiteratureTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:path polymodo-ont:inverseOfHasLiteratureType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasLiteratureType .
+
+shape:inverseOfHasLocationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Location ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasLocation .
+
+shape:inverseOfHasLocationRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfHasLocation ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasLocation .
+
+shape:inverseOfHasMagnificationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMagnification .
+
+shape:inverseOfHasMagnificationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasMagnification ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMagnification .
+
+shape:inverseOfHasMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMaterial .
+
+shape:inverseOfHasMaterialRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Inventory ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfHasMaterial ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMaterial .
+
+shape:inverseOfHasMatrixComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMatrixComponent .
+
+shape:inverseOfHasMatrixComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasMatrixComponent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMatrixComponent .
+
+shape:inverseOfHasMicroscopicConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMicroscopicCondition .
+
+shape:inverseOfHasMicroscopicConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasMicroscopicCondition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasMicroscopicCondition .
+
+shape:inverseOfHasOutputDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasOutputData .
+
+shape:inverseOfHasOutputDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasOutputData ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasOutputData .
+
+shape:inverseOfHasOutputMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasOutputMaterial .
+
+shape:inverseOfHasOutputMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasOutputMaterial ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasOutputMaterial .
+
+shape:inverseOfHasParticleSurfaceTreatmentComponentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent .
+
+shape:inverseOfHasParticleSurfaceTreatmentComponentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent .
+
+shape:inverseOfHasPlasticTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:PolymerPlasticType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPlasticType .
+
+shape:inverseOfHasPlasticTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfHasPlasticType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPlasticType .
+
+shape:inverseOfHasPlotDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPlot .
+
+shape:inverseOfHasPlotRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasPlot ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPlot .
+
+shape:inverseOfHasPolymerClassTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:PolymerClassType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPolymerClassType .
+
+shape:inverseOfHasPolymerClassTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfHasPolymerClassType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPolymerClassType .
+
+shape:inverseOfHasPolymerMolecularWeightTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:PolymerMolecularWeightType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPolymerMolecularWeightType .
+
+shape:inverseOfHasPolymerMolecularWeightTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfHasPolymerMolecularWeightType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPolymerMolecularWeightType .
+
+shape:inverseOfHasPolymerTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:PolymerType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPolymerType .
+
+shape:inverseOfHasPolymerTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfHasPolymerType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPolymerType .
+
+shape:inverseOfHasPrerequisiteProcessDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPrerequisiteProcess .
+
+shape:inverseOfHasPrerequisiteProcessRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasPrerequisiteProcess ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasPrerequisiteProcess .
+
+shape:inverseOfHasProcessDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasProcess .
+
+shape:inverseOfHasProcessRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Experiment ] ) ;
+    sh:path polymodo-ont:inverseOfHasProcess ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasProcess .
+
+shape:inverseOfHasProductDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasProduct .
+
+shape:inverseOfHasProductRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasProduct ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasProduct .
+
+shape:inverseOfHasPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasProperty .
+
+shape:inverseOfHasPropertyRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Material ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfHasProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasProperty .
+
+shape:inverseOfHasQuantityDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasQuantity .
+
+shape:inverseOfHasQuantityRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Condition ] [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Property ] ) ;
+    sh:path polymodo-ont:inverseOfHasQuantity ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasQuantity .
+
+shape:inverseOfHasReferenceSystemDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:ReferenceSystem ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasReferenceSystem .
+
+shape:inverseOfHasReferenceSystemRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:inverseOfHasReferenceSystem ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasReferenceSystem .
+
+shape:inverseOfHasResultDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasResultData .
+
+shape:inverseOfHasResultDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasResultData ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasResultData .
+
+shape:inverseOfHasResultPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasResultProperty .
+
+shape:inverseOfHasResultPropertyRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfHasResultProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasResultProperty .
+
+shape:inverseOfHasRheometricConditionDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Condition ] [ sh:class polymodo-ont:RheometerType ] ) ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasRheometricCondition .
+
+shape:inverseOfHasRheometricConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasRheometricCondition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasRheometricCondition .
+
+shape:inverseOfHasRheometryTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:RheometerType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasRheometryType .
+
+shape:inverseOfHasRheometryTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasRheometryType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasRheometryType .
+
+shape:inverseOfHasSamplePreparationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSamplePreparation .
+
+shape:inverseOfHasSamplePreparationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:inverseOfHasSamplePreparation ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSamplePreparation .
+
+shape:inverseOfHasSampleShapeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSampleShape .
+
+shape:inverseOfHasSampleShapeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasSampleShape ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSampleShape .
+
+shape:inverseOfHasSoftwareConfigurationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSoftwareConfiguration .
+
+shape:inverseOfHasSoftwareConfigurationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasSoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSoftwareConfiguration .
+
+shape:inverseOfHasSourceMaterialDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSourceMaterial .
+
+shape:inverseOfHasSourceMaterialRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Material ;
+    sh:path polymodo-ont:inverseOfHasSourceMaterial ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasSourceMaterial .
+
+shape:inverseOfHasTacticityTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TacticityType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasTacticityType .
+
+shape:inverseOfHasTacticityTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfHasTacticityType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasTacticityType .
+
+shape:inverseOfHasTemporalExtentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasTemporalExtent .
+
+shape:inverseOfHasTemporalExtentRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:AgentRole ] [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Project ] ) ;
+    sh:path polymodo-ont:inverseOfHasTemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasTemporalExtent .
+
+shape:inverseOfHasThermalConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasThermalCondition .
+
+shape:inverseOfHasThermalConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasThermalCondition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasThermalCondition .
+
+shape:inverseOfHasTypeDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:DataFormatType ] [ sh:class polymodo-ont:ProcessType ] ) ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasType .
+
+shape:inverseOfHasTypeRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfHasType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasType .
+
+shape:inverseOfHasUncertaintyTypeDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:UncertaintyType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasUncertaintyType .
+
+shape:inverseOfHasUncertaintyTypeRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Quantity ;
+    sh:path polymodo-ont:inverseOfHasUncertaintyType ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasUncertaintyType .
+
+shape:inverseOfHasWasteDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Material ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasWaste .
+
+shape:inverseOfHasWasteRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasWaste ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasWaste .
+
+shape:inverseOfHasWeibullParameterDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasWeibullParameter .
+
+shape:inverseOfHasWeibullParameterRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasWeibullParameter ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasWeibullParameter .
+
+shape:inverseOfHasWorkingDistanceDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasWorkingDistance .
+
+shape:inverseOfHasWorkingDistanceRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfHasWorkingDistance ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfHasWorkingDistance .
+
+shape:inverseOfIncludesDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Software ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIncludes .
+
+shape:inverseOfIncludesRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:path polymodo-ont:inverseOfIncludes ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIncludes .
+
+shape:inverseOfIsDerivedFromDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsDerivedFromData .
+
+shape:inverseOfIsDerivedFromDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:inverseOfIsDerivedFromData ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsDerivedFromData .
+
+shape:inverseOfIsGeneratedByDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsGeneratedBy .
+
+shape:inverseOfIsGeneratedByRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:inverseOfIsGeneratedBy ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsGeneratedBy .
+
+shape:inverseOfIsMeasuredUnderConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsMeasuredUnderCondition .
+
+shape:inverseOfIsMeasuredUnderConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:inverseOfIsMeasuredUnderCondition ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsMeasuredUnderCondition .
+
+shape:inverseOfIsPartOfExperimentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsPartOfExperiment .
+
+shape:inverseOfIsPartOfExperimentRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:AgentRole ] [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfIsPartOfExperiment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsPartOfExperiment .
+
+shape:inverseOfIsPartOfProjectDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Project ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsPartOfProject .
+
+shape:inverseOfIsPartOfProjectRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:inverseOfIsPartOfProject ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfIsPartOfProject .
+
+shape:inverseOfMeasuresPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfMeasuresProperty .
+
+shape:inverseOfMeasuresPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfMeasuresProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfMeasuresProperty .
+
+shape:inverseOfObservesPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfObservesProperty .
+
+shape:inverseOfObservesPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:inverseOfObservesProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfObservesProperty .
+
+shape:inverseOfPerformsAgentRoleDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfPerformsAgentRole .
+
+shape:inverseOfPerformsAgentRoleRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Agent ;
+    sh:path polymodo-ont:inverseOfPerformsAgentRole ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfPerformsAgentRole .
+
+shape:inverseOfPredictsPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfPredictsProperty .
+
+shape:inverseOfPredictsPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfPredictsProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfPredictsProperty .
+
+shape:inverseOfPublisherDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Publisher ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfPublisher .
+
+shape:inverseOfPublisherRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Reference ;
+    sh:path polymodo-ont:inverseOfPublisher ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfPublisher .
+
+shape:inverseOfQualifiesPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfQualifiesProperty .
+
+shape:inverseOfQualifiesPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:inverseOfQualifiesProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfQualifiesProperty .
+
+shape:inverseOfReportsPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfReportsProperty .
+
+shape:inverseOfReportsPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:inverseOfReportsProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfReportsProperty .
+
+shape:inverseOfStartsFromDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfStartsFrom .
+
+shape:inverseOfStartsFromRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:inverseOfStartsFrom ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfStartsFrom .
+
+shape:inverseOfTargetsPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfTargetsProperty .
+
+shape:inverseOfTargetsPropertyRangeShape a sh:PropertyShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:path polymodo-ont:inverseOfTargetsProperty ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfTargetsProperty .
+
+shape:inverseOfUnderConfigurationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUnderConfiguration .
+
+shape:inverseOfUnderConfigurationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:inverseOfUnderConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUnderConfiguration .
+
+shape:inverseOfUsesEquipmentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Equipment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUsesEquipment .
+
+shape:inverseOfUsesEquipmentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfUsesEquipment ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUsesEquipment .
+
+shape:inverseOfUsesMeasurementDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUsesMeasurementData .
+
+shape:inverseOfUsesMeasurementDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:inverseOfUsesMeasurementData ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUsesMeasurementData .
+
+shape:inverseOfUsesSoftwareDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Software ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUsesSoftware .
+
+shape:inverseOfUsesSoftwareRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:inverseOfUsesSoftware ;
+    sh:targetSubjectsOf polymodo-ont:inverseOfUsesSoftware .
+
+shape:isDerivedFromDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:isDerivedFromData .
+
+shape:isDerivedFromDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:isDerivedFromData ;
+    sh:targetSubjectsOf polymodo-ont:isDerivedFromData .
+
+shape:isGeneratedByDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:isGeneratedBy .
+
+shape:isGeneratedByRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Process ;
+    sh:path polymodo-ont:isGeneratedBy ;
+    sh:targetSubjectsOf polymodo-ont:isGeneratedBy .
+
+shape:isMeasuredUnderConditionDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Property ;
+    sh:targetSubjectsOf polymodo-ont:isMeasuredUnderCondition .
+
+shape:isMeasuredUnderConditionRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:path polymodo-ont:isMeasuredUnderCondition ;
+    sh:targetSubjectsOf polymodo-ont:isMeasuredUnderCondition .
+
+shape:isPartOfExperimentDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:AgentRole ] [ sh:class polymodo-ont:Data ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:isPartOfExperiment .
+
+shape:isPartOfExperimentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:path polymodo-ont:isPartOfExperiment ;
+    sh:targetSubjectsOf polymodo-ont:isPartOfExperiment .
+
+shape:isPartOfProjectDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:isPartOfProject .
+
+shape:isPartOfProjectRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Project ;
+    sh:path polymodo-ont:isPartOfProject ;
+    sh:targetSubjectsOf polymodo-ont:isPartOfProject .
+
+shape:measuresPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:measuresProperty .
+
+shape:measuresPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:measuresProperty ;
+    sh:targetSubjectsOf polymodo-ont:measuresProperty .
+
+shape:observesPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:observesProperty .
+
+shape:observesPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:observesProperty ;
+    sh:targetSubjectsOf polymodo-ont:observesProperty .
+
+shape:performsAgentRoleDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Agent ;
+    sh:targetSubjectsOf polymodo-ont:performsAgentRole .
+
+shape:performsAgentRoleRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:AgentRole ;
+    sh:path polymodo-ont:performsAgentRole ;
+    sh:targetSubjectsOf polymodo-ont:performsAgentRole .
+
+shape:predictsPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:predictsProperty .
+
+shape:predictsPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:predictsProperty ;
+    sh:targetSubjectsOf polymodo-ont:predictsProperty .
+
+shape:qualifiesPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Condition ;
+    sh:targetSubjectsOf polymodo-ont:qualifiesProperty .
+
+shape:qualifiesPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:qualifiesProperty ;
+    sh:targetSubjectsOf polymodo-ont:qualifiesProperty .
+
+shape:reportsPropertyDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Data ;
+    sh:targetSubjectsOf polymodo-ont:reportsProperty .
+
+shape:reportsPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:reportsProperty ;
+    sh:targetSubjectsOf polymodo-ont:reportsProperty .
+
+shape:startsFromDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:targetSubjectsOf polymodo-ont:startsFrom .
+
+shape:startsFromRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:TemporalExtent ;
+    sh:path polymodo-ont:startsFrom ;
+    sh:targetSubjectsOf polymodo-ont:startsFrom .
+
+shape:targetsPropertyDomainShape a sh:NodeShape ;
+    sh:or ( [ sh:class polymodo-ont:Experiment ] [ sh:class polymodo-ont:Process ] ) ;
+    sh:targetSubjectsOf polymodo-ont:targetsProperty .
+
+shape:targetsPropertyRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Property ;
+    sh:path polymodo-ont:targetsProperty ;
+    sh:targetSubjectsOf polymodo-ont:targetsProperty .
+
+shape:underConfigurationDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:underConfiguration .
+
+shape:underConfigurationRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:SoftwareConfiguration ;
+    sh:path polymodo-ont:underConfiguration ;
+    sh:targetSubjectsOf polymodo-ont:underConfiguration .
+
+shape:usesEquipmentDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:usesEquipment .
+
+shape:usesEquipmentRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Equipment ;
+    sh:path polymodo-ont:usesEquipment ;
+    sh:targetSubjectsOf polymodo-ont:usesEquipment .
+
+shape:usesMeasurementDataDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Process ;
+    sh:targetSubjectsOf polymodo-ont:usesMeasurementData .
+
+shape:usesMeasurementDataRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Data ;
+    sh:path polymodo-ont:usesMeasurementData ;
+    sh:targetSubjectsOf polymodo-ont:usesMeasurementData .
+
+shape:usesSoftwareDomainShape a sh:NodeShape ;
+    sh:class polymodo-ont:Experiment ;
+    sh:targetSubjectsOf polymodo-ont:usesSoftware .
+
+shape:usesSoftwareRangeShape a sh:PropertyShape ;
+    sh:class polymodo-ont:Software ;
+    sh:path polymodo-ont:usesSoftware ;
+    sh:targetSubjectsOf polymodo-ont:usesSoftware .
+
+shape:asAcademicReferenceGlobalShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:asAcademicReference ] ;
+    sh:targetSubjectsOf polymodo-ont:asAcademicReference .
+
+shape:endsAtGlobalShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:endsAt ] ;
+    sh:targetSubjectsOf polymodo-ont:endsAt .
+
+shape:hasInputMaterialGlobalShape a sh:NodeShape ;
+    sh:property [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path polymodo-ont:hasInputMaterial ] ;
+    sh:targetSubjectsOf polymodo-ont:hasInputMaterial .
+
+shape:hasPropertyGlobalShape a sh:NodeShape ;
+    sh:property [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path polymodo-ont:hasProperty ] ;
+    sh:targetSubjectsOf polymodo-ont:hasProperty .
+
+shape:hasReferenceSystemGlobalShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:hasReferenceSystem ] ;
+    sh:targetSubjectsOf polymodo-ont:hasReferenceSystem .
+
+shape:hasUnitGlobalShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:hasUnit ] ;
+    sh:targetSubjectsOf polymodo-ont:hasUnit .
+
+shape:startsFromGlobalShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:path polymodo-ont:startsFrom ] ;
+    sh:targetSubjectsOf polymodo-ont:startsFrom .
+
