@@ -24,7 +24,7 @@
 <https://kastle-lab.org/polymodo/lod/ontology> <http://www.w3.org/2000/01/rdf-schema#label> "PolyMoDO Ontology"@en .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://github.com/kastle-lab/polymodo> .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
-<https://kastle-lab.org/polymodo/lod/ontology> <http://xmlns.com/foaf/0.1/logo> <https://raw.githubusercontent.com/kastle-lab/polymodo/documentation/polymodo-logo.svg> .
+<https://kastle-lab.org/polymodo/lod/ontology> <http://xmlns.com/foaf/0.1/logo> <https://raw.githubusercontent.com/kastle-lab/polymodo/refs/heads/master/documentation/polymodo-logo.svg> .
 <https://kastle-lab.org/polymodo/lod/ontology> <https://schema.org/publisher> "PENDING: publisher name" .
 # 
 # 

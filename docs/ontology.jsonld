@@ -3757,7 +3757,7 @@
     "@value" : "1.0.0"
   } ],
   "http://xmlns.com/foaf/0.1/logo" : [ {
-    "@id" : "https://raw.githubusercontent.com/kastle-lab/polymodo/documentation/polymodo-logo.svg"
+    "@id" : "https://raw.githubusercontent.com/kastle-lab/polymodo/refs/heads/master/documentation/polymodo-logo.svg"
   } ],
   "https://schema.org/publisher" : [ {
     "@value" : "PENDING: publisher name"

@@ -35,7 +35,7 @@
                                                 rdfs:label "PolyMoDO Ontology"@en ;
                                                 rdfs:seeAlso <https://github.com/kastle-lab/polymodo> ;
                                                 owl:versionInfo "1.0.0" ;
-                                                <http://xmlns.com/foaf/0.1/logo> <https://raw.githubusercontent.com/kastle-lab/polymodo/documentation/polymodo-logo.svg> ;
+                                                <http://xmlns.com/foaf/0.1/logo> <https://raw.githubusercontent.com/kastle-lab/polymodo/refs/heads/master/documentation/polymodo-logo.svg> ;
                                                 <https://schema.org/publisher> "PENDING: publisher name" .
 
 #################################################################

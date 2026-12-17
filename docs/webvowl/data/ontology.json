@@ -115,7 +115,7 @@
       "logo" : [ {
         "identifier" : "logo",
         "language" : "undefined",
-        "value" : "https://raw.githubusercontent.com/kastle-lab/polymodo/documentation/polymodo-logo.svg",
+        "value" : "https://raw.githubusercontent.com/kastle-lab/polymodo/refs/heads/master/documentation/polymodo-logo.svg",
         "type" : "iri"
       } ],
       "modified" : [ {
