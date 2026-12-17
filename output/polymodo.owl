@@ -4,15 +4,73 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
 @base <https://kastle-lab.org/polymodo/lod/ontology#> .
 
-<https://kastle-lab.org/polymodo/lod/ontology> rdf:type owl:Ontology .
+<https://kastle-lab.org/polymodo/lod/ontology> rdf:type owl:Ontology ;
+                                                owl:versionIRI <https://kastle-lab.org/polymodo/lod/ontology/0.1.0> ;
+                                                dcterms:contributor "Anmol Saini" ,
+                                                                    "Chris Davis Jaldi" ,
+                                                                    "Cogan Shimizu" ,
+                                                                    "Jeffrey Ethier" ;
+                                                dcterms:created "2026-12-10"^^xsd:date ;
+                                                dcterms:creator "Anmol Saini" ,
+                                                                "Chris Davis Jaldi" ,
+                                                                "Cogan Shimizu" ,
+                                                                "Jeffrey Ethier" ;
+                                                dcterms:description "An ontology for representing polymer materials research, including materials, processes, characterization, properties, and provenance."@en ;
+                                                dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                                dcterms:modified "2026-12-10" ;
+                                                dcterms:title "PolyMoDO Ontology"@en ;
+                                                rdfs:label "PolyMoDO Ontology"@en ;
+                                                rdfs:seeAlso <https://github.com/kastle-lab/polymodo> ;
+                                                owl:versionInfo "1.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/contributor
+dcterms:contributor rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+dcterms:modified rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#altLabel
+skos:altLabel rdf:type owl:AnnotationProperty .
+
 
 #################################################################
 #    Datatypes
 #################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
 
 ###  http://www.w3.org/2001/XMLSchema#gYear
 xsd:gYear rdf:type rdfs:Datatype .
@@ -24,12 +82,18 @@ xsd:gYear rdf:type rdfs:Datatype .
 
 ###  http://purl.org/dc/terms/publisher
 dcterms:publisher rdf:type owl:ObjectProperty ;
+                  owl:inverseOf polymodo-ont:inverseOfPublisher ;
+                  rdfs:domain polymodo-ont:Reference ;
+                  rdfs:range polymodo-ont:Publisher ;
                   rdfs:comment "Relates a reference to its publisher." ;
                   rdfs:label "publisher" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#asAcademicReference
 polymodo-ont:asAcademicReference rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfAsAcademicReference ;
+                                 rdfs:domain polymodo-ont:Citation ;
+                                 rdfs:range polymodo-ont:Reference ;
                                  rdfs:comment "Relates a citation to the academic reference it represents." ;
                                  rdfs:label "as academic reference" .
 
@@ -37,6 +101,9 @@ polymodo-ont:asAcademicReference rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#assumesAuthorship
 polymodo-ont:assumesAuthorship rdf:type owl:ObjectProperty ;
                                rdfs:subPropertyOf polymodo-ont:performsAgentRole ;
+                               owl:inverseOf polymodo-ont:inverseOfAssumesAuthorship ;
+                               rdfs:domain polymodo-ont:Agent ;
+                               rdfs:range polymodo-ont:Author ;
                                rdfs:comment "Relates an agent to an authorship role the agent assumes." ;
                                rdfs:label "assumes authorship" .
 
@@ -44,6 +111,9 @@ polymodo-ont:assumesAuthorship rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#assumesExperimenterRole
 polymodo-ont:assumesExperimenterRole rdf:type owl:ObjectProperty ;
                                      rdfs:subPropertyOf polymodo-ont:performsAgentRole ;
+                                     owl:inverseOf polymodo-ont:inverseOfAssumesExperimenterRole ;
+                                     rdfs:domain polymodo-ont:Agent ;
+                                     rdfs:range polymodo-ont:Experimenter ;
                                      rdfs:comment "Relates an agent to an experimenter role the agent assumes." ;
                                      rdfs:label "assumes experimenter role" .
 
@@ -51,12 +121,18 @@ polymodo-ont:assumesExperimenterRole rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#atQuantity
 polymodo-ont:atQuantity rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf polymodo-ont:hasQuantity ;
+                        owl:inverseOf polymodo-ont:inverseOfAtQuantity ;
+                        rdfs:domain polymodo-ont:Ingredient ;
+                        rdfs:range polymodo-ont:Quantity ;
                         rdfs:comment "Relates an ingredient to the quantity at which it is used." ;
                         rdfs:label "at quantity" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#contains
 polymodo-ont:contains rdf:type owl:ObjectProperty ;
+                      owl:inverseOf polymodo-ont:inverseOfContains ;
+                      rdfs:domain polymodo-ont:TemporalExtent ;
+                      rdfs:range polymodo-ont:ComplexTemporalExtent ;
                       rdfs:comment "Relates a temporal extent to a temporal specification it contains." ;
                       rdfs:label "contains" .
 
@@ -64,18 +140,27 @@ polymodo-ont:contains rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#dependsOnCondition
 polymodo-ont:dependsOnCondition rdf:type owl:ObjectProperty ;
                                 rdfs:subPropertyOf polymodo-ont:hasCondition ;
+                                owl:inverseOf polymodo-ont:inverseOfDependsOnCondition ;
+                                rdfs:domain polymodo-ont:ConditionalProperty ;
+                                rdfs:range polymodo-ont:Condition ;
                                 rdfs:comment "Relates a conditional property to a condition on which it depends." ;
                                 rdfs:label "depends on condition" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#endsAt
 polymodo-ont:endsAt rdf:type owl:ObjectProperty ;
+                    owl:inverseOf polymodo-ont:inverseOfEndsAt ;
+                    rdfs:domain polymodo-ont:TimeInterval ;
+                    rdfs:range polymodo-ont:PointInTime ;
                     rdfs:comment "Relates a time interval to its ending point." ;
                     rdfs:label "ends at" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasAcceleratingVoltage
 polymodo-ont:hasAcceleratingVoltage rdf:type owl:ObjectProperty ;
+                                    owl:inverseOf polymodo-ont:inverseOfHasAcceleratingVoltage ;
+                                    rdfs:domain polymodo-ont:Microscopy ;
+                                    rdfs:range polymodo-ont:AcceleratingVoltage ;
                                     rdfs:comment "Relates an entity to its accelerating voltage." ;
                                     rdfs:label "has accelerating voltage" .
 
@@ -83,36 +168,60 @@ polymodo-ont:hasAcceleratingVoltage rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasAdditiveComponent
 polymodo-ont:hasAdditiveComponent rdf:type owl:ObjectProperty ;
                                   rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                  owl:inverseOf polymodo-ont:inverseOfHasAdditiveComponent ;
+                                  rdfs:domain polymodo-ont:Material ;
+                                  rdfs:range polymodo-ont:Additive ;
                                   rdfs:comment "Relates an entity to its additive component." ;
                                   rdfs:label "has additive component" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasAuthor
 polymodo-ont:hasAuthor rdf:type owl:ObjectProperty ;
+                       owl:inverseOf polymodo-ont:inverseOfHasAuthor ;
+                       rdfs:domain polymodo-ont:Reference ;
+                       rdfs:range polymodo-ont:Author ;
                        rdfs:comment "Relates an entity to its author." ;
                        rdfs:label "has author" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCapillarySize
 polymodo-ont:hasCapillarySize rdf:type owl:ObjectProperty ;
+                              owl:inverseOf polymodo-ont:inverseOfHasCapillarySize ;
+                              rdfs:domain polymodo-ont:Rheometry ;
+                              rdfs:range polymodo-ont:CapillarySize ;
                               rdfs:comment "Relates an entity to its capillary size." ;
                               rdfs:label "has capillary size" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCitation
 polymodo-ont:hasCitation rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasCitation ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:Data
+                                                     polymodo-ont:Experiment
+                                                     polymodo-ont:Process
+                                                     polymodo-ont:Property
+                                                   )
+                                     ] ;
+                         rdfs:range polymodo-ont:Citation ;
                          rdfs:comment "Relates an entity to its citation." ;
                          rdfs:label "has citation" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCitationType
 polymodo-ont:hasCitationType rdf:type owl:ObjectProperty ;
+                             owl:inverseOf polymodo-ont:inverseOfHasCitationType ;
+                             rdfs:domain polymodo-ont:Citation ;
+                             rdfs:range polymodo-ont:CitationType ;
                              rdfs:comment "Relates an entity to its citation type." ;
                              rdfs:label "has citation type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasComponent
 polymodo-ont:hasComponent rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasComponent ;
+                          rdfs:domain polymodo-ont:Material ;
+                          rdfs:range polymodo-ont:MaterialComponent ;
                           rdfs:comment "Relates an entity to its component." ;
                           rdfs:label "has component" .
 
@@ -120,66 +229,109 @@ polymodo-ont:hasComponent rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasComponentProperty
 polymodo-ont:hasComponentProperty rdf:type owl:ObjectProperty ;
                                   rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                                  owl:inverseOf polymodo-ont:inverseOfHasComponentProperty ;
+                                  rdfs:domain polymodo-ont:MaterialComponent ;
+                                  rdfs:range polymodo-ont:ComponentProperty ;
                                   rdfs:comment "Relates an entity to its component property." ;
                                   rdfs:label "has component property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasComputationForcefield
 polymodo-ont:hasComputationForcefield rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf polymodo-ont:inverseOfHasComputationForcefield ;
+                                      rdfs:domain polymodo-ont:Material ;
+                                      rdfs:range polymodo-ont:ComputationForcefield ;
                                       rdfs:comment "Relates an entity to its computation forcefield." ;
                                       rdfs:label "has computation forcefield" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCondition
 polymodo-ont:hasCondition rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasCondition ;
+                          rdfs:domain [ rdf:type owl:Class ;
+                                        owl:unionOf ( polymodo-ont:CharacterizationProcess
+                                                      polymodo-ont:Experiment
+                                                      polymodo-ont:Process
+                                                      polymodo-ont:Property
+                                                    )
+                                      ] ;
+                          rdfs:range polymodo-ont:Condition ;
                           rdfs:comment "Relates an entity to its condition." ;
                           rdfs:label "has condition" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCoolingRate
 polymodo-ont:hasCoolingRate rdf:type owl:ObjectProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasCoolingRate ;
+                            rdfs:domain polymodo-ont:DifferentialScanningCalorimetry ;
+                            rdfs:range polymodo-ont:CoolingRate ;
                             rdfs:comment "Relates an entity to its cooling rate." ;
                             rdfs:label "has cooling rate" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCycleInformation
 polymodo-ont:hasCycleInformation rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfHasCycleInformation ;
+                                 rdfs:domain polymodo-ont:DifferentialScanningCalorimetry ;
+                                 rdfs:range polymodo-ont:CycleInformation ;
                                  rdfs:comment "Relates an entity to its cycle information." ;
                                  rdfs:label "has cycle information" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasData
 polymodo-ont:hasData rdf:type owl:ObjectProperty ;
+                     owl:inverseOf polymodo-ont:inverseOfHasData ;
+                     rdfs:domain polymodo-ont:Experiment ;
+                     rdfs:range polymodo-ont:Data ;
                      rdfs:comment "Relates an entity to its data." ;
                      rdfs:label "has data" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasEmissionCurrent
 polymodo-ont:hasEmissionCurrent rdf:type owl:ObjectProperty ;
+                                owl:inverseOf polymodo-ont:inverseOfHasEmissionCurrent ;
+                                rdfs:domain polymodo-ont:Microscopy ;
+                                rdfs:range polymodo-ont:EmissionCurrent ;
                                 rdfs:comment "Relates an entity to its emission current." ;
                                 rdfs:label "has emission current" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasEquipment
 polymodo-ont:hasEquipment rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasEquipment ;
+                          rdfs:domain [ rdf:type owl:Class ;
+                                        owl:unionOf ( polymodo-ont:Experiment
+                                                      polymodo-ont:PhysicalProcess
+                                                    )
+                                      ] ;
+                          rdfs:range polymodo-ont:Equipment ;
                           rdfs:comment "Relates an entity to its equipment." ;
                           rdfs:label "has equipment" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasExperiment
 polymodo-ont:hasExperiment rdf:type owl:ObjectProperty ;
+                           owl:inverseOf polymodo-ont:inverseOfHasExperiment ;
+                           rdfs:domain polymodo-ont:Project ;
+                           rdfs:range polymodo-ont:Experiment ;
                            rdfs:comment "Relates an entity to its experiment." ;
                            rdfs:label "has experiment" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasExposureTime
 polymodo-ont:hasExposureTime rdf:type owl:ObjectProperty ;
+                             owl:inverseOf polymodo-ont:inverseOfHasExposureTime ;
+                             rdfs:domain polymodo-ont:Microscopy ;
+                             rdfs:range polymodo-ont:ExposureTime ;
                              rdfs:comment "Relates an entity to its exposure time." ;
                              rdfs:label "has exposure time" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasFile
 polymodo-ont:hasFile rdf:type owl:ObjectProperty ;
+                     owl:inverseOf polymodo-ont:inverseOfHasFile ;
+                     rdfs:domain polymodo-ont:Data ;
+                     rdfs:range polymodo-ont:File ;
                      rdfs:comment "Relates an entity to its file." ;
                      rdfs:label "has file" .
 
@@ -187,24 +339,40 @@ polymodo-ont:hasFile rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasFillerComponent
 polymodo-ont:hasFillerComponent rdf:type owl:ObjectProperty ;
                                 rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                owl:inverseOf polymodo-ont:inverseOfHasFillerComponent ;
+                                rdfs:domain polymodo-ont:Material ;
+                                rdfs:range polymodo-ont:Filler ;
                                 rdfs:comment "Relates an entity to its filler component." ;
                                 rdfs:label "has filler component" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasFillerCompositionFractionType
 polymodo-ont:hasFillerCompositionFractionType rdf:type owl:ObjectProperty ;
+                                              owl:inverseOf polymodo-ont:inverseOfHasFillerCompositionFractionType ;
+                                              rdfs:domain polymodo-ont:FillerCompositionFraction ;
+                                              rdfs:range polymodo-ont:FillerCompositionFractionType ;
                                               rdfs:comment "Relates an entity to its filler composition fraction type." ;
                                               rdfs:label "has filler composition fraction type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasFunding
 polymodo-ont:hasFunding rdf:type owl:ObjectProperty ;
+                        owl:inverseOf polymodo-ont:inverseOfHasFunding ;
+                        rdfs:domain [ rdf:type owl:Class ;
+                                      owl:unionOf ( polymodo-ont:Experiment
+                                                    polymodo-ont:Project
+                                                  )
+                                    ] ;
+                        rdfs:range polymodo-ont:Funding ;
                         rdfs:comment "Relates an entity to its funding." ;
                         rdfs:label "has funding" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasHeatingRate
 polymodo-ont:hasHeatingRate rdf:type owl:ObjectProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasHeatingRate ;
+                            rdfs:domain polymodo-ont:DifferentialScanningCalorimetry ;
+                            rdfs:range polymodo-ont:HeatingRate ;
                             rdfs:comment "Relates an entity to its heating rate." ;
                             rdfs:label "has heating rate" .
 
@@ -212,12 +380,23 @@ polymodo-ont:hasHeatingRate rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasIngredient
 polymodo-ont:hasIngredient rdf:type owl:ObjectProperty ;
                            rdfs:subPropertyOf polymodo-ont:hasInputMaterial ;
+                           owl:inverseOf polymodo-ont:inverseOfHasIngredient ;
+                           rdfs:domain polymodo-ont:PhysicalProcess ;
+                           rdfs:range polymodo-ont:Ingredient ;
                            rdfs:comment "Relates an entity to its ingredient." ;
                            rdfs:label "has ingredient" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasInputData
 polymodo-ont:hasInputData rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasInputData ;
+                          rdfs:domain [ rdf:type owl:Class ;
+                                        owl:unionOf ( polymodo-ont:Process
+                                                      polymodo-ont:VirtualProcess
+                                                      polymodo-ont:WeibullAnalysis
+                                                    )
+                                      ] ;
+                          rdfs:range polymodo-ont:Data ;
                           rdfs:comment "Relates an entity to its input data." ;
                           rdfs:label "has input data" .
 
@@ -225,12 +404,26 @@ polymodo-ont:hasInputData rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasInputMaterial
 polymodo-ont:hasInputMaterial rdf:type owl:ObjectProperty ;
                               rdfs:subPropertyOf polymodo-ont:hasMaterial ;
+                              owl:inverseOf polymodo-ont:inverseOfHasInputMaterial ;
+                              rdfs:domain [ rdf:type owl:Class ;
+                                            owl:unionOf ( polymodo-ont:CharacterizationProcess
+                                                          polymodo-ont:PhysicalProcess
+                                                        )
+                                          ] ;
+                              rdfs:range [ rdf:type owl:Class ;
+                                           owl:unionOf ( polymodo-ont:Ingredient
+                                                         polymodo-ont:Material
+                                                       )
+                                         ] ;
                               rdfs:comment "Relates an entity to its input material." ;
                               rdfs:label "has input material" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasInventory
 polymodo-ont:hasInventory rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasInventory ;
+                          rdfs:domain polymodo-ont:Project ;
+                          rdfs:range polymodo-ont:Inventory ;
                           rdfs:comment "Relates an entity to its inventory." ;
                           rdfs:label "has inventory" .
 
@@ -238,12 +431,18 @@ polymodo-ont:hasInventory rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasJIntegral
 polymodo-ont:hasJIntegral rdf:type owl:ObjectProperty ;
                           rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasJIntegral ;
+                          rdfs:domain polymodo-ont:PlasticElasticProcess ;
+                          rdfs:range polymodo-ont:JIntegral ;
                           rdfs:comment "Relates an entity to its j integral." ;
                           rdfs:label "has j integral" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasJournal
 polymodo-ont:hasJournal rdf:type owl:ObjectProperty ;
+                        owl:inverseOf polymodo-ont:inverseOfHasJournal ;
+                        rdfs:domain polymodo-ont:Reference ;
+                        rdfs:range polymodo-ont:Journal ;
                         rdfs:comment "Relates an entity to its journal." ;
                         rdfs:label "has journal" .
 
@@ -251,30 +450,55 @@ polymodo-ont:hasJournal rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasKFactor
 polymodo-ont:hasKFactor rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                        owl:inverseOf polymodo-ont:inverseOfHasKFactor ;
+                        rdfs:domain polymodo-ont:LinearElasticProcess ;
+                        rdfs:range polymodo-ont:KFactor ;
                         rdfs:comment "Relates an entity to its k factor." ;
                         rdfs:label "has k factor" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasLiteratureType
 polymodo-ont:hasLiteratureType rdf:type owl:ObjectProperty ;
+                               owl:inverseOf polymodo-ont:inverseOfHasLiteratureType ;
+                               rdfs:domain polymodo-ont:Reference ;
+                               rdfs:range polymodo-ont:LiteratureType ;
                                rdfs:comment "Relates an entity to its literature type." ;
                                rdfs:label "has literature type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasLocation
 polymodo-ont:hasLocation rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasLocation ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:Experiment
+                                                     polymodo-ont:PhysicalProcess
+                                                   )
+                                     ] ;
+                         rdfs:range polymodo-ont:Location ;
                          rdfs:comment "Relates an entity to its location." ;
                          rdfs:label "has location" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasMagnification
 polymodo-ont:hasMagnification rdf:type owl:ObjectProperty ;
+                              owl:inverseOf polymodo-ont:inverseOfHasMagnification ;
+                              rdfs:domain polymodo-ont:Microscopy ;
+                              rdfs:range polymodo-ont:Magnification ;
                               rdfs:comment "Relates an entity to its magnification." ;
                               rdfs:label "has magnification" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasMaterial
 polymodo-ont:hasMaterial rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasMaterial ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:ComputationalProcess
+                                                     polymodo-ont:Data
+                                                     polymodo-ont:Experiment
+                                                     polymodo-ont:Inventory
+                                                   )
+                                     ] ;
+                         rdfs:range polymodo-ont:Material ;
                          rdfs:comment "Relates an entity to its material." ;
                          rdfs:label "has material" .
 
@@ -282,18 +506,38 @@ polymodo-ont:hasMaterial rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasMatrixComponent
 polymodo-ont:hasMatrixComponent rdf:type owl:ObjectProperty ;
                                 rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                owl:inverseOf polymodo-ont:inverseOfHasMatrixComponent ;
+                                rdfs:domain polymodo-ont:Material ;
+                                rdfs:range polymodo-ont:Matrix ;
                                 rdfs:comment "Relates an entity to its matrix component." ;
                                 rdfs:label "has matrix component" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasMicroscopicCondition
 polymodo-ont:hasMicroscopicCondition rdf:type owl:ObjectProperty ;
+                                     owl:inverseOf polymodo-ont:inverseOfHasMicroscopicCondition ;
+                                     rdfs:domain polymodo-ont:Microscopy ;
+                                     rdfs:range [ rdf:type owl:Class ;
+                                                  owl:unionOf ( polymodo-ont:AcceleratingVoltage
+                                                                polymodo-ont:EmissionCurrent
+                                                                polymodo-ont:ExposureTime
+                                                                polymodo-ont:Magnification
+                                                                polymodo-ont:WorkingDistance
+                                                              )
+                                                ] ;
                                      rdfs:comment "Relates an entity to its microscopic condition." ;
                                      rdfs:label "has microscopic condition" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasOutputData
 polymodo-ont:hasOutputData rdf:type owl:ObjectProperty ;
+                           owl:inverseOf polymodo-ont:inverseOfHasOutputData ;
+                           rdfs:domain [ rdf:type owl:Class ;
+                                         owl:unionOf ( polymodo-ont:Process
+                                                       polymodo-ont:VirtualProcess
+                                                     )
+                                       ] ;
+                           rdfs:range polymodo-ont:Data ;
                            rdfs:comment "Relates an entity to its output data." ;
                            rdfs:label "has output data" .
 
@@ -301,6 +545,9 @@ polymodo-ont:hasOutputData rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasOutputMaterial
 polymodo-ont:hasOutputMaterial rdf:type owl:ObjectProperty ;
                                rdfs:subPropertyOf polymodo-ont:hasMaterial ;
+                               owl:inverseOf polymodo-ont:inverseOfHasOutputMaterial ;
+                               rdfs:domain polymodo-ont:PhysicalProcess ;
+                               rdfs:range polymodo-ont:Material ;
                                rdfs:comment "Relates an entity to its output material." ;
                                rdfs:label "has output material" .
 
@@ -308,12 +555,18 @@ polymodo-ont:hasOutputMaterial rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasParticleSurfaceTreatmentComponent
 polymodo-ont:hasParticleSurfaceTreatmentComponent rdf:type owl:ObjectProperty ;
                                                   rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                                  owl:inverseOf polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent ;
+                                                  rdfs:domain polymodo-ont:Material ;
+                                                  rdfs:range polymodo-ont:ParticleSurfaceTreatment ;
                                                   rdfs:comment "Relates an entity to its particle surface treatment component." ;
                                                   rdfs:label "has particle surface treatment component" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPlasticType
 polymodo-ont:hasPlasticType rdf:type owl:ObjectProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasPlasticType ;
+                            rdfs:domain polymodo-ont:MatrixProperty ;
+                            rdfs:range polymodo-ont:PolymerPlasticType ;
                             rdfs:comment "Relates an entity to its plastic type." ;
                             rdfs:label "has plastic type" .
 
@@ -321,36 +574,59 @@ polymodo-ont:hasPlasticType rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPlot
 polymodo-ont:hasPlot rdf:type owl:ObjectProperty ;
                      rdfs:subPropertyOf polymodo-ont:hasOutputData ;
+                     owl:inverseOf polymodo-ont:inverseOfHasPlot ;
+                     rdfs:domain polymodo-ont:WeibullAnalysis ;
+                     rdfs:range polymodo-ont:WeibullPlot ;
                      rdfs:comment "Relates an entity to its plot." ;
                      rdfs:label "has plot" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerClassType
 polymodo-ont:hasPolymerClassType rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfHasPolymerClassType ;
+                                 rdfs:domain polymodo-ont:MatrixProperty ;
+                                 rdfs:range polymodo-ont:PolymerClassType ;
                                  rdfs:comment "Relates an entity to its polymer class type." ;
                                  rdfs:label "has polymer class type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerMolecularWeightType
 polymodo-ont:hasPolymerMolecularWeightType rdf:type owl:ObjectProperty ;
+                                           owl:inverseOf polymodo-ont:inverseOfHasPolymerMolecularWeightType ;
+                                           rdfs:domain polymodo-ont:PolymerMolecularWeight ;
+                                           rdfs:range polymodo-ont:PolymerMolecularWeightType ;
                                            rdfs:comment "Relates an entity to its polymer molecular weight type." ;
                                            rdfs:label "has polymer molecular weight type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerType
 polymodo-ont:hasPolymerType rdf:type owl:ObjectProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasPolymerType ;
+                            rdfs:domain polymodo-ont:MatrixProperty ;
+                            rdfs:range polymodo-ont:PolymerType ;
                             rdfs:comment "Relates an entity to its polymer type." ;
                             rdfs:label "has polymer type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPrerequisiteProcess
 polymodo-ont:hasPrerequisiteProcess rdf:type owl:ObjectProperty ;
-                                    rdfs:comment "Relates an entity to its prerequisite process." ;
+                                    owl:inverseOf polymodo-ont:inverseOfHasPrerequisiteProcess ;
+                                    rdf:type owl:TransitiveProperty ;
+                                    rdfs:domain polymodo-ont:Process ;
+                                    rdfs:range polymodo-ont:Process ;
+                                    rdfs:comment "Relates a process to a direct or indirect prerequisite process." ;
                                     rdfs:label "has prerequisite process" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasProcess
 polymodo-ont:hasProcess rdf:type owl:ObjectProperty ;
+                        owl:inverseOf polymodo-ont:inverseOfHasProcess ;
+                        rdfs:domain [ rdf:type owl:Class ;
+                                      owl:unionOf ( polymodo-ont:Data
+                                                    polymodo-ont:Experiment
+                                                  )
+                                    ] ;
+                        rdfs:range polymodo-ont:Process ;
                         rdfs:comment "Relates an entity to its process." ;
                         rdfs:label "has process" .
 
@@ -358,24 +634,52 @@ polymodo-ont:hasProcess rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasProduct
 polymodo-ont:hasProduct rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf polymodo-ont:hasOutputMaterial ;
+                        owl:inverseOf polymodo-ont:inverseOfHasProduct ;
+                        rdfs:domain polymodo-ont:PhysicalProcess ;
+                        rdfs:range polymodo-ont:Material ;
                         rdfs:comment "Relates an entity to its product." ;
                         rdfs:label "has product" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasProperty
 polymodo-ont:hasProperty rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasProperty ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:Filler
+                                                     polymodo-ont:Material
+                                                     polymodo-ont:Matrix
+                                                     polymodo-ont:Process
+                                                   )
+                                     ] ;
+                         rdfs:range [ rdf:type owl:Class ;
+                                      owl:unionOf ( polymodo-ont:FillerProperty
+                                                    polymodo-ont:MatrixProperty
+                                                    polymodo-ont:Property
+                                                  )
+                                    ] ;
                          rdfs:comment "Relates an entity to its property." ;
                          rdfs:label "has property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasQuantity
 polymodo-ont:hasQuantity rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasQuantity ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:Condition
+                                                     polymodo-ont:Property
+                                                     polymodo-ont:ResultData
+                                                   )
+                                     ] ;
+                         rdfs:range polymodo-ont:Quantity ;
                          rdfs:comment "Relates an entity to its quantity." ;
                          rdfs:label "has quantity" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasReferenceSystem
 polymodo-ont:hasReferenceSystem rdf:type owl:ObjectProperty ;
+                                owl:inverseOf polymodo-ont:inverseOfHasReferenceSystem ;
+                                rdfs:domain polymodo-ont:PointInTime ;
+                                rdfs:range polymodo-ont:ReferenceSystem ;
                                 rdfs:comment "Relates an entity to its reference system." ;
                                 rdfs:label "has reference system" .
 
@@ -383,6 +687,9 @@ polymodo-ont:hasReferenceSystem rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasResultData
 polymodo-ont:hasResultData rdf:type owl:ObjectProperty ;
                            rdfs:subPropertyOf polymodo-ont:hasOutputData ;
+                           owl:inverseOf polymodo-ont:inverseOfHasResultData ;
+                           rdfs:domain polymodo-ont:CharacterizationProcess ;
+                           rdfs:range polymodo-ont:ResultData ;
                            rdfs:comment "Relates an entity to its result data." ;
                            rdfs:label "has result data" .
 
@@ -390,18 +697,35 @@ polymodo-ont:hasResultData rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasResultProperty
 polymodo-ont:hasResultProperty rdf:type owl:ObjectProperty ;
                                rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                               owl:inverseOf polymodo-ont:inverseOfHasResultProperty ;
+                               rdfs:domain [ rdf:type owl:Class ;
+                                             owl:unionOf ( polymodo-ont:Experiment
+                                                           polymodo-ont:Process
+                                                         )
+                                           ] ;
+                               rdfs:range polymodo-ont:Property ;
                                rdfs:comment "Relates an entity to its result property." ;
                                rdfs:label "has result property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasRheometricCondition
 polymodo-ont:hasRheometricCondition rdf:type owl:ObjectProperty ;
+                                    owl:inverseOf polymodo-ont:inverseOfHasRheometricCondition ;
+                                    rdfs:domain polymodo-ont:Rheometry ;
+                                    rdfs:range [ rdf:type owl:Class ;
+                                                 owl:unionOf ( polymodo-ont:CapillarySize
+                                                               polymodo-ont:RheometerType
+                                                             )
+                                               ] ;
                                     rdfs:comment "Relates an entity to its rheometric condition." ;
                                     rdfs:label "has rheometric condition" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasRheometryType
 polymodo-ont:hasRheometryType rdf:type owl:ObjectProperty ;
+                              owl:inverseOf polymodo-ont:inverseOfHasRheometryType ;
+                              rdfs:domain polymodo-ont:Rheometry ;
+                              rdfs:range polymodo-ont:RheometerType ;
                               rdfs:comment "Relates an entity to its rheometry type." ;
                               rdfs:label "has rheometry type" .
 
@@ -409,6 +733,9 @@ polymodo-ont:hasRheometryType rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasSamplePreparation
 polymodo-ont:hasSamplePreparation rdf:type owl:ObjectProperty ;
                                   rdfs:subPropertyOf polymodo-ont:hasProcess ;
+                                  owl:inverseOf polymodo-ont:inverseOfHasSamplePreparation ;
+                                  rdfs:domain polymodo-ont:Data ;
+                                  rdfs:range polymodo-ont:Process ;
                                   rdfs:comment "Relates an entity to its sample preparation." ;
                                   rdfs:label "has sample preparation" .
 
@@ -416,48 +743,98 @@ polymodo-ont:hasSamplePreparation rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasSampleShape
 polymodo-ont:hasSampleShape rdf:type owl:ObjectProperty ;
                             rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasSampleShape ;
+                            rdfs:domain [ rdf:type owl:Class ;
+                                          owl:unionOf ( polymodo-ont:LinearElasticProcess
+                                                        polymodo-ont:PlasticElasticProcess
+                                                      )
+                                        ] ;
+                            rdfs:range polymodo-ont:SampleShape ;
                             rdfs:comment "Relates an entity to its sample shape." ;
                             rdfs:label "has sample shape" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasSoftwareConfiguration
 polymodo-ont:hasSoftwareConfiguration rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf polymodo-ont:inverseOfHasSoftwareConfiguration ;
+                                      rdfs:domain polymodo-ont:VirtualProcess ;
+                                      rdfs:range polymodo-ont:SoftwareConfiguration ;
                                       rdfs:comment "Relates an entity to its software configuration." ;
                                       rdfs:label "has software configuration" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasSourceMaterial
 polymodo-ont:hasSourceMaterial rdf:type owl:ObjectProperty ;
+                               owl:inverseOf polymodo-ont:inverseOfHasSourceMaterial ;
+                               rdfs:domain polymodo-ont:Ingredient ;
+                               rdfs:range polymodo-ont:Material ;
                                rdfs:comment "Relates an entity to its source material." ;
                                rdfs:label "has source material" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasTacticityType
 polymodo-ont:hasTacticityType rdf:type owl:ObjectProperty ;
+                              owl:inverseOf polymodo-ont:inverseOfHasTacticityType ;
+                              rdfs:domain polymodo-ont:MatrixProperty ;
+                              rdfs:range polymodo-ont:TacticityType ;
                               rdfs:comment "Relates an entity to its tacticity type." ;
                               rdfs:label "has tacticity type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasTemporalExtent
 polymodo-ont:hasTemporalExtent rdf:type owl:ObjectProperty ;
+                               owl:inverseOf polymodo-ont:inverseOfHasTemporalExtent ;
+                               rdfs:domain [ rdf:type owl:Class ;
+                                             owl:unionOf ( polymodo-ont:AgentRole
+                                                           polymodo-ont:Experiment
+                                                           polymodo-ont:Project
+                                                         )
+                                           ] ;
+                               rdfs:range polymodo-ont:TemporalExtent ;
                                rdfs:comment "Relates an entity to its temporal extent." ;
                                rdfs:label "has temporal extent" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasThermalCondition
 polymodo-ont:hasThermalCondition rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfHasThermalCondition ;
+                                 rdfs:domain polymodo-ont:ThermalAnalysis ;
+                                 rdfs:range [ rdf:type owl:Class ;
+                                              owl:unionOf ( polymodo-ont:CoolingRate
+                                                            polymodo-ont:CycleInformation
+                                                            polymodo-ont:HeatingRate
+                                                          )
+                                            ] ;
                                  rdfs:comment "Relates an entity to its thermal condition." ;
                                  rdfs:label "has thermal condition" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasType
 polymodo-ont:hasType rdf:type owl:ObjectProperty ;
+                     owl:inverseOf polymodo-ont:inverseOfHasType ;
+                     rdfs:domain [ rdf:type owl:Class ;
+                                   owl:unionOf ( polymodo-ont:ComputationalProcess
+                                                 polymodo-ont:Data
+                                                 polymodo-ont:PhysicalProcess
+                                                 polymodo-ont:Process
+                                               )
+                                 ] ;
+                     rdfs:range [ rdf:type owl:Class ;
+                                  owl:unionOf ( polymodo-ont:ComputationType
+                                                polymodo-ont:DataFormatType
+                                                polymodo-ont:PhysicalProcessType
+                                                polymodo-ont:ProcessType
+                                              )
+                                ] ;
                      rdfs:comment "Relates an entity to its type." ;
                      rdfs:label "has type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasUncertaintyType
 polymodo-ont:hasUncertaintyType rdf:type owl:ObjectProperty ;
+                                owl:inverseOf polymodo-ont:inverseOfHasUncertaintyType ;
+                                rdfs:domain polymodo-ont:Quantity ;
+                                rdfs:range polymodo-ont:UncertaintyType ;
                                 rdfs:comment "Relates an entity to its uncertainty type." ;
                                 rdfs:label "has uncertainty type" .
 
@@ -465,6 +842,9 @@ polymodo-ont:hasUncertaintyType rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasWaste
 polymodo-ont:hasWaste rdf:type owl:ObjectProperty ;
                       rdfs:subPropertyOf polymodo-ont:hasOutputMaterial ;
+                      owl:inverseOf polymodo-ont:inverseOfHasWaste ;
+                      rdfs:domain polymodo-ont:PhysicalProcess ;
+                      rdfs:range polymodo-ont:Material ;
                       rdfs:comment "Relates an entity to its waste." ;
                       rdfs:label "has waste" .
 
@@ -472,30 +852,908 @@ polymodo-ont:hasWaste rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasWeibullParameter
 polymodo-ont:hasWeibullParameter rdf:type owl:ObjectProperty ;
                                  rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfHasWeibullParameter ;
+                                 rdfs:domain polymodo-ont:WeibullAnalysis ;
+                                 rdfs:range polymodo-ont:WeibullParameter ;
                                  rdfs:comment "Relates an entity to its weibull parameter." ;
                                  rdfs:label "has weibull parameter" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasWorkingDistance
 polymodo-ont:hasWorkingDistance rdf:type owl:ObjectProperty ;
+                                owl:inverseOf polymodo-ont:inverseOfHasWorkingDistance ;
+                                rdfs:domain polymodo-ont:Microscopy ;
+                                rdfs:range polymodo-ont:WorkingDistance ;
                                 rdfs:comment "Relates an entity to its working distance." ;
                                 rdfs:label "has working distance" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#includes
 polymodo-ont:includes rdf:type owl:ObjectProperty ;
+                      owl:inverseOf polymodo-ont:inverseOfIncludes ;
+                      rdfs:domain polymodo-ont:SoftwareConfiguration ;
+                      rdfs:range polymodo-ont:Software ;
                       rdfs:comment "Relates an entity to an entity it includes." ;
                       rdfs:label "includes" .
 
 
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfAsAcademicReference
+polymodo-ont:inverseOfAsAcademicReference rdf:type owl:ObjectProperty ;
+                                          rdfs:domain polymodo-ont:Reference ;
+                                          rdfs:range polymodo-ont:Citation ;
+                                          rdfs:comment "Relates the target of the “as academic reference” relationship to its source. Relates a citation to the academic reference it represents." ;
+                                          rdfs:label "inverse of as academic reference" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfAssumesAuthorship
+polymodo-ont:inverseOfAssumesAuthorship rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:Author ;
+                                        rdfs:range polymodo-ont:Agent ;
+                                        rdfs:comment "Relates the target of the “assumes authorship” relationship to its source. Relates an agent to an authorship role the agent assumes." ;
+                                        rdfs:label "inverse of assumes authorship" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfAssumesExperimenterRole
+polymodo-ont:inverseOfAssumesExperimenterRole rdf:type owl:ObjectProperty ;
+                                              rdfs:domain polymodo-ont:Experimenter ;
+                                              rdfs:range polymodo-ont:Agent ;
+                                              rdfs:comment "Relates the target of the “assumes experimenter role” relationship to its source. Relates an agent to an experimenter role the agent assumes." ;
+                                              rdfs:label "inverse of assumes experimenter role" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfAtQuantity
+polymodo-ont:inverseOfAtQuantity rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Quantity ;
+                                 rdfs:range polymodo-ont:Ingredient ;
+                                 rdfs:comment "Relates the target of the “at quantity” relationship to its source. Relates an ingredient to the quantity at which it is used." ;
+                                 rdfs:label "inverse of at quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfContains
+polymodo-ont:inverseOfContains rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:ComplexTemporalExtent ;
+                               rdfs:range polymodo-ont:TemporalExtent ;
+                               rdfs:comment "Relates the target of the “contains” relationship to its source. Relates a temporal extent to a temporal specification it contains." ;
+                               rdfs:label "inverse of contains" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfDependsOnCondition
+polymodo-ont:inverseOfDependsOnCondition rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:Condition ;
+                                         rdfs:range polymodo-ont:ConditionalProperty ;
+                                         rdfs:comment "Relates the target of the “depends on condition” relationship to its source. Relates a conditional property to a condition on which it depends." ;
+                                         rdfs:label "inverse of depends on condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfEndsAt
+polymodo-ont:inverseOfEndsAt rdf:type owl:ObjectProperty ;
+                             rdfs:domain polymodo-ont:PointInTime ;
+                             rdfs:range polymodo-ont:TimeInterval ;
+                             rdfs:comment "Relates the target of the “ends at” relationship to its source. Relates a time interval to its ending point." ;
+                             rdfs:label "inverse of ends at" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasAcceleratingVoltage
+polymodo-ont:inverseOfHasAcceleratingVoltage rdf:type owl:ObjectProperty ;
+                                             rdfs:domain polymodo-ont:AcceleratingVoltage ;
+                                             rdfs:range polymodo-ont:Microscopy ;
+                                             rdfs:comment "Relates the target of the “has accelerating voltage” relationship to its source. Relates an entity to its accelerating voltage." ;
+                                             rdfs:label "inverse of has accelerating voltage" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasAdditiveComponent
+polymodo-ont:inverseOfHasAdditiveComponent rdf:type owl:ObjectProperty ;
+                                           rdfs:domain polymodo-ont:Additive ;
+                                           rdfs:range polymodo-ont:Material ;
+                                           rdfs:comment "Relates the target of the “has additive component” relationship to its source. Relates an entity to its additive component." ;
+                                           rdfs:label "inverse of has additive component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasAuthor
+polymodo-ont:inverseOfHasAuthor rdf:type owl:ObjectProperty ;
+                                rdfs:domain polymodo-ont:Author ;
+                                rdfs:range polymodo-ont:Reference ;
+                                rdfs:comment "Relates the target of the “has author” relationship to its source. Relates an entity to its author." ;
+                                rdfs:label "inverse of has author" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCapillarySize
+polymodo-ont:inverseOfHasCapillarySize rdf:type owl:ObjectProperty ;
+                                       rdfs:domain polymodo-ont:CapillarySize ;
+                                       rdfs:range polymodo-ont:Rheometry ;
+                                       rdfs:comment "Relates the target of the “has capillary size” relationship to its source. Relates an entity to its capillary size." ;
+                                       rdfs:label "inverse of has capillary size" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCitation
+polymodo-ont:inverseOfHasCitation rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Citation ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:Data
+                                                             polymodo-ont:Experiment
+                                                             polymodo-ont:Process
+                                                             polymodo-ont:Property
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates the target of the “has citation” relationship to its source. Relates an entity to its citation." ;
+                                  rdfs:label "inverse of has citation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCitationType
+polymodo-ont:inverseOfHasCitationType rdf:type owl:ObjectProperty ;
+                                      rdfs:domain polymodo-ont:CitationType ;
+                                      rdfs:range polymodo-ont:Citation ;
+                                      rdfs:comment "Relates the target of the “has citation type” relationship to its source. Relates an entity to its citation type." ;
+                                      rdfs:label "inverse of has citation type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComponent
+polymodo-ont:inverseOfHasComponent rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:MaterialComponent ;
+                                   rdfs:range polymodo-ont:Material ;
+                                   rdfs:comment "Relates the target of the “has component” relationship to its source. Relates an entity to its component." ;
+                                   rdfs:label "inverse of has component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComponentProperty
+polymodo-ont:inverseOfHasComponentProperty rdf:type owl:ObjectProperty ;
+                                           rdfs:domain polymodo-ont:ComponentProperty ;
+                                           rdfs:range polymodo-ont:MaterialComponent ;
+                                           rdfs:comment "Relates the target of the “has component property” relationship to its source. Relates an entity to its component property." ;
+                                           rdfs:label "inverse of has component property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComputationForcefield
+polymodo-ont:inverseOfHasComputationForcefield rdf:type owl:ObjectProperty ;
+                                               rdfs:domain polymodo-ont:ComputationForcefield ;
+                                               rdfs:range polymodo-ont:Material ;
+                                               rdfs:comment "Relates the target of the “has computation forcefield” relationship to its source. Relates an entity to its computation forcefield." ;
+                                               rdfs:label "inverse of has computation forcefield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCondition
+polymodo-ont:inverseOfHasCondition rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:Condition ;
+                                   rdfs:range [ rdf:type owl:Class ;
+                                                owl:unionOf ( polymodo-ont:CharacterizationProcess
+                                                              polymodo-ont:Experiment
+                                                              polymodo-ont:Process
+                                                              polymodo-ont:Property
+                                                            )
+                                              ] ;
+                                   rdfs:comment "Relates the target of the “has condition” relationship to its source. Relates an entity to its condition." ;
+                                   rdfs:label "inverse of has condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCoolingRate
+polymodo-ont:inverseOfHasCoolingRate rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:CoolingRate ;
+                                     rdfs:range polymodo-ont:DifferentialScanningCalorimetry ;
+                                     rdfs:comment "Relates the target of the “has cooling rate” relationship to its source. Relates an entity to its cooling rate." ;
+                                     rdfs:label "inverse of has cooling rate" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCycleInformation
+polymodo-ont:inverseOfHasCycleInformation rdf:type owl:ObjectProperty ;
+                                          rdfs:domain polymodo-ont:CycleInformation ;
+                                          rdfs:range polymodo-ont:DifferentialScanningCalorimetry ;
+                                          rdfs:comment "Relates the target of the “has cycle information” relationship to its source. Relates an entity to its cycle information." ;
+                                          rdfs:label "inverse of has cycle information" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasData
+polymodo-ont:inverseOfHasData rdf:type owl:ObjectProperty ;
+                              rdfs:domain polymodo-ont:Data ;
+                              rdfs:range polymodo-ont:Experiment ;
+                              rdfs:comment "Relates the target of the “has data” relationship to its source. Relates an entity to its data." ;
+                              rdfs:label "inverse of has data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasEmissionCurrent
+polymodo-ont:inverseOfHasEmissionCurrent rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:EmissionCurrent ;
+                                         rdfs:range polymodo-ont:Microscopy ;
+                                         rdfs:comment "Relates the target of the “has emission current” relationship to its source. Relates an entity to its emission current." ;
+                                         rdfs:label "inverse of has emission current" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasEquipment
+polymodo-ont:inverseOfHasEquipment rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:Equipment ;
+                                   rdfs:range [ rdf:type owl:Class ;
+                                                owl:unionOf ( polymodo-ont:Experiment
+                                                              polymodo-ont:PhysicalProcess
+                                                            )
+                                              ] ;
+                                   rdfs:comment "Relates the target of the “has equipment” relationship to its source. Relates an entity to its equipment." ;
+                                   rdfs:label "inverse of has equipment" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasExperiment
+polymodo-ont:inverseOfHasExperiment rdf:type owl:ObjectProperty ;
+                                    rdfs:domain polymodo-ont:Experiment ;
+                                    rdfs:range polymodo-ont:Project ;
+                                    rdfs:comment "Relates the target of the “has experiment” relationship to its source. Relates an entity to its experiment." ;
+                                    rdfs:label "inverse of has experiment" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasExposureTime
+polymodo-ont:inverseOfHasExposureTime rdf:type owl:ObjectProperty ;
+                                      rdfs:domain polymodo-ont:ExposureTime ;
+                                      rdfs:range polymodo-ont:Microscopy ;
+                                      rdfs:comment "Relates the target of the “has exposure time” relationship to its source. Relates an entity to its exposure time." ;
+                                      rdfs:label "inverse of has exposure time" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasFile
+polymodo-ont:inverseOfHasFile rdf:type owl:ObjectProperty ;
+                              rdfs:domain polymodo-ont:File ;
+                              rdfs:range polymodo-ont:Data ;
+                              rdfs:comment "Relates the target of the “has file” relationship to its source. Relates an entity to its file." ;
+                              rdfs:label "inverse of has file" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasFillerComponent
+polymodo-ont:inverseOfHasFillerComponent rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:Filler ;
+                                         rdfs:range polymodo-ont:Material ;
+                                         rdfs:comment "Relates the target of the “has filler component” relationship to its source. Relates an entity to its filler component." ;
+                                         rdfs:label "inverse of has filler component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasFillerCompositionFractionType
+polymodo-ont:inverseOfHasFillerCompositionFractionType rdf:type owl:ObjectProperty ;
+                                                       rdfs:domain polymodo-ont:FillerCompositionFractionType ;
+                                                       rdfs:range polymodo-ont:FillerCompositionFraction ;
+                                                       rdfs:comment "Relates the target of the “has filler composition fraction type” relationship to its source. Relates an entity to its filler composition fraction type." ;
+                                                       rdfs:label "inverse of has filler composition fraction type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasFunding
+polymodo-ont:inverseOfHasFunding rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Funding ;
+                                 rdfs:range [ rdf:type owl:Class ;
+                                              owl:unionOf ( polymodo-ont:Experiment
+                                                            polymodo-ont:Project
+                                                          )
+                                            ] ;
+                                 rdfs:comment "Relates the target of the “has funding” relationship to its source. Relates an entity to its funding." ;
+                                 rdfs:label "inverse of has funding" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasHeatingRate
+polymodo-ont:inverseOfHasHeatingRate rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:HeatingRate ;
+                                     rdfs:range polymodo-ont:DifferentialScanningCalorimetry ;
+                                     rdfs:comment "Relates the target of the “has heating rate” relationship to its source. Relates an entity to its heating rate." ;
+                                     rdfs:label "inverse of has heating rate" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasIngredient
+polymodo-ont:inverseOfHasIngredient rdf:type owl:ObjectProperty ;
+                                    rdfs:domain polymodo-ont:Ingredient ;
+                                    rdfs:range polymodo-ont:PhysicalProcess ;
+                                    rdfs:comment "Relates the target of the “has ingredient” relationship to its source. Relates an entity to its ingredient." ;
+                                    rdfs:label "inverse of has ingredient" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasInputData
+polymodo-ont:inverseOfHasInputData rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:Data ;
+                                   rdfs:range [ rdf:type owl:Class ;
+                                                owl:unionOf ( polymodo-ont:Process
+                                                              polymodo-ont:VirtualProcess
+                                                              polymodo-ont:WeibullAnalysis
+                                                            )
+                                              ] ;
+                                   rdfs:comment "Relates the target of the “has input data” relationship to its source. Relates an entity to its input data." ;
+                                   rdfs:label "inverse of has input data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasInputMaterial
+polymodo-ont:inverseOfHasInputMaterial rdf:type owl:ObjectProperty ;
+                                       rdfs:domain [ rdf:type owl:Class ;
+                                                     owl:unionOf ( polymodo-ont:Ingredient
+                                                                   polymodo-ont:Material
+                                                                 )
+                                                   ] ;
+                                       rdfs:range [ rdf:type owl:Class ;
+                                                    owl:unionOf ( polymodo-ont:CharacterizationProcess
+                                                                  polymodo-ont:PhysicalProcess
+                                                                )
+                                                  ] ;
+                                       rdfs:comment "Relates the target of the “has input material” relationship to its source. Relates an entity to its input material." ;
+                                       rdfs:label "inverse of has input material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasInventory
+polymodo-ont:inverseOfHasInventory rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:Inventory ;
+                                   rdfs:range polymodo-ont:Project ;
+                                   rdfs:comment "Relates the target of the “has inventory” relationship to its source. Relates an entity to its inventory." ;
+                                   rdfs:label "inverse of has inventory" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasJIntegral
+polymodo-ont:inverseOfHasJIntegral rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:JIntegral ;
+                                   rdfs:range polymodo-ont:PlasticElasticProcess ;
+                                   rdfs:comment "Relates the target of the “has j integral” relationship to its source. Relates an entity to its j integral." ;
+                                   rdfs:label "inverse of has j integral" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasJournal
+polymodo-ont:inverseOfHasJournal rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Journal ;
+                                 rdfs:range polymodo-ont:Reference ;
+                                 rdfs:comment "Relates the target of the “has journal” relationship to its source. Relates an entity to its journal." ;
+                                 rdfs:label "inverse of has journal" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasKFactor
+polymodo-ont:inverseOfHasKFactor rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:KFactor ;
+                                 rdfs:range polymodo-ont:LinearElasticProcess ;
+                                 rdfs:comment "Relates the target of the “has k factor” relationship to its source. Relates an entity to its k factor." ;
+                                 rdfs:label "inverse of has k factor" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasLiteratureType
+polymodo-ont:inverseOfHasLiteratureType rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:LiteratureType ;
+                                        rdfs:range polymodo-ont:Reference ;
+                                        rdfs:comment "Relates the target of the “has literature type” relationship to its source. Relates an entity to its literature type." ;
+                                        rdfs:label "inverse of has literature type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasLocation
+polymodo-ont:inverseOfHasLocation rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Location ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:Experiment
+                                                             polymodo-ont:PhysicalProcess
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates the target of the “has location” relationship to its source. Relates an entity to its location." ;
+                                  rdfs:label "inverse of has location" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasMagnification
+polymodo-ont:inverseOfHasMagnification rdf:type owl:ObjectProperty ;
+                                       rdfs:domain polymodo-ont:Magnification ;
+                                       rdfs:range polymodo-ont:Microscopy ;
+                                       rdfs:comment "Relates the target of the “has magnification” relationship to its source. Relates an entity to its magnification." ;
+                                       rdfs:label "inverse of has magnification" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasMaterial
+polymodo-ont:inverseOfHasMaterial rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Material ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:ComputationalProcess
+                                                             polymodo-ont:Data
+                                                             polymodo-ont:Experiment
+                                                             polymodo-ont:Inventory
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates the target of the “has material” relationship to its source. Relates an entity to its material." ;
+                                  rdfs:label "inverse of has material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasMatrixComponent
+polymodo-ont:inverseOfHasMatrixComponent rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:Matrix ;
+                                         rdfs:range polymodo-ont:Material ;
+                                         rdfs:comment "Relates the target of the “has matrix component” relationship to its source. Relates an entity to its matrix component." ;
+                                         rdfs:label "inverse of has matrix component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasMicroscopicCondition
+polymodo-ont:inverseOfHasMicroscopicCondition rdf:type owl:ObjectProperty ;
+                                              rdfs:domain [ rdf:type owl:Class ;
+                                                            owl:unionOf ( polymodo-ont:AcceleratingVoltage
+                                                                          polymodo-ont:EmissionCurrent
+                                                                          polymodo-ont:ExposureTime
+                                                                          polymodo-ont:Magnification
+                                                                          polymodo-ont:WorkingDistance
+                                                                        )
+                                                          ] ;
+                                              rdfs:range polymodo-ont:Microscopy ;
+                                              rdfs:comment "Relates the target of the “has microscopic condition” relationship to its source. Relates an entity to its microscopic condition." ;
+                                              rdfs:label "inverse of has microscopic condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasOutputData
+polymodo-ont:inverseOfHasOutputData rdf:type owl:ObjectProperty ;
+                                    rdfs:domain polymodo-ont:Data ;
+                                    rdfs:range [ rdf:type owl:Class ;
+                                                 owl:unionOf ( polymodo-ont:Process
+                                                               polymodo-ont:VirtualProcess
+                                                             )
+                                               ] ;
+                                    rdfs:comment "Relates the target of the “has output data” relationship to its source. Relates an entity to its output data." ;
+                                    rdfs:label "inverse of has output data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasOutputMaterial
+polymodo-ont:inverseOfHasOutputMaterial rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:Material ;
+                                        rdfs:range polymodo-ont:PhysicalProcess ;
+                                        rdfs:comment "Relates the target of the “has output material” relationship to its source. Relates an entity to its output material." ;
+                                        rdfs:label "inverse of has output material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasParticleSurfaceTreatmentComponent
+polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent rdf:type owl:ObjectProperty ;
+                                                           rdfs:domain polymodo-ont:ParticleSurfaceTreatment ;
+                                                           rdfs:range polymodo-ont:Material ;
+                                                           rdfs:comment "Relates the target of the “has particle surface treatment component” relationship to its source. Relates an entity to its particle surface treatment component." ;
+                                                           rdfs:label "inverse of has particle surface treatment component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPlasticType
+polymodo-ont:inverseOfHasPlasticType rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:PolymerPlasticType ;
+                                     rdfs:range polymodo-ont:MatrixProperty ;
+                                     rdfs:comment "Relates the target of the “has plastic type” relationship to its source. Relates an entity to its plastic type." ;
+                                     rdfs:label "inverse of has plastic type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPlot
+polymodo-ont:inverseOfHasPlot rdf:type owl:ObjectProperty ;
+                              rdfs:domain polymodo-ont:WeibullPlot ;
+                              rdfs:range polymodo-ont:WeibullAnalysis ;
+                              rdfs:comment "Relates the target of the “has plot” relationship to its source. Relates an entity to its plot." ;
+                              rdfs:label "inverse of has plot" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPolymerClassType
+polymodo-ont:inverseOfHasPolymerClassType rdf:type owl:ObjectProperty ;
+                                          rdfs:domain polymodo-ont:PolymerClassType ;
+                                          rdfs:range polymodo-ont:MatrixProperty ;
+                                          rdfs:comment "Relates the target of the “has polymer class type” relationship to its source. Relates an entity to its polymer class type." ;
+                                          rdfs:label "inverse of has polymer class type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPolymerMolecularWeightType
+polymodo-ont:inverseOfHasPolymerMolecularWeightType rdf:type owl:ObjectProperty ;
+                                                    rdfs:domain polymodo-ont:PolymerMolecularWeightType ;
+                                                    rdfs:range polymodo-ont:PolymerMolecularWeight ;
+                                                    rdfs:comment "Relates the target of the “has polymer molecular weight type” relationship to its source. Relates an entity to its polymer molecular weight type." ;
+                                                    rdfs:label "inverse of has polymer molecular weight type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPolymerType
+polymodo-ont:inverseOfHasPolymerType rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:PolymerType ;
+                                     rdfs:range polymodo-ont:MatrixProperty ;
+                                     rdfs:comment "Relates the target of the “has polymer type” relationship to its source. Relates an entity to its polymer type." ;
+                                     rdfs:label "inverse of has polymer type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPrerequisiteProcess
+polymodo-ont:inverseOfHasPrerequisiteProcess rdf:type owl:ObjectProperty ;
+                                             rdf:type owl:TransitiveProperty ;
+                                             rdfs:domain polymodo-ont:Process ;
+                                             rdfs:range polymodo-ont:Process ;
+                                             rdfs:comment "Relates the target of the “has prerequisite process” relationship to its source. Relates an entity to its prerequisite process." ;
+                                             rdfs:label "inverse of has prerequisite process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasProcess
+polymodo-ont:inverseOfHasProcess rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Process ;
+                                 rdfs:range [ rdf:type owl:Class ;
+                                              owl:unionOf ( polymodo-ont:Data
+                                                            polymodo-ont:Experiment
+                                                          )
+                                            ] ;
+                                 rdfs:comment "Relates the target of the “has process” relationship to its source. Relates an entity to its process." ;
+                                 rdfs:label "inverse of has process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasProduct
+polymodo-ont:inverseOfHasProduct rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Material ;
+                                 rdfs:range polymodo-ont:PhysicalProcess ;
+                                 rdfs:comment "Relates the target of the “has product” relationship to its source. Relates an entity to its product." ;
+                                 rdfs:label "inverse of has product" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasProperty
+polymodo-ont:inverseOfHasProperty rdf:type owl:ObjectProperty ;
+                                  rdfs:domain [ rdf:type owl:Class ;
+                                                owl:unionOf ( polymodo-ont:FillerProperty
+                                                              polymodo-ont:MatrixProperty
+                                                              polymodo-ont:Property
+                                                            )
+                                              ] ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:Filler
+                                                             polymodo-ont:Material
+                                                             polymodo-ont:Matrix
+                                                             polymodo-ont:Process
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates the target of the “has property” relationship to its source. Relates an entity to its property." ;
+                                  rdfs:label "inverse of has property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasQuantity
+polymodo-ont:inverseOfHasQuantity rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Quantity ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:Condition
+                                                             polymodo-ont:Property
+                                                             polymodo-ont:ResultData
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates the target of the “has quantity” relationship to its source. Relates an entity to its quantity." ;
+                                  rdfs:label "inverse of has quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasReferenceSystem
+polymodo-ont:inverseOfHasReferenceSystem rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:ReferenceSystem ;
+                                         rdfs:range polymodo-ont:PointInTime ;
+                                         rdfs:comment "Relates the target of the “has reference system” relationship to its source. Relates an entity to its reference system." ;
+                                         rdfs:label "inverse of has reference system" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasResultData
+polymodo-ont:inverseOfHasResultData rdf:type owl:ObjectProperty ;
+                                    rdfs:domain polymodo-ont:ResultData ;
+                                    rdfs:range polymodo-ont:CharacterizationProcess ;
+                                    rdfs:comment "Relates the target of the “has result data” relationship to its source. Relates an entity to its result data." ;
+                                    rdfs:label "inverse of has result data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasResultProperty
+polymodo-ont:inverseOfHasResultProperty rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:Property ;
+                                        rdfs:range [ rdf:type owl:Class ;
+                                                     owl:unionOf ( polymodo-ont:Experiment
+                                                                   polymodo-ont:Process
+                                                                 )
+                                                   ] ;
+                                        rdfs:comment "Relates the target of the “has result property” relationship to its source. Relates an entity to its result property." ;
+                                        rdfs:label "inverse of has result property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasRheometricCondition
+polymodo-ont:inverseOfHasRheometricCondition rdf:type owl:ObjectProperty ;
+                                             rdfs:domain [ rdf:type owl:Class ;
+                                                           owl:unionOf ( polymodo-ont:CapillarySize
+                                                                         polymodo-ont:RheometerType
+                                                                       )
+                                                         ] ;
+                                             rdfs:range polymodo-ont:Rheometry ;
+                                             rdfs:comment "Relates the target of the “has rheometric condition” relationship to its source. Relates an entity to its rheometric condition." ;
+                                             rdfs:label "inverse of has rheometric condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasRheometryType
+polymodo-ont:inverseOfHasRheometryType rdf:type owl:ObjectProperty ;
+                                       rdfs:domain polymodo-ont:RheometerType ;
+                                       rdfs:range polymodo-ont:Rheometry ;
+                                       rdfs:comment "Relates the target of the “has rheometry type” relationship to its source. Relates an entity to its rheometry type." ;
+                                       rdfs:label "inverse of has rheometry type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasSamplePreparation
+polymodo-ont:inverseOfHasSamplePreparation rdf:type owl:ObjectProperty ;
+                                           rdfs:domain polymodo-ont:Process ;
+                                           rdfs:range polymodo-ont:Data ;
+                                           rdfs:comment "Relates the target of the “has sample preparation” relationship to its source. Relates an entity to its sample preparation." ;
+                                           rdfs:label "inverse of has sample preparation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasSampleShape
+polymodo-ont:inverseOfHasSampleShape rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:SampleShape ;
+                                     rdfs:range [ rdf:type owl:Class ;
+                                                  owl:unionOf ( polymodo-ont:LinearElasticProcess
+                                                                polymodo-ont:PlasticElasticProcess
+                                                              )
+                                                ] ;
+                                     rdfs:comment "Relates the target of the “has sample shape” relationship to its source. Relates an entity to its sample shape." ;
+                                     rdfs:label "inverse of has sample shape" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasSoftwareConfiguration
+polymodo-ont:inverseOfHasSoftwareConfiguration rdf:type owl:ObjectProperty ;
+                                               rdfs:domain polymodo-ont:SoftwareConfiguration ;
+                                               rdfs:range polymodo-ont:VirtualProcess ;
+                                               rdfs:comment "Relates the target of the “has software configuration” relationship to its source. Relates an entity to its software configuration." ;
+                                               rdfs:label "inverse of has software configuration" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasSourceMaterial
+polymodo-ont:inverseOfHasSourceMaterial rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:Material ;
+                                        rdfs:range polymodo-ont:Ingredient ;
+                                        rdfs:comment "Relates the target of the “has source material” relationship to its source. Relates an entity to its source material." ;
+                                        rdfs:label "inverse of has source material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasTacticityType
+polymodo-ont:inverseOfHasTacticityType rdf:type owl:ObjectProperty ;
+                                       rdfs:domain polymodo-ont:TacticityType ;
+                                       rdfs:range polymodo-ont:MatrixProperty ;
+                                       rdfs:comment "Relates the target of the “has tacticity type” relationship to its source. Relates an entity to its tacticity type." ;
+                                       rdfs:label "inverse of has tacticity type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasTemporalExtent
+polymodo-ont:inverseOfHasTemporalExtent rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:TemporalExtent ;
+                                        rdfs:range [ rdf:type owl:Class ;
+                                                     owl:unionOf ( polymodo-ont:AgentRole
+                                                                   polymodo-ont:Experiment
+                                                                   polymodo-ont:Project
+                                                                 )
+                                                   ] ;
+                                        rdfs:comment "Relates the target of the “has temporal extent” relationship to its source. Relates an entity to its temporal extent." ;
+                                        rdfs:label "inverse of has temporal extent" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasThermalCondition
+polymodo-ont:inverseOfHasThermalCondition rdf:type owl:ObjectProperty ;
+                                          rdfs:domain [ rdf:type owl:Class ;
+                                                        owl:unionOf ( polymodo-ont:CoolingRate
+                                                                      polymodo-ont:CycleInformation
+                                                                      polymodo-ont:HeatingRate
+                                                                    )
+                                                      ] ;
+                                          rdfs:range polymodo-ont:ThermalAnalysis ;
+                                          rdfs:comment "Relates the target of the “has thermal condition” relationship to its source. Relates an entity to its thermal condition." ;
+                                          rdfs:label "inverse of has thermal condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasType
+polymodo-ont:inverseOfHasType rdf:type owl:ObjectProperty ;
+                              rdfs:domain [ rdf:type owl:Class ;
+                                            owl:unionOf ( polymodo-ont:ComputationType
+                                                          polymodo-ont:DataFormatType
+                                                          polymodo-ont:PhysicalProcessType
+                                                          polymodo-ont:ProcessType
+                                                        )
+                                          ] ;
+                              rdfs:range [ rdf:type owl:Class ;
+                                           owl:unionOf ( polymodo-ont:ComputationalProcess
+                                                         polymodo-ont:Data
+                                                         polymodo-ont:PhysicalProcess
+                                                         polymodo-ont:Process
+                                                       )
+                                         ] ;
+                              rdfs:comment "Relates the target of the “has type” relationship to its source. Relates an entity to its type." ;
+                              rdfs:label "inverse of has type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasUncertaintyType
+polymodo-ont:inverseOfHasUncertaintyType rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:UncertaintyType ;
+                                         rdfs:range polymodo-ont:Quantity ;
+                                         rdfs:comment "Relates the target of the “has uncertainty type” relationship to its source. Relates an entity to its uncertainty type." ;
+                                         rdfs:label "inverse of has uncertainty type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasWaste
+polymodo-ont:inverseOfHasWaste rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:Material ;
+                               rdfs:range polymodo-ont:PhysicalProcess ;
+                               rdfs:comment "Relates the target of the “has waste” relationship to its source. Relates an entity to its waste." ;
+                               rdfs:label "inverse of has waste" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasWeibullParameter
+polymodo-ont:inverseOfHasWeibullParameter rdf:type owl:ObjectProperty ;
+                                          rdfs:domain polymodo-ont:WeibullParameter ;
+                                          rdfs:range polymodo-ont:WeibullAnalysis ;
+                                          rdfs:comment "Relates the target of the “has weibull parameter” relationship to its source. Relates an entity to its weibull parameter." ;
+                                          rdfs:label "inverse of has weibull parameter" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasWorkingDistance
+polymodo-ont:inverseOfHasWorkingDistance rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:WorkingDistance ;
+                                         rdfs:range polymodo-ont:Microscopy ;
+                                         rdfs:comment "Relates the target of the “has working distance” relationship to its source. Relates an entity to its working distance." ;
+                                         rdfs:label "inverse of has working distance" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIncludes
+polymodo-ont:inverseOfIncludes rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:Software ;
+                               rdfs:range polymodo-ont:SoftwareConfiguration ;
+                               rdfs:comment "Relates the target of the “includes” relationship to its source. Relates an entity to an entity it includes." ;
+                               rdfs:label "inverse of includes" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIsDerivedFromData
+polymodo-ont:inverseOfIsDerivedFromData rdf:type owl:ObjectProperty ;
+                                        owl:inverseOf polymodo-ont:isDerivedFromData ;
+                                        rdf:type owl:TransitiveProperty ;
+                                        rdfs:domain polymodo-ont:Data ;
+                                        rdfs:range polymodo-ont:Data ;
+                                        rdfs:comment "Relates the target of the “is derived from data” relationship to its source. Relates an entity to data from which it is derived." ;
+                                        rdfs:label "inverse of is derived from data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIsGeneratedBy
+polymodo-ont:inverseOfIsGeneratedBy rdf:type owl:ObjectProperty ;
+                                    owl:inverseOf polymodo-ont:isGeneratedBy ;
+                                    rdfs:domain polymodo-ont:Process ;
+                                    rdfs:range polymodo-ont:Data ;
+                                    rdfs:comment "Relates the target of the “is generated by” relationship to its source. Relates an entity to the process that generated it." ;
+                                    rdfs:label "inverse of is generated by" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIsMeasuredUnderCondition
+polymodo-ont:inverseOfIsMeasuredUnderCondition rdf:type owl:ObjectProperty ;
+                                               owl:inverseOf polymodo-ont:isMeasuredUnderCondition ;
+                                               rdfs:domain polymodo-ont:Condition ;
+                                               rdfs:range polymodo-ont:Property ;
+                                               rdfs:comment "Relates the target of the “is measured under condition” relationship to its source. Relates a measured property to a condition under which it is measured." ;
+                                               rdfs:label "inverse of is measured under condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIsPartOfExperiment
+polymodo-ont:inverseOfIsPartOfExperiment rdf:type owl:ObjectProperty ;
+                                         owl:inverseOf polymodo-ont:isPartOfExperiment ;
+                                         rdfs:domain polymodo-ont:Experiment ;
+                                         rdfs:range [ rdf:type owl:Class ;
+                                                      owl:unionOf ( polymodo-ont:Data
+                                                                    polymodo-ont:Experimenter
+                                                                    polymodo-ont:Process
+                                                                  )
+                                                    ] ;
+                                         rdfs:comment "Relates the target of the “is part of experiment” relationship to its source. Relates a process to the experiment of which it is part." ;
+                                         rdfs:label "inverse of is part of experiment" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIsPartOfProject
+polymodo-ont:inverseOfIsPartOfProject rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf polymodo-ont:isPartOfProject ;
+                                      rdfs:domain polymodo-ont:Project ;
+                                      rdfs:range polymodo-ont:Experiment ;
+                                      rdfs:comment "Relates the target of the “is part of project” relationship to its source. Relates an entity to the project of which it is part." ;
+                                      rdfs:label "inverse of is part of project" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfMeasuresProperty
+polymodo-ont:inverseOfMeasuresProperty rdf:type owl:ObjectProperty ;
+                                       owl:inverseOf polymodo-ont:measuresProperty ;
+                                       rdfs:domain polymodo-ont:Property ;
+                                       rdfs:range polymodo-ont:Process ;
+                                       rdfs:comment "Relates the target of the “measures property” relationship to its source. Relates a measurement process to the property it measures." ;
+                                       rdfs:label "inverse of measures property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfObservesProperty
+polymodo-ont:inverseOfObservesProperty rdf:type owl:ObjectProperty ;
+                                       owl:inverseOf polymodo-ont:observesProperty ;
+                                       rdfs:domain polymodo-ont:Property ;
+                                       rdfs:range polymodo-ont:Experiment ;
+                                       rdfs:comment "Relates the target of the “observes property” relationship to its source. Relates an observation to the property it observes." ;
+                                       rdfs:label "inverse of observes property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfPerformsAgentRole
+polymodo-ont:inverseOfPerformsAgentRole rdf:type owl:ObjectProperty ;
+                                        owl:inverseOf polymodo-ont:performsAgentRole ;
+                                        rdfs:domain polymodo-ont:AgentRole ;
+                                        rdfs:range polymodo-ont:Agent ;
+                                        rdfs:comment "Relates the target of the “performs agent role” relationship to its source. Relates an agent to a role it performs." ;
+                                        rdfs:label "inverse of performs agent role" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfPredictsProperty
+polymodo-ont:inverseOfPredictsProperty rdf:type owl:ObjectProperty ;
+                                       owl:inverseOf polymodo-ont:predictsProperty ;
+                                       rdfs:domain polymodo-ont:Property ;
+                                       rdfs:range polymodo-ont:Process ;
+                                       rdfs:comment "Relates the target of the “predicts property” relationship to its source. Relates a predictive process to the property it predicts." ;
+                                       rdfs:label "inverse of predicts property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfPublisher
+polymodo-ont:inverseOfPublisher rdf:type owl:ObjectProperty ;
+                                rdfs:domain polymodo-ont:Publisher ;
+                                rdfs:range polymodo-ont:Reference ;
+                                rdfs:comment "Relates the target of the “publisher” relationship to its source. Relates a reference to its publisher." ;
+                                rdfs:label "inverse of publisher" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfQualifiesProperty
+polymodo-ont:inverseOfQualifiesProperty rdf:type owl:ObjectProperty ;
+                                        owl:inverseOf polymodo-ont:qualifiesProperty ;
+                                        rdfs:domain polymodo-ont:ConditionalProperty ;
+                                        rdfs:range polymodo-ont:Condition ;
+                                        rdfs:comment "Relates the target of the “qualifies property” relationship to its source. Relates a condition or quantity to the property it qualifies." ;
+                                        rdfs:label "inverse of qualifies property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfReportsProperty
+polymodo-ont:inverseOfReportsProperty rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf polymodo-ont:reportsProperty ;
+                                      rdfs:domain polymodo-ont:Property ;
+                                      rdfs:range polymodo-ont:ResultData ;
+                                      rdfs:comment "Relates the target of the “reports property” relationship to its source. Relates a research record or process to the property it reports." ;
+                                      rdfs:label "inverse of reports property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfStartsFrom
+polymodo-ont:inverseOfStartsFrom rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:startsFrom ;
+                                 rdfs:domain polymodo-ont:PointInTime ;
+                                 rdfs:range polymodo-ont:TimeInterval ;
+                                 rdfs:comment "Relates the target of the “starts from” relationship to its source. Relates a process to its starting entity or state." ;
+                                 rdfs:label "inverse of starts from" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfTargetsProperty
+polymodo-ont:inverseOfTargetsProperty rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf polymodo-ont:targetsProperty ;
+                                      rdfs:domain polymodo-ont:Property ;
+                                      rdfs:range [ rdf:type owl:Class ;
+                                                   owl:unionOf ( polymodo-ont:Experiment
+                                                                 polymodo-ont:Process
+                                                               )
+                                                 ] ;
+                                      rdfs:comment "Relates the target of the “targets property” relationship to its source. Relates a process to the property it targets." ;
+                                      rdfs:label "inverse of targets property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfUnderConfiguration
+polymodo-ont:inverseOfUnderConfiguration rdf:type owl:ObjectProperty ;
+                                         owl:inverseOf polymodo-ont:underConfiguration ;
+                                         rdfs:domain polymodo-ont:SoftwareConfiguration ;
+                                         rdfs:range polymodo-ont:Experiment ;
+                                         rdfs:comment "Relates the target of the “under configuration” relationship to its source. Relates a process to the configuration under which it runs." ;
+                                         rdfs:label "inverse of under configuration" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfUsesEquipment
+polymodo-ont:inverseOfUsesEquipment rdf:type owl:ObjectProperty ;
+                                    owl:inverseOf polymodo-ont:usesEquipment ;
+                                    rdfs:domain polymodo-ont:Equipment ;
+                                    rdfs:range polymodo-ont:CharacterizationProcess ;
+                                    rdfs:comment "Relates the target of the “uses equipment” relationship to its source. Relates a process to equipment it uses." ;
+                                    rdfs:label "inverse of uses equipment" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfUsesMeasurementData
+polymodo-ont:inverseOfUsesMeasurementData rdf:type owl:ObjectProperty ;
+                                          owl:inverseOf polymodo-ont:usesMeasurementData ;
+                                          rdfs:domain polymodo-ont:Data ;
+                                          rdfs:range polymodo-ont:WeibullAnalysis ;
+                                          rdfs:comment "Relates the target of the “uses measurement data” relationship to its source. Relates a process to measurement data it uses." ;
+                                          rdfs:label "inverse of uses measurement data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfUsesSoftware
+polymodo-ont:inverseOfUsesSoftware rdf:type owl:ObjectProperty ;
+                                   owl:inverseOf polymodo-ont:usesSoftware ;
+                                   rdfs:domain polymodo-ont:Software ;
+                                   rdfs:range polymodo-ont:Experiment ;
+                                   rdfs:comment "Relates the target of the “uses software” relationship to its source. Relates a process to software it uses." ;
+                                   rdfs:label "inverse of uses software" .
+
+
 ###  https://kastle-lab.org/polymodo/lod/ontology#isDerivedFromData
 polymodo-ont:isDerivedFromData rdf:type owl:ObjectProperty ;
-                               rdfs:comment "Relates an entity to data from which it is derived." ;
+                               rdf:type owl:TransitiveProperty ;
+                               rdfs:domain polymodo-ont:Data ;
+                               rdfs:range polymodo-ont:Data ;
+                               rdfs:comment "Relates data to data from which it is derived, directly or through a chain of derivations." ;
                                rdfs:label "is derived from data" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#isGeneratedBy
 polymodo-ont:isGeneratedBy rdf:type owl:ObjectProperty ;
+                           rdfs:domain polymodo-ont:Data ;
+                           rdfs:range polymodo-ont:Process ;
                            rdfs:comment "Relates an entity to the process that generated it." ;
                            rdfs:label "is generated by" .
 
@@ -503,24 +1761,37 @@ polymodo-ont:isGeneratedBy rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#isMeasuredUnderCondition
 polymodo-ont:isMeasuredUnderCondition rdf:type owl:ObjectProperty ;
                                       rdfs:subPropertyOf polymodo-ont:hasCondition ;
+                                      rdfs:domain polymodo-ont:Property ;
+                                      rdfs:range polymodo-ont:Condition ;
                                       rdfs:comment "Relates a measured property to a condition under which it is measured." ;
                                       rdfs:label "is measured under condition" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#isPartOfExperiment
 polymodo-ont:isPartOfExperiment rdf:type owl:ObjectProperty ;
+                                rdfs:domain [ rdf:type owl:Class ;
+                                              owl:unionOf ( polymodo-ont:Data
+                                                            polymodo-ont:Experimenter
+                                                            polymodo-ont:Process
+                                                          )
+                                            ] ;
+                                rdfs:range polymodo-ont:Experiment ;
                                 rdfs:comment "Relates a process to the experiment of which it is part." ;
                                 rdfs:label "is part of experiment" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#isPartOfProject
 polymodo-ont:isPartOfProject rdf:type owl:ObjectProperty ;
+                             rdfs:domain polymodo-ont:Experiment ;
+                             rdfs:range polymodo-ont:Project ;
                              rdfs:comment "Relates an entity to the project of which it is part." ;
                              rdfs:label "is part of project" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#measuresProperty
 polymodo-ont:measuresProperty rdf:type owl:ObjectProperty ;
+                              rdfs:domain polymodo-ont:Process ;
+                              rdfs:range polymodo-ont:Property ;
                               rdfs:comment "Relates a measurement process to the property it measures." ;
                               rdfs:label "measures property" .
 
@@ -528,36 +1799,48 @@ polymodo-ont:measuresProperty rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#observesProperty
 polymodo-ont:observesProperty rdf:type owl:ObjectProperty ;
                               rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                              rdfs:domain polymodo-ont:Experiment ;
+                              rdfs:range polymodo-ont:Property ;
                               rdfs:comment "Relates an observation to the property it observes." ;
                               rdfs:label "observes property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#performsAgentRole
 polymodo-ont:performsAgentRole rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:Agent ;
+                               rdfs:range polymodo-ont:AgentRole ;
                                rdfs:comment "Relates an agent to a role it performs." ;
                                rdfs:label "performs agent role" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#predictsProperty
 polymodo-ont:predictsProperty rdf:type owl:ObjectProperty ;
+                              rdfs:domain polymodo-ont:Process ;
+                              rdfs:range polymodo-ont:Property ;
                               rdfs:comment "Relates a predictive process to the property it predicts." ;
                               rdfs:label "predicts property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#qualifiesProperty
 polymodo-ont:qualifiesProperty rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:Condition ;
+                               rdfs:range polymodo-ont:ConditionalProperty ;
                                rdfs:comment "Relates a condition or quantity to the property it qualifies." ;
                                rdfs:label "qualifies property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#reportsProperty
 polymodo-ont:reportsProperty rdf:type owl:ObjectProperty ;
+                             rdfs:domain polymodo-ont:ResultData ;
+                             rdfs:range polymodo-ont:Property ;
                              rdfs:comment "Relates a research record or process to the property it reports." ;
                              rdfs:label "reports property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#startsFrom
 polymodo-ont:startsFrom rdf:type owl:ObjectProperty ;
+                        rdfs:domain polymodo-ont:TimeInterval ;
+                        rdfs:range polymodo-ont:PointInTime ;
                         rdfs:comment "Relates a process to its starting entity or state." ;
                         rdfs:label "starts from" .
 
@@ -565,12 +1848,20 @@ polymodo-ont:startsFrom rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#targetsProperty
 polymodo-ont:targetsProperty rdf:type owl:ObjectProperty ;
                              rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                             rdfs:domain [ rdf:type owl:Class ;
+                                           owl:unionOf ( polymodo-ont:Experiment
+                                                         polymodo-ont:Process
+                                                       )
+                                         ] ;
+                             rdfs:range polymodo-ont:Property ;
                              rdfs:comment "Relates a process to the property it targets." ;
                              rdfs:label "targets property" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#underConfiguration
 polymodo-ont:underConfiguration rdf:type owl:ObjectProperty ;
+                                rdfs:domain polymodo-ont:Experiment ;
+                                rdfs:range polymodo-ont:SoftwareConfiguration ;
                                 rdfs:comment "Relates a process to the configuration under which it runs." ;
                                 rdfs:label "under configuration" .
 
@@ -578,6 +1869,8 @@ polymodo-ont:underConfiguration rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#usesEquipment
 polymodo-ont:usesEquipment rdf:type owl:ObjectProperty ;
                            rdfs:subPropertyOf polymodo-ont:hasEquipment ;
+                           rdfs:domain polymodo-ont:CharacterizationProcess ;
+                           rdfs:range polymodo-ont:Equipment ;
                            rdfs:comment "Relates a process to equipment it uses." ;
                            rdfs:label "uses equipment" .
 
@@ -585,12 +1878,16 @@ polymodo-ont:usesEquipment rdf:type owl:ObjectProperty ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#usesMeasurementData
 polymodo-ont:usesMeasurementData rdf:type owl:ObjectProperty ;
                                  rdfs:subPropertyOf polymodo-ont:hasInputData ;
+                                 rdfs:domain polymodo-ont:WeibullAnalysis ;
+                                 rdfs:range polymodo-ont:Data ;
                                  rdfs:comment "Relates a process to measurement data it uses." ;
                                  rdfs:label "uses measurement data" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#usesSoftware
 polymodo-ont:usesSoftware rdf:type owl:ObjectProperty ;
+                          rdfs:domain polymodo-ont:Experiment ;
+                          rdfs:range polymodo-ont:Software ;
                           rdfs:comment "Relates a process to software it uses." ;
                           rdfs:label "uses software" .
 
@@ -601,246 +1898,385 @@ polymodo-ont:usesSoftware rdf:type owl:ObjectProperty ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#asString
 polymodo-ont:asString rdf:type owl:DatatypeProperty ;
+                      rdfs:domain [ rdf:type owl:Class ;
+                                    owl:unionOf ( polymodo-ont:AgentRole
+                                                  polymodo-ont:Citation
+                                                  polymodo-ont:CitationType
+                                                  polymodo-ont:ComputationType
+                                                  polymodo-ont:DataFormatType
+                                                  polymodo-ont:Funding
+                                                  polymodo-ont:Inventory
+                                                  polymodo-ont:Journal
+                                                  polymodo-ont:LiteratureType
+                                                  polymodo-ont:Location
+                                                  polymodo-ont:PhysicalProcessType
+                                                  polymodo-ont:ProcessType
+                                                  polymodo-ont:Publisher
+                                                  polymodo-ont:ReferenceSystem
+                                                  polymodo-ont:RheometerType
+                                                  polymodo-ont:UncertaintyType
+                                                )
+                                  ] ;
+                      rdfs:range xsd:string ;
                       rdfs:comment "Provides a string representation of an entity." ;
                       rdfs:label "as string" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasAbbreviation
 polymodo-ont:hasAbbreviation rdf:type owl:DatatypeProperty ;
+                             rdfs:domain polymodo-ont:Material ;
+                             rdfs:range xsd:string ;
                              rdfs:comment "Provides the abbreviation of an entity." ;
                              rdfs:label "has abbreviation" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasAlgorithm
 polymodo-ont:hasAlgorithm rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:SoftwareConfiguration ;
+                          rdfs:range xsd:string ;
                           rdfs:comment "Provides the algorithm of an entity." ;
                           rdfs:label "has algorithm" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasArXivID
 polymodo-ont:hasArXivID rdf:type owl:DatatypeProperty ;
+                        rdfs:domain polymodo-ont:Reference ;
+                        rdfs:range rdfs:Literal ;
                         rdfs:comment "Provides the ar xiv id of an entity." ;
                         rdfs:label "has ar xiv id" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasAwardNumber
 polymodo-ont:hasAwardNumber rdf:type owl:DatatypeProperty ;
+                            rdfs:domain polymodo-ont:Funding ;
+                            rdfs:range xsd:string ;
                             rdfs:comment "Provides the award number of an entity." ;
                             rdfs:label "has award number" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasBigSMILES
 polymodo-ont:hasBigSMILES rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:Polymer ;
+                          rdfs:range xsd:string ;
                           rdfs:comment "Provides the big smiles of an entity." ;
                           rdfs:label "has big smiles" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasBuildingBlockType
 polymodo-ont:hasBuildingBlockType rdf:type owl:DatatypeProperty ;
+                                  rdfs:domain polymodo-ont:ComputationForcefield ;
+                                  rdfs:range xsd:string ;
                                   rdfs:comment "Provides the building block type of an entity." ;
                                   rdfs:label "has building block type" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasChemicalName
 polymodo-ont:hasChemicalName rdf:type owl:DatatypeProperty ;
+                             rdfs:domain polymodo-ont:Material ;
+                             rdfs:range xsd:string ;
                              rdfs:comment "Provides the chemical name of an entity." ;
                              rdfs:label "has chemical name" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCoarseGrainedMapping
 polymodo-ont:hasCoarseGrainedMapping rdf:type owl:DatatypeProperty ;
+                                     rdfs:domain polymodo-ont:ComputationForcefield ;
+                                     rdfs:range xsd:string ;
                                      rdfs:comment "Provides the coarse grained mapping of an entity." ;
                                      rdfs:label "has coarse grained mapping" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasConstitutionalUnit
 polymodo-ont:hasConstitutionalUnit rdf:type owl:DatatypeProperty ;
+                                   rdfs:domain polymodo-ont:Matrix ;
+                                   rdfs:range xsd:string ;
                                    rdfs:comment "Provides the constitutional unit of an entity." ;
                                    rdfs:label "has constitutional unit" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasCrystalPhase
 polymodo-ont:hasCrystalPhase rdf:type owl:DatatypeProperty ;
+                             rdfs:domain polymodo-ont:Filler ;
+                             rdfs:range xsd:string ;
                              rdfs:comment "Provides the crystal phase of an entity." ;
                              rdfs:label "has crystal phase" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasDOI
 polymodo-ont:hasDOI rdf:type owl:DatatypeProperty ;
+                    rdfs:domain polymodo-ont:Reference ;
+                    rdfs:range xsd:anyURI ;
                     rdfs:comment "Provides the doi of an entity." ;
                     rdfs:label "has doi" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasDescription
 polymodo-ont:hasDescription rdf:type owl:DatatypeProperty ;
+                            rdfs:domain [ rdf:type owl:Class ;
+                                          owl:unionOf ( polymodo-ont:ComputationForcefield
+                                                        polymodo-ont:Condition
+                                                        polymodo-ont:Data
+                                                        polymodo-ont:Equipment
+                                                        polymodo-ont:Experiment
+                                                        polymodo-ont:Funding
+                                                        polymodo-ont:Material
+                                                        polymodo-ont:Process
+                                                        polymodo-ont:Project
+                                                        polymodo-ont:Property
+                                                        polymodo-ont:Software
+                                                      )
+                                        ] ;
+                            rdfs:range xsd:string ;
                             rdfs:comment "Provides the description of an entity." ;
                             rdfs:label "has description" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasFilePath
 polymodo-ont:hasFilePath rdf:type owl:DatatypeProperty ;
+                         rdfs:domain polymodo-ont:File ;
+                         rdfs:range rdfs:Literal ;
                          rdfs:comment "Provides the file path of an entity." ;
                          rdfs:label "has file path" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasFileURI
 polymodo-ont:hasFileURI rdf:type owl:DatatypeProperty ;
+                        rdfs:domain polymodo-ont:File ;
+                        rdfs:range xsd:anyURI ;
                         rdfs:comment "Provides the file uri of an entity." ;
                         rdfs:label "has file uri" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasHardener
 polymodo-ont:hasHardener rdf:type owl:DatatypeProperty ;
+                         rdfs:domain polymodo-ont:Matrix ;
+                         rdfs:range xsd:string ;
                          rdfs:comment "Provides the hardener of an entity." ;
                          rdfs:label "has hardener" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasISSN
 polymodo-ont:hasISSN rdf:type owl:DatatypeProperty ;
+                     rdfs:domain polymodo-ont:Reference ;
+                     rdfs:range rdfs:Literal ;
                      rdfs:comment "Provides the issn of an entity." ;
                      rdfs:label "has issn" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasIdentifier
 polymodo-ont:hasIdentifier rdf:type owl:DatatypeProperty ;
+                           rdfs:domain [ rdf:type owl:Class ;
+                                         owl:unionOf ( polymodo-ont:Agent
+                                                       polymodo-ont:Data
+                                                       polymodo-ont:Experiment
+                                                       polymodo-ont:Material
+                                                       polymodo-ont:Project
+                                                     )
+                                       ] ;
+                           rdfs:range xsd:string ;
                            rdfs:comment "Provides the identifier of an entity." ;
                            rdfs:label "has identifier" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasImplicitSolvent
 polymodo-ont:hasImplicitSolvent rdf:type owl:DatatypeProperty ;
+                                rdfs:domain polymodo-ont:ComputationForcefield ;
+                                rdfs:range xsd:string ;
                                 rdfs:comment "Provides the implicit solvent of an entity." ;
                                 rdfs:label "has implicit solvent" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasIssue
 polymodo-ont:hasIssue rdf:type owl:DatatypeProperty ;
+                      rdfs:domain polymodo-ont:Reference ;
+                      rdfs:range rdfs:Literal ;
                       rdfs:comment "Provides the issue of an entity." ;
                       rdfs:label "has issue" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasKeyword
 polymodo-ont:hasKeyword rdf:type owl:DatatypeProperty ;
+                        rdfs:domain [ rdf:type owl:Class ;
+                                      owl:unionOf ( polymodo-ont:Material
+                                                    polymodo-ont:Process
+                                                  )
+                                    ] ;
+                        rdfs:range xsd:string ;
                         rdfs:comment "Provides the keyword of an entity." ;
                         rdfs:label "has keyword" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasManufacturerName
 polymodo-ont:hasManufacturerName rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain polymodo-ont:Material ;
+                                 rdfs:range xsd:string ;
                                  rdfs:comment "Provides the manufacturer name of an entity." ;
                                  rdfs:label "has manufacturer name" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasName
 polymodo-ont:hasName rdf:type owl:DatatypeProperty ;
+                     rdfs:domain [ rdf:type owl:Class ;
+                                   owl:unionOf ( polymodo-ont:Agent
+                                                 polymodo-ont:ComputationForcefield
+                                                 polymodo-ont:Condition
+                                                 polymodo-ont:Equipment
+                                                 polymodo-ont:Experiment
+                                                 polymodo-ont:Material
+                                                 polymodo-ont:Process
+                                                 polymodo-ont:Project
+                                                 polymodo-ont:Software
+                                               )
+                                 ] ;
+                     rdfs:range xsd:string ;
                      rdfs:comment "Provides the name of an entity." ;
                      rdfs:label "has name" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasNotes
 polymodo-ont:hasNotes rdf:type owl:DatatypeProperty ;
+                      rdfs:domain polymodo-ont:Process ;
+                      rdfs:range xsd:string ;
                       rdfs:comment "Provides the notes of an entity." ;
                       rdfs:label "has notes" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPMID
 polymodo-ont:hasPMID rdf:type owl:DatatypeProperty ;
+                     rdfs:domain polymodo-ont:Reference ;
+                     rdfs:range rdfs:Literal ;
                      rdfs:comment "Provides the pmid of an entity." ;
                      rdfs:label "has pmid" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPageEnd
 polymodo-ont:hasPageEnd rdf:type owl:DatatypeProperty ;
+                        rdfs:domain polymodo-ont:Reference ;
+                        rdfs:range rdfs:Literal ;
                         rdfs:comment "Provides the page end of an entity." ;
                         rdfs:label "has page end" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPageStart
 polymodo-ont:hasPageStart rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:Reference ;
+                          rdfs:range rdfs:Literal ;
                           rdfs:comment "Provides the page start of an entity." ;
                           rdfs:label "has page start" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasParameter
 polymodo-ont:hasParameter rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:SoftwareConfiguration ;
+                          rdfs:range xsd:string ;
                           rdfs:comment "Provides the parameter of an entity." ;
                           rdfs:label "has parameter" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPolydispersity
 polymodo-ont:hasPolydispersity rdf:type owl:DatatypeProperty ;
+                               rdfs:domain polymodo-ont:Matrix ;
+                               rdfs:range xsd:string ;
                                rdfs:comment "Provides the polydispersity of an entity." ;
                                rdfs:label "has polydispersity" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPubChemReference
 polymodo-ont:hasPubChemReference rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain polymodo-ont:Material ;
+                                 rdfs:range xsd:string ;
                                  rdfs:comment "Provides the pub chem reference of an entity." ;
                                  rdfs:label "has pub chem reference" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasPublicationYear
 polymodo-ont:hasPublicationYear rdf:type owl:DatatypeProperty ;
+                                rdfs:domain polymodo-ont:Reference ;
+                                rdfs:range xsd:gYear ;
                                 rdfs:comment "Provides the publication year of an entity." ;
                                 rdfs:label "has publication year" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasSource
 polymodo-ont:hasSource rdf:type owl:DatatypeProperty ;
+                       rdfs:domain polymodo-ont:Software ;
+                       rdfs:range xsd:string ;
                        rdfs:comment "Provides the source of an entity." ;
                        rdfs:label "has source" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasSourceName
 polymodo-ont:hasSourceName rdf:type owl:DatatypeProperty ;
+                           rdfs:domain polymodo-ont:Material ;
+                           rdfs:range xsd:string ;
                            rdfs:comment "Provides the source name of an entity." ;
                            rdfs:label "has source name" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasTitle
 polymodo-ont:hasTitle rdf:type owl:DatatypeProperty ;
+                      rdfs:domain polymodo-ont:Reference ;
+                      rdfs:range xsd:string ;
                       rdfs:comment "Provides the title of an entity." ;
                       rdfs:label "has title" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasTradeName
 polymodo-ont:hasTradeName rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:Material ;
+                          rdfs:range xsd:string ;
                           rdfs:comment "Provides the trade name of an entity." ;
                           rdfs:label "has trade name" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasUncertaintyValue
 polymodo-ont:hasUncertaintyValue rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain polymodo-ont:Quantity ;
+                                 rdfs:range rdfs:Literal ;
                                  rdfs:comment "Provides the uncertainty value of an entity." ;
                                  rdfs:label "has uncertainty value" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasUnit
 polymodo-ont:hasUnit rdf:type owl:DatatypeProperty ;
+                     rdfs:domain polymodo-ont:Quantity ;
+                     rdfs:range xsd:string ;
                      rdfs:comment "Provides the unit of an entity." ;
                      rdfs:label "has unit" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasValue
 polymodo-ont:hasValue rdf:type owl:DatatypeProperty ;
+                      rdfs:domain [ rdf:type owl:Class ;
+                                    owl:unionOf ( polymodo-ont:PointInTime
+                                                  polymodo-ont:Quantity
+                                                )
+                                  ] ;
+                      rdfs:range rdfs:Literal ;
                       rdfs:comment "Provides the value of an entity." ;
                       rdfs:label "has value" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasVersion
 polymodo-ont:hasVersion rdf:type owl:DatatypeProperty ;
+                        rdfs:domain polymodo-ont:Software ;
+                        rdfs:range xsd:string ;
                         rdfs:comment "Provides the version of an entity." ;
                         rdfs:label "has version" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasVolume
 polymodo-ont:hasVolume rdf:type owl:DatatypeProperty ;
+                       rdfs:domain polymodo-ont:Reference ;
+                       rdfs:range rdfs:Literal ;
                        rdfs:comment "Provides the volume of an entity." ;
                        rdfs:label "has volume" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#hasWebsite
 polymodo-ont:hasWebsite rdf:type owl:DatatypeProperty ;
+                        rdfs:domain polymodo-ont:Reference ;
+                        rdfs:range xsd:anyURI ;
                         rdfs:comment "Provides the website of an entity." ;
                         rdfs:label "has website" .
 
@@ -1448,8 +2884,7 @@ polymodo-ont:Agent rdf:type owl:Class ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#AgentRole
 polymodo-ont:AgentRole rdf:type owl:Class ;
                        rdfs:subClassOf [ rdf:type owl:Restriction ;
-                                         owl:onProperty [ owl:inverseOf polymodo-ont:performsAgentRole
-                                                        ] ;
+                                         owl:onProperty polymodo-ont:inverseOfPerformsAgentRole ;
                                          owl:someValuesFrom polymodo-ont:Agent
                                        ] ,
                                        [ rdf:type owl:Restriction ;
@@ -1536,8 +2971,10 @@ polymodo-ont:Citation rdf:type owl:Class ;
                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
                                         owl:onDataRange xsd:string
                                       ] ;
+                      owl:disjointWith polymodo-ont:Reference ;
                       rdfs:comment "An information entity representing the contextual association between a research record and a referenced work." ;
-                      rdfs:label "Citation" .
+                      rdfs:label "Citation Occurrence"@en ;
+                      skos:altLabel "Citation" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#CitationType
@@ -1553,6 +2990,7 @@ polymodo-ont:CitationType rdf:type owl:Class ;
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#ComplexTemporalExtent
 polymodo-ont:ComplexTemporalExtent rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:TemporalExtent ;
                                    rdfs:comment "A temporal specification representing a point in time or time interval that may constitute part of a temporal extent." ;
                                    rdfs:label "Complex Temporal Extent" .
 
@@ -1811,19 +3249,19 @@ polymodo-ont:Density rdf:type owl:Class ;
                      rdfs:label "Density" .
 
 
-###  https://kastle-lab.org/polymodo/lod/ontology#DielectricAndImpedanceSpectroscopyAnalysis
-polymodo-ont:DielectricAndImpedanceSpectroscopyAnalysis rdf:type owl:Class ;
-                                                        rdfs:subClassOf polymodo-ont:Spectroscopy ;
-                                                        rdfs:comment "A characterization process that measures dielectric or impedance responses under varying electrical excitation conditions." ;
-                                                        rdfs:label "Dielectric And Impedance Spectroscopy Analysis" .
-
-
 ###  https://kastle-lab.org/polymodo/lod/ontology#DielectricBreakdownStrength
 polymodo-ont:DielectricBreakdownStrength rdf:type owl:Class ;
                                          rdfs:subClassOf polymodo-ont:DielectricProperty ,
                                                          polymodo-ont:ElectricalProperty ;
                                          rdfs:comment "A dielectric property expressing the electric field strength at which dielectric breakdown occurs under specified conditions." ;
                                          rdfs:label "Dielectric Breakdown Strength" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DielectricImpedanceSpectroscopyAnalysis
+polymodo-ont:DielectricImpedanceSpectroscopyAnalysis rdf:type owl:Class ;
+                                                     rdfs:subClassOf polymodo-ont:Spectroscopy ;
+                                                     rdfs:comment "A characterization process that measures dielectric or impedance responses under varying electrical excitation conditions." ;
+                                                     rdfs:label "Dielectric And Impedance Spectroscopy Analysis" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#DielectricProperty
@@ -2371,8 +3809,7 @@ polymodo-ont:Material rdf:type owl:Class ;
 polymodo-ont:MaterialComponent rdf:type owl:Class ;
                                rdfs:subClassOf polymodo-ont:Material ,
                                                [ rdf:type owl:Restriction ;
-                                                 owl:onProperty [ owl:inverseOf polymodo-ont:hasComponent
-                                                                ] ;
+                                                 owl:onProperty polymodo-ont:inverseOfHasComponent ;
                                                  owl:someValuesFrom polymodo-ont:Material
                                                ] ;
                                rdfs:comment "A material that constitutes part of another material system or formulation." ;
@@ -2630,6 +4067,7 @@ polymodo-ont:PointInTime rdf:type owl:Class ;
                                            owl:onProperty polymodo-ont:hasValue ;
                                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                          ] ;
+                         owl:disjointWith polymodo-ont:TimeInterval ;
                          rdfs:comment "Point in time is a temporal entity with no duration that identifies a specific temporal position." ;
                          rdfs:label "Point In Time" .
 
@@ -2888,7 +4326,8 @@ polymodo-ont:RealPermittivity rdf:type owl:Class ;
 ###  https://kastle-lab.org/polymodo/lod/ontology#Reference
 polymodo-ont:Reference rdf:type owl:Class ;
                        rdfs:comment "A bibliographic information entity describing a referenced work." ;
-                       rdfs:label "Reference" .
+                       rdfs:label "Bibliographic Reference"@en ;
+                       skos:altLabel "Reference" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#ReferenceSystem
@@ -2906,8 +4345,7 @@ polymodo-ont:ReferenceSystem rdf:type owl:Class ;
 polymodo-ont:ResultData rdf:type owl:Class ;
                         rdfs:subClassOf polymodo-ont:Data ,
                                         [ rdf:type owl:Restriction ;
-                                          owl:onProperty [ owl:inverseOf polymodo-ont:hasResultData
-                                                         ] ;
+                                          owl:onProperty polymodo-ont:inverseOfHasResultData ;
                                           owl:someValuesFrom polymodo-ont:CharacterizationProcess
                                         ] ,
                                         [ rdf:type owl:Restriction ;
@@ -3303,11 +4741,11 @@ polymodo-ont:WorkingDistance rdf:type owl:Class ;
                              rdfs:label "Working Distance" .
 
 
-###  https://kastle-lab.org/polymodo/lod/ontology#XrayDiffractionAndScattering
-polymodo-ont:XrayDiffractionAndScattering rdf:type owl:Class ;
-                                          rdfs:subClassOf polymodo-ont:CharacterizationProcess ;
-                                          rdfs:comment "A characterization process that uses the diffraction or scattering of X-rays to investigate material structure and morphology." ;
-                                          rdfs:label "Xray Diffraction And Scattering" .
+###  https://kastle-lab.org/polymodo/lod/ontology#XrayDiffractionScattering
+polymodo-ont:XrayDiffractionScattering rdf:type owl:Class ;
+                                       rdfs:subClassOf polymodo-ont:CharacterizationProcess ;
+                                       rdfs:comment "A characterization process that uses the diffraction or scattering of X-rays to investigate material structure and morphology." ;
+                                       rdfs:label "Xray Diffraction And Scattering" .
 
 
 ###  https://kastle-lab.org/polymodo/lod/ontology#XrayPhotoelectronSpectroscopy
