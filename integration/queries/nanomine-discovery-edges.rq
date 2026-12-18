@@ -1,0 +1,9 @@
+SELECT ?subjectType ?predicate ?objectType (COUNT(*) AS ?n)
+WHERE {
+ ?s a ?subjectType ; ?predicate ?o .
+ OPTIONAL { ?o a ?candidateType }
+ BIND(COALESCE(?candidateType,IF(isLiteral(?o),DATATYPE(?o),<urn:untyped-resource>)) AS ?objectType)
+}
+GROUP BY ?subjectType ?predicate ?objectType
+ORDER BY DESC(?n)
+LIMIT 500

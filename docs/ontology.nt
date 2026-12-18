@@ -11,13 +11,13 @@
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/creator> "Cogan Shimizu" .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/creator> "Jeffrey Ethier" .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/description> "An ontology for representing polymer materials research, including materials, processes, characterization, properties, and provenance."@en .
-<https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/identifier> "PENDING: registered persistent ontology URI" .
+<https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.25371705" .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/issued> "2026-12-10"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/modified> "2026-12-10" .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/source> <https://github.com/kastle-lab/polymodo> .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/dc/terms/title> "PolyMoDO Ontology"@en .
-<https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/ontology/bibo/doi> "PENDING: Zenodo DOI for PolyMoDO" .
+<https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/ontology/bibo/doi> "https://doi.org/10.5281/zenodo.25371705" .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/vocab/vann/preferredNamespacePrefix> "polymodo-ont" .
 <https://kastle-lab.org/polymodo/lod/ontology> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://kastle-lab.org/polymodo/lod/ontology#" .

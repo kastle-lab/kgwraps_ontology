@@ -1,0 +1,1325 @@
+@prefix : <https://kastle-lab.org/polymodo/lod/ontology/modules/material#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@base <https://kastle-lab.org/polymodo/lod/ontology/modules/material> .
+
+<https://kastle-lab.org/polymodo/lod/ontology/modules/material> rdf:type owl:Ontology ;
+                                                                 owl:versionIRI <https://kastle-lab.org/polymodo/lod/ontology/modules/material/1.0.0> ;
+                                                                 dcterms:bibliographicCitation "Anmol Saini; Chris Davis Jaldi; Jeffrey Ethier; Cogan Shimizu. PolyMoDO Ontology." ;
+                                                                 dcterms:contributor "Anmol Saini" ,
+                                                                                     "Chris Davis Jaldi" ,
+                                                                                     "Cogan Shimizu" ,
+                                                                                     "Jeffrey Ethier" ;
+                                                                 dcterms:created "2026-12-10"^^xsd:date ;
+                                                                 dcterms:creator "Anmol Saini" ,
+                                                                                 "Chris Davis Jaldi" ,
+                                                                                 "Cogan Shimizu" ,
+                                                                                 "Jeffrey Ethier" ;
+                                                                 dcterms:description "Standalone locality module of PolyMoDO for Material."@en ;
+                                                                 dcterms:identifier "https://doi.org/10.5281/zenodo.25371705" ;
+                                                                 dcterms:issued "2026-12-10"^^xsd:date ;
+                                                                 dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                                                 dcterms:modified "2026-12-10" ;
+                                                                 dcterms:source <https://github.com/kastle-lab/polymodo> ;
+                                                                 dcterms:title "PolyMoDO Material Module"@en ;
+                                                                 bibo:doi "https://doi.org/10.5281/zenodo.25371705" ;
+                                                                 bibo:status <http://purl.org/ontology/bibo/status/published> ;
+                                                                 vann:preferredNamespacePrefix "polymodo-ont" ;
+                                                                 vann:preferredNamespaceUri "https://kastle-lab.org/polymodo/lod/ontology#" ;
+                                                                 rdfs:label "PolyMoDO Material Module"@en ;
+                                                                 rdfs:seeAlso <https://github.com/kastle-lab/polymodo> ;
+                                                                 owl:versionInfo "1.0.0" ;
+                                                                 foaf:logo <https://raw.githubusercontent.com/kastle-lab/polymodo/refs/heads/master/documentation/polymodo-logo.svg> ;
+                                                                 schema:publisher "PENDING: publisher name" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/contributor
+dcterms:contributor rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/identifier
+dcterms:identifier rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+dcterms:issued rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+dcterms:modified rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/doi
+bibo:doi rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+bibo:status rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+vann:preferredNamespacePrefix rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+vann:preferredNamespaceUri rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/logo
+foaf:logo rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/publisher
+schema:publisher rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://purl.org/dc/terms/publisher
+dcterms:publisher rdf:type owl:ObjectProperty ;
+                  owl:inverseOf polymodo-ont:inverseOfPublisher ;
+                  rdfs:comment "Relates a reference to its publisher." ;
+                  rdfs:label "publisher" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAdditiveComponent
+polymodo-ont:hasAdditiveComponent rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                  owl:inverseOf polymodo-ont:inverseOfHasAdditiveComponent ;
+                                  rdfs:domain polymodo-ont:Material ;
+                                  rdfs:range polymodo-ont:Additive ;
+                                  rdfs:comment "Relates a material system to an additive included as one of its components." ;
+                                  rdfs:label "has additive component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComponent
+polymodo-ont:hasComponent rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasComponent ;
+                          rdfs:domain polymodo-ont:Material ;
+                          rdfs:range polymodo-ont:MaterialComponent ;
+                          rdfs:comment "Relates a material system to a material component that constitutes part of it." ;
+                          rdfs:label "has component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComponentProperty
+polymodo-ont:hasComponentProperty rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                                  owl:inverseOf polymodo-ont:inverseOfHasComponentProperty ;
+                                  rdfs:domain polymodo-ont:MaterialComponent ;
+                                  rdfs:range polymodo-ont:ComponentProperty ;
+                                  rdfs:comment "Relates a material component to a property characterizing that component or its contribution to a material system." ;
+                                  rdfs:label "has component property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComputationForcefield
+polymodo-ont:hasComputationForcefield rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf polymodo-ont:inverseOfHasComputationForcefield ;
+                                      rdfs:domain polymodo-ont:Material ;
+                                      rdfs:range polymodo-ont:ComputationForcefield ;
+                                      rdfs:comment "Relates a material to a computational force field associated with its representation in a simulation." ;
+                                      rdfs:label "has computation forcefield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFillerComponent
+polymodo-ont:hasFillerComponent rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                owl:inverseOf polymodo-ont:inverseOfHasFillerComponent ;
+                                rdfs:domain polymodo-ont:Material ;
+                                rdfs:range polymodo-ont:Filler ;
+                                rdfs:comment "Relates a material system to a filler included as one of its components." ;
+                                rdfs:label "has filler component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasFillerCompositionFractionType
+polymodo-ont:hasFillerCompositionFractionType rdf:type owl:ObjectProperty ;
+                                              owl:inverseOf polymodo-ont:inverseOfHasFillerCompositionFractionType ;
+                                              rdfs:domain polymodo-ont:FillerCompositionFraction ;
+                                              rdfs:range polymodo-ont:FillerCompositionFractionType ;
+                                              rdfs:comment "Relates a filler composition fraction to its classification by the represented filler population or fraction category." ;
+                                              rdfs:label "has filler composition fraction type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasMaterial
+polymodo-ont:hasMaterial rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasMaterial ;
+                         rdfs:range polymodo-ont:Material ;
+                         rdfs:comment "Relates an experiment, computational process, data resource, or inventory to a material associated with it, including materials used or produced by processes and materials described by data." ;
+                         rdfs:label "has material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasMatrixComponent
+polymodo-ont:hasMatrixComponent rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                owl:inverseOf polymodo-ont:inverseOfHasMatrixComponent ;
+                                rdfs:domain polymodo-ont:Material ;
+                                rdfs:range polymodo-ont:Matrix ;
+                                rdfs:comment "Relates a material system to a matrix forming its continuous phase." ;
+                                rdfs:label "has matrix component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasOutputMaterial
+polymodo-ont:hasOutputMaterial rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf polymodo-ont:hasMaterial ;
+                               owl:inverseOf polymodo-ont:inverseOfHasOutputMaterial ;
+                               rdfs:domain polymodo-ont:PhysicalProcess ;
+                               rdfs:range polymodo-ont:Material ;
+                               rdfs:comment "Relates a physical process to a material produced or discharged as an output." ;
+                               rdfs:label "has output material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasParticleSurfaceTreatmentComponent
+polymodo-ont:hasParticleSurfaceTreatmentComponent rdf:type owl:ObjectProperty ;
+                                                  rdfs:subPropertyOf polymodo-ont:hasComponent ;
+                                                  owl:inverseOf polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent ;
+                                                  rdfs:domain polymodo-ont:Material ;
+                                                  rdfs:range polymodo-ont:ParticleSurfaceTreatment ;
+                                                  rdfs:comment "Relates a material system to a material component used to treat filler particle surfaces." ;
+                                                  rdfs:label "has particle surface treatment component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPlasticType
+polymodo-ont:hasPlasticType rdf:type owl:ObjectProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasPlasticType ;
+                            rdfs:domain polymodo-ont:MatrixProperty ;
+                            rdfs:range polymodo-ont:PolymerPlasticType ;
+                            rdfs:comment "Relates a matrix property to a classification of the polymeric plastic by its thermal, curing, or cross-linking behavior." ;
+                            rdfs:label "has plastic type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerClassType
+polymodo-ont:hasPolymerClassType rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfHasPolymerClassType ;
+                                 rdfs:domain polymodo-ont:MatrixProperty ;
+                                 rdfs:range polymodo-ont:PolymerClassType ;
+                                 rdfs:comment "Relates a matrix property to a classification of a polymer's chemical family." ;
+                                 rdfs:label "has polymer class type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerMolecularWeightType
+polymodo-ont:hasPolymerMolecularWeightType rdf:type owl:ObjectProperty ;
+                                           owl:inverseOf polymodo-ont:inverseOfHasPolymerMolecularWeightType ;
+                                           rdfs:domain polymodo-ont:PolymerMolecularWeight ;
+                                           rdfs:range polymodo-ont:PolymerMolecularWeightType ;
+                                           rdfs:comment "Relates a polymer molecular-weight property to the convention or averaging method used to express it." ;
+                                           rdfs:label "has polymer molecular weight type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolymerType
+polymodo-ont:hasPolymerType rdf:type owl:ObjectProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasPolymerType ;
+                            rdfs:domain polymodo-ont:MatrixProperty ;
+                            rdfs:range polymodo-ont:PolymerType ;
+                            rdfs:comment "Relates a matrix property to a classification of a polymer by its monomer composition or compositional organization." ;
+                            rdfs:label "has polymer type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasProduct
+polymodo-ont:hasProduct rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf polymodo-ont:hasOutputMaterial ;
+                        owl:inverseOf polymodo-ont:inverseOfHasProduct ;
+                        rdfs:domain polymodo-ont:PhysicalProcess ;
+                        rdfs:range polymodo-ont:Material ;
+                        rdfs:comment "Relates a physical process to a material produced as an intended product." ;
+                        rdfs:label "has product" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasProperty
+polymodo-ont:hasProperty rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasProperty ;
+                         rdfs:range [ rdf:type owl:Class ;
+                                      owl:unionOf ( polymodo-ont:FillerProperty
+                                                    polymodo-ont:MatrixProperty
+                                                    polymodo-ont:Property
+                                                  )
+                                    ] ;
+                         rdfs:comment "Relates a material, material component, process, or experiment to a property that characterizes it or is associated with its research context." ;
+                         rdfs:label "has property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasTacticityType
+polymodo-ont:hasTacticityType rdf:type owl:ObjectProperty ;
+                              owl:inverseOf polymodo-ont:inverseOfHasTacticityType ;
+                              rdfs:domain polymodo-ont:MatrixProperty ;
+                              rdfs:range polymodo-ont:TacticityType ;
+                              rdfs:comment "Relates a matrix property to a classification of the stereochemical arrangement of the polymer chain." ;
+                              rdfs:label "has tacticity type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasWaste
+polymodo-ont:hasWaste rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf polymodo-ont:hasOutputMaterial ;
+                      owl:inverseOf polymodo-ont:inverseOfHasWaste ;
+                      rdfs:domain polymodo-ont:PhysicalProcess ;
+                      rdfs:range polymodo-ont:Material ;
+                      rdfs:comment "Relates a physical process to a material produced or discharged as waste." ;
+                      rdfs:label "has waste" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasAdditiveComponent
+polymodo-ont:inverseOfHasAdditiveComponent rdf:type owl:ObjectProperty ;
+                                           rdfs:domain polymodo-ont:Additive ;
+                                           rdfs:range polymodo-ont:Material ;
+                                           rdfs:comment "Relates an additive to a material system in which it is included as a component." ;
+                                           rdfs:label "inverse of has additive component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComponent
+polymodo-ont:inverseOfHasComponent rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:MaterialComponent ;
+                                   rdfs:range polymodo-ont:Material ;
+                                   rdfs:comment "Relates a material component to a material system of which it forms part." ;
+                                   rdfs:label "inverse of has component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComponentProperty
+polymodo-ont:inverseOfHasComponentProperty rdf:type owl:ObjectProperty ;
+                                           rdfs:domain polymodo-ont:ComponentProperty ;
+                                           rdfs:range polymodo-ont:MaterialComponent ;
+                                           rdfs:comment "Relates a component property to a material component it characterizes." ;
+                                           rdfs:label "inverse of has component property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComputationForcefield
+polymodo-ont:inverseOfHasComputationForcefield rdf:type owl:ObjectProperty ;
+                                               rdfs:domain polymodo-ont:ComputationForcefield ;
+                                               rdfs:range polymodo-ont:Material ;
+                                               rdfs:comment "Relates a computational force field to a material with which it is associated in simulation." ;
+                                               rdfs:label "inverse of has computation forcefield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasFillerComponent
+polymodo-ont:inverseOfHasFillerComponent rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:Filler ;
+                                         rdfs:range polymodo-ont:Material ;
+                                         rdfs:comment "Relates a filler to a material system of which it is a component." ;
+                                         rdfs:label "inverse of has filler component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasFillerCompositionFractionType
+polymodo-ont:inverseOfHasFillerCompositionFractionType rdf:type owl:ObjectProperty ;
+                                                       rdfs:domain polymodo-ont:FillerCompositionFractionType ;
+                                                       rdfs:range polymodo-ont:FillerCompositionFraction ;
+                                                       rdfs:comment "Relates a filler composition fraction type to a filler composition fraction that it classifies." ;
+                                                       rdfs:label "inverse of has filler composition fraction type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasMaterial
+polymodo-ont:inverseOfHasMaterial rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Material ;
+                                  rdfs:comment "Relates a material to an experiment, process, data resource, or inventory with which it is associated." ;
+                                  rdfs:label "inverse of has material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasMatrixComponent
+polymodo-ont:inverseOfHasMatrixComponent rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:Matrix ;
+                                         rdfs:range polymodo-ont:Material ;
+                                         rdfs:comment "Relates a matrix to a material system in which it forms the continuous phase." ;
+                                         rdfs:label "inverse of has matrix component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasOutputMaterial
+polymodo-ont:inverseOfHasOutputMaterial rdf:type owl:ObjectProperty ;
+                                        rdfs:domain polymodo-ont:Material ;
+                                        rdfs:range polymodo-ont:PhysicalProcess ;
+                                        rdfs:comment "Relates a material to a physical process that produces or discharges it as an output." ;
+                                        rdfs:label "inverse of has output material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasParticleSurfaceTreatmentComponent
+polymodo-ont:inverseOfHasParticleSurfaceTreatmentComponent rdf:type owl:ObjectProperty ;
+                                                           rdfs:domain polymodo-ont:ParticleSurfaceTreatment ;
+                                                           rdfs:range polymodo-ont:Material ;
+                                                           rdfs:comment "Relates a particle surface treatment component to a material system of which it is a component." ;
+                                                           rdfs:label "inverse of has particle surface treatment component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPlasticType
+polymodo-ont:inverseOfHasPlasticType rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:PolymerPlasticType ;
+                                     rdfs:range polymodo-ont:MatrixProperty ;
+                                     rdfs:comment "Relates a polymer plastic type to a matrix property that records that classification." ;
+                                     rdfs:label "inverse of has plastic type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPolymerClassType
+polymodo-ont:inverseOfHasPolymerClassType rdf:type owl:ObjectProperty ;
+                                          rdfs:domain polymodo-ont:PolymerClassType ;
+                                          rdfs:range polymodo-ont:MatrixProperty ;
+                                          rdfs:comment "Relates a polymer class type to a matrix property recording that classification." ;
+                                          rdfs:label "inverse of has polymer class type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPolymerMolecularWeightType
+polymodo-ont:inverseOfHasPolymerMolecularWeightType rdf:type owl:ObjectProperty ;
+                                                    rdfs:domain polymodo-ont:PolymerMolecularWeightType ;
+                                                    rdfs:range polymodo-ont:PolymerMolecularWeight ;
+                                                    rdfs:comment "Relates a molecular-weight type to a polymer molecular-weight property expressed using that convention." ;
+                                                    rdfs:label "inverse of has polymer molecular weight type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasPolymerType
+polymodo-ont:inverseOfHasPolymerType rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:PolymerType ;
+                                     rdfs:range polymodo-ont:MatrixProperty ;
+                                     rdfs:comment "Relates a polymer type to a matrix property recording that classification." ;
+                                     rdfs:label "inverse of has polymer type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasProduct
+polymodo-ont:inverseOfHasProduct rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Material ;
+                                 rdfs:range polymodo-ont:PhysicalProcess ;
+                                 rdfs:comment "Relates a product material to a physical process that produces it as an intended output." ;
+                                 rdfs:label "inverse of has product" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasProperty
+polymodo-ont:inverseOfHasProperty rdf:type owl:ObjectProperty ;
+                                  rdfs:domain [ rdf:type owl:Class ;
+                                                owl:unionOf ( polymodo-ont:FillerProperty
+                                                              polymodo-ont:MatrixProperty
+                                                              polymodo-ont:Property
+                                                            )
+                                              ] ;
+                                  rdfs:comment "Relates a property to a material, component, process, or experiment that it characterizes or with which it is associated." ;
+                                  rdfs:label "inverse of has property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasTacticityType
+polymodo-ont:inverseOfHasTacticityType rdf:type owl:ObjectProperty ;
+                                       rdfs:domain polymodo-ont:TacticityType ;
+                                       rdfs:range polymodo-ont:MatrixProperty ;
+                                       rdfs:comment "Relates a tacticity type to a matrix property recording that classification." ;
+                                       rdfs:label "inverse of has tacticity type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasWaste
+polymodo-ont:inverseOfHasWaste rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:Material ;
+                               rdfs:range polymodo-ont:PhysicalProcess ;
+                               rdfs:comment "Relates a waste material to a physical process that produces or discharges it as waste." ;
+                               rdfs:label "inverse of has waste" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfPublisher
+polymodo-ont:inverseOfPublisher rdf:type owl:ObjectProperty ;
+                                rdfs:comment "Relates a publisher to a reference for a work it publishes." ;
+                                rdfs:label "inverse of publisher" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasAbbreviation
+polymodo-ont:hasAbbreviation rdf:type owl:DatatypeProperty ;
+                             rdfs:domain polymodo-ont:Material ;
+                             rdfs:range xsd:string ;
+                             rdfs:comment "Provides the abbreviation of an entity." ;
+                             rdfs:label "has abbreviation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasBigSMILES
+polymodo-ont:hasBigSMILES rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:Polymer ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Provides a BigSMILES string representing the molecular structure or structural organization of a polymer." ;
+                          rdfs:label "has big smiles" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasBuildingBlockType
+polymodo-ont:hasBuildingBlockType rdf:type owl:DatatypeProperty ;
+                                  rdfs:domain polymodo-ont:ComputationForcefield ;
+                                  rdfs:range xsd:string ;
+                                  rdfs:comment "Provides a textual designation of the type of building block used in a computational force-field representation." ;
+                                  rdfs:label "has building block type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasChemicalName
+polymodo-ont:hasChemicalName rdf:type owl:DatatypeProperty ;
+                             rdfs:domain polymodo-ont:Material ;
+                             rdfs:range xsd:string ;
+                             rdfs:comment "Provides the chemical name of an entity." ;
+                             rdfs:label "has chemical name" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCoarseGrainedMapping
+polymodo-ont:hasCoarseGrainedMapping rdf:type owl:DatatypeProperty ;
+                                     rdfs:domain polymodo-ont:ComputationForcefield ;
+                                     rdfs:range xsd:string ;
+                                     rdfs:comment "Provides a textual description of the mapping from molecular structure to coarse-grained interaction sites used in a computational force field." ;
+                                     rdfs:label "has coarse grained mapping" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasConstitutionalUnit
+polymodo-ont:hasConstitutionalUnit rdf:type owl:DatatypeProperty ;
+                                   rdfs:domain polymodo-ont:Matrix ;
+                                   rdfs:range xsd:string ;
+                                   rdfs:comment "Provides a textual representation of a constitutional unit of the polymer forming a matrix." ;
+                                   rdfs:label "has constitutional unit" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCrystalPhase
+polymodo-ont:hasCrystalPhase rdf:type owl:DatatypeProperty ;
+                             rdfs:domain polymodo-ont:Filler ;
+                             rdfs:range xsd:string ;
+                             rdfs:comment "Provides a textual designation of the crystalline phase of a filler." ;
+                             rdfs:label "has crystal phase" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasDescription
+polymodo-ont:hasDescription rdf:type owl:DatatypeProperty ;
+                            rdfs:range xsd:string ;
+                            rdfs:comment "Provides the description of an entity." ;
+                            rdfs:label "has description" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasHardener
+polymodo-ont:hasHardener rdf:type owl:DatatypeProperty ;
+                         rdfs:domain polymodo-ont:Matrix ;
+                         rdfs:range xsd:string ;
+                         rdfs:comment "Provides a textual name or description of a hardener associated with a matrix formulation." ;
+                         rdfs:label "has hardener" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasIdentifier
+polymodo-ont:hasIdentifier rdf:type owl:DatatypeProperty ;
+                           rdfs:range xsd:string ;
+                           rdfs:comment "Provides the identifier of an entity." ;
+                           rdfs:label "has identifier" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasImplicitSolvent
+polymodo-ont:hasImplicitSolvent rdf:type owl:DatatypeProperty ;
+                                rdfs:domain polymodo-ont:ComputationForcefield ;
+                                rdfs:range xsd:string ;
+                                rdfs:comment "Provides a textual designation or description of the implicit-solvent representation associated with a computational force field." ;
+                                rdfs:label "has implicit solvent" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasKeyword
+polymodo-ont:hasKeyword rdf:type owl:DatatypeProperty ;
+                        rdfs:range xsd:string ;
+                        rdfs:comment "Provides a keyword describing a material or process." ;
+                        rdfs:label "has keyword" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasManufacturerName
+polymodo-ont:hasManufacturerName rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain polymodo-ont:Material ;
+                                 rdfs:range xsd:string ;
+                                 rdfs:comment "Provides the manufacturer name of an entity." ;
+                                 rdfs:label "has manufacturer name" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasName
+polymodo-ont:hasName rdf:type owl:DatatypeProperty ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Provides the name of an entity." ;
+                     rdfs:label "has name" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPolydispersity
+polymodo-ont:hasPolydispersity rdf:type owl:DatatypeProperty ;
+                               rdfs:domain polymodo-ont:Matrix ;
+                               rdfs:range xsd:string ;
+                               rdfs:comment "Provides a textual representation of the polydispersity or dispersity reported for a polymer matrix." ;
+                               rdfs:label "has polydispersity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasPubChemReference
+polymodo-ont:hasPubChemReference rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain polymodo-ont:Material ;
+                                 rdfs:range xsd:string ;
+                                 rdfs:comment "Provides a textual identifier or reference to a PubChem record associated with a material." ;
+                                 rdfs:label "has pub chem reference" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSourceName
+polymodo-ont:hasSourceName rdf:type owl:DatatypeProperty ;
+                           rdfs:domain polymodo-ont:Material ;
+                           rdfs:range xsd:string ;
+                           rdfs:comment "Provides the name of the source or supplier from which a material is obtained." ;
+                           rdfs:label "has source name" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasTradeName
+polymodo-ont:hasTradeName rdf:type owl:DatatypeProperty ;
+                          rdfs:domain polymodo-ont:Material ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Provides the trade name of an entity." ;
+                          rdfs:label "has trade name" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/2002/07/owl#Thing
+owl:Thing rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAdditiveComponent ;
+                            owl:allValuesFrom polymodo-ont:Additive
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComponent ;
+                            owl:allValuesFrom polymodo-ont:MaterialComponent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComponentProperty ;
+                            owl:allValuesFrom polymodo-ont:ComponentProperty
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComputationForcefield ;
+                            owl:allValuesFrom polymodo-ont:ComputationForcefield
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFillerComponent ;
+                            owl:allValuesFrom polymodo-ont:Filler
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasFillerCompositionFractionType ;
+                            owl:allValuesFrom polymodo-ont:FillerCompositionFractionType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasMaterial ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasMatrixComponent ;
+                            owl:allValuesFrom polymodo-ont:Matrix
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasOutputMaterial ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasParticleSurfaceTreatmentComponent ;
+                            owl:allValuesFrom polymodo-ont:ParticleSurfaceTreatment
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPlasticType ;
+                            owl:allValuesFrom polymodo-ont:PolymerPlasticType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolymerClassType ;
+                            owl:allValuesFrom polymodo-ont:PolymerClassType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolymerMolecularWeightType ;
+                            owl:allValuesFrom polymodo-ont:PolymerMolecularWeightType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolymerType ;
+                            owl:allValuesFrom polymodo-ont:PolymerType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasProduct ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasTacticityType ;
+                            owl:allValuesFrom polymodo-ont:TacticityType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasWaste ;
+                            owl:allValuesFrom polymodo-ont:Material
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasAbbreviation ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasBigSMILES ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasBuildingBlockType ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasChemicalName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCoarseGrainedMapping ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasConstitutionalUnit ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCrystalPhase ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasDescription ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasHardener ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasIdentifier ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasImplicitSolvent ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasKeyword ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasManufacturerName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPolydispersity ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasPubChemReference ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSourceName ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasTradeName ;
+                            owl:allValuesFrom xsd:string
+                          ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Additive
+polymodo-ont:Additive rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:MaterialComponent ;
+                      rdfs:comment "An additive is a material intentionally included in a polymer formulation to modify processing, structure, stability, or performance." ;
+                      rdfs:label "Additive" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveComponentCompositionVolumeFraction
+polymodo-ont:AdditiveComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                        rdfs:subClassOf polymodo-ont:AdditiveProperty ,
+                                                                        polymodo-ont:ComponentCompositionVolumeFraction ;
+                                                        rdfs:comment "The ratio of the volume of a specified additive to the volume of its reference material system." ;
+                                                        rdfs:label "Additive Component Composition Volume Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveComponentCompositionWeightFraction
+polymodo-ont:AdditiveComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                        rdfs:subClassOf polymodo-ont:AdditiveProperty ,
+                                                                        polymodo-ont:ComponentCompositionWeightFraction ;
+                                                        rdfs:comment "The ratio of the mass of a specified additive to the mass of its reference material system." ;
+                                                        rdfs:label "Additive Component Composition Weight Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveProperty
+polymodo-ont:AdditiveProperty rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                              rdfs:comment "An additive property is a component property that characterizes an additive used in a material formulation." ;
+                              rdfs:label "Additive Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AspectRatio
+polymodo-ont:AspectRatio rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:FillerProperty ;
+                         rdfs:comment "A dimensionless property expressing the ratio of two specified characteristic dimensions of a material component." ;
+                         rdfs:label "Aspect Ratio" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentCompositionVolumeFraction
+polymodo-ont:ComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                                                rdfs:comment "The ratio of the volume of a specified material component to the volume of its reference material system." ;
+                                                rdfs:label "Component Composition Volume Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentCompositionWeightFraction
+polymodo-ont:ComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                                                rdfs:comment "The ratio of the mass of a specified material component to the mass of its reference material system." ;
+                                                rdfs:label "Component Composition Weight Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentProperty
+polymodo-ont:ComponentProperty rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Property ;
+                               rdfs:comment "A property characterizing a material component or its contribution to a material system." ;
+                               rdfs:label "Component Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComputationForcefield
+polymodo-ont:ComputationForcefield rdf:type owl:Class ;
+                                   rdfs:subClassOf owl:Thing ;
+                                   rdfs:comment "A computation forcefield is a mathematical model comprising interaction functions and associated parameters used to represent interactions within a material system in computational simulations." ;
+                                   rdfs:label "Computation Forcefield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComputationalProcess
+polymodo-ont:ComputationalProcess rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:VirtualProcess ;
+                                  rdfs:comment "Computational process is a process that uses computational methods to simulate, calculate, transform, or analyze information about a material system." ;
+                                  rdfs:label "Computational Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Data
+polymodo-ont:Data rdf:type owl:Class ;
+                  rdfs:subClassOf owl:Thing ;
+                  rdfs:comment "Data is an information resource generated, used, curated, or referenced by a polymer research activity or process." ;
+                  rdfs:label "Data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Filler
+polymodo-ont:Filler rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:MaterialComponent ;
+                    rdfs:comment "Filler is a constituent material added to a polymer matrix to modify the composition, structure, or performance of a composite." ;
+                    rdfs:label "Filler" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerComponentCompositionVolumeFraction
+polymodo-ont:FillerComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionVolumeFraction ,
+                                                                      polymodo-ont:FillerProperty ;
+                                                      rdfs:comment "The ratio of the volume of a specified filler constituent to the volume of its reference material system." ;
+                                                      rdfs:label "Filler Component Composition Volume Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerComponentCompositionWeightFraction
+polymodo-ont:FillerComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionWeightFraction ,
+                                                                      polymodo-ont:FillerProperty ;
+                                                      rdfs:comment "The ratio of the mass of a specified filler constituent to the mass of its reference material system." ;
+                                                      rdfs:label "Filler Component Composition Weight Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerCompositionFraction
+polymodo-ont:FillerCompositionFraction rdf:type owl:Class ;
+                                       rdfs:subClassOf polymodo-ont:FillerProperty ;
+                                       rdfs:comment "A composition property expressing the mass or volume fraction of a specified filler population relative to a reference material system." ;
+                                       rdfs:label "Filler Composition Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerCompositionFractionType
+polymodo-ont:FillerCompositionFractionType rdf:type owl:Class ;
+                                           rdfs:subClassOf owl:Thing ;
+                                           rdfs:comment "A classification specifying the category of filler population represented by a composition fraction." ;
+                                           rdfs:label "Filler Composition Fraction Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerProperty
+polymodo-ont:FillerProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                            rdfs:comment "A component property characterizing a filler within a material formulation." ;
+                            rdfs:label "Filler Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Ingredient
+polymodo-ont:Ingredient rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Material ;
+                        rdfs:comment "A material intended for or introduced into a physical process, optionally with a specified quantity." ;
+                        rdfs:label "Ingredient" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Inventory
+polymodo-ont:Inventory rdf:type owl:Class ;
+                       rdfs:subClassOf owl:Thing ;
+                       rdfs:comment "Inventory is a collection of materials available to or managed by a project." ;
+                       rdfs:label "Inventory" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Material
+polymodo-ont:Material rdf:type owl:Class ;
+                      rdfs:subClassOf owl:Thing ;
+                      rdfs:comment "A physical substance or material system that may participate in or be investigated through a research activity." ;
+                      rdfs:label "Material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MaterialComponent
+polymodo-ont:MaterialComponent rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Material ,
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty polymodo-ont:inverseOfHasComponent ;
+                                                 owl:someValuesFrom polymodo-ont:Material
+                                               ] ;
+                               rdfs:comment "A material that constitutes part of another material system or formulation." ;
+                               rdfs:label "Material Component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Matrix
+polymodo-ont:Matrix rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:MaterialComponent ;
+                    rdfs:comment "Matrix is the continuous polymer phase of a composite material that embeds or surrounds one or more component materials." ;
+                    rdfs:label "Matrix" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixAdditive
+polymodo-ont:MatrixAdditive rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:MatrixProperty ;
+                            rdfs:comment "A matrix additive is a component property describing an additive associated with the matrix of a material formulation." ;
+                            rdfs:label "Matrix Additive" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixComponentCompositionVolumeFraction
+polymodo-ont:MatrixComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionVolumeFraction ,
+                                                                      polymodo-ont:MatrixProperty ;
+                                                      rdfs:comment "The ratio of the volume of a specified matrix constituent to the volume of its reference material system." ;
+                                                      rdfs:label "Matrix Component Composition Volume Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixComponentCompositionWeightFraction
+polymodo-ont:MatrixComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                      rdfs:subClassOf polymodo-ont:ComponentCompositionWeightFraction ,
+                                                                      polymodo-ont:MatrixProperty ;
+                                                      rdfs:comment "The ratio of the mass of a specified matrix constituent to the mass of its reference material system." ;
+                                                      rdfs:label "Matrix Component Composition Weight Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixProperty
+polymodo-ont:MatrixProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                            rdfs:comment "A component property characterizing the matrix of a material formulation." ;
+                            rdfs:label "Matrix Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeDepth
+polymodo-ont:NonSphericalShapeDepth rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:NonSphericalShapeDimension ;
+                                    rdfs:comment "A property describing the depth of a non-spherical particle." ;
+                                    rdfs:label "Non Spherical Shape Depth" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeDimension
+polymodo-ont:NonSphericalShapeDimension rdf:type owl:Class ;
+                                        rdfs:subClassOf polymodo-ont:FillerProperty ;
+                                        rdfs:comment "A property describing a characteristic spatial dimension of a non-spherical particle." ;
+                                        rdfs:label "Non Spherical Shape Dimension" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeLength
+polymodo-ont:NonSphericalShapeLength rdf:type owl:Class ;
+                                     rdfs:subClassOf polymodo-ont:NonSphericalShapeDimension ;
+                                     rdfs:comment "A property describing the length of a non-spherical particle." ;
+                                     rdfs:label "Non Spherical Shape Length" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#NonSphericalShapeWidth
+polymodo-ont:NonSphericalShapeWidth rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:NonSphericalShapeDimension ;
+                                    rdfs:comment "A property describing the width of a non-spherical particle." ;
+                                    rdfs:label "Non Spherical Shape Width" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PSTComponentCompositionVolumeFraction
+polymodo-ont:PSTComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                   rdfs:subClassOf polymodo-ont:ComponentCompositionVolumeFraction ,
+                                                                   polymodo-ont:ParticleSurfaceTreatmentProperty ;
+                                                   rdfs:comment "The ratio of the volume of a specified particle surface treatment constituent to the volume of its reference material system." ;
+                                                   rdfs:label "PST Component Composition Volume Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PSTComponentCompositionWeightFraction
+polymodo-ont:PSTComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                   rdfs:subClassOf polymodo-ont:ComponentCompositionWeightFraction ,
+                                                                   polymodo-ont:ParticleSurfaceTreatmentProperty ;
+                                                   rdfs:comment "The ratio of the mass of a specified particle surface treatment constituent to the mass of its reference material system." ;
+                                                   rdfs:label "PST Component Composition Weight Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PSTMolecularWeight
+polymodo-ont:PSTMolecularWeight rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:ParticleSurfaceTreatmentProperty ;
+                                rdfs:comment "A property characterizing the molecular mass or molar mass of a particle surface treatment material." ;
+                                rdfs:label "PST Molecular Weight" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleDiameter
+polymodo-ont:ParticleDiameter rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:FillerProperty ;
+                              rdfs:comment "A property expressing the diameter or equivalent diameter of a particle." ;
+                              rdfs:label "Particle Diameter" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleSurfaceTreatment
+polymodo-ont:ParticleSurfaceTreatment rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:MaterialComponent ;
+                                      rdfs:comment "A particle surface treatment is a material component applied to the surface of a filler particle to modify its surface characteristics or interactions with its surrounding material." ;
+                                      rdfs:label "Particle Surface Treatment" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleSurfaceTreatmentProperty
+polymodo-ont:ParticleSurfaceTreatmentProperty rdf:type owl:Class ;
+                                              rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                                              rdfs:comment "A component property characterizing a material applied to the surface of a filler particle." ;
+                                              rdfs:label "Particle Surface Treatment Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PhysicalProcess
+polymodo-ont:PhysicalProcess rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Process ;
+                             rdfs:comment "Physical process is a process carried out in the physical world that acts on materials, equipment, or samples." ;
+                             rdfs:label "Physical Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Polymer
+polymodo-ont:Polymer rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:Material ;
+                     rdfs:comment "A polymer is a material consisting of macromolecules whose structures comprise repeating constitutional units." ;
+                     rdfs:label "Polymer" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerClassType
+polymodo-ont:PolymerClassType rdf:type owl:Class ;
+                              rdfs:subClassOf owl:Thing ;
+                              rdfs:comment "A classification describing the chemical family of a polymer according to its constitutional structure." ;
+                              rdfs:label "Polymer Class Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerMolecularWeight
+polymodo-ont:PolymerMolecularWeight rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:MatrixProperty ;
+                                    rdfs:comment "A property characterizing the molecular mass or molar mass of a polymer according to a specified molecular-weight convention." ;
+                                    rdfs:label "Polymer Molecular Weight" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerMolecularWeightType
+polymodo-ont:PolymerMolecularWeightType rdf:type owl:Class ;
+                                        rdfs:subClassOf owl:Thing ;
+                                        rdfs:comment "A classification specifying the molecular-weight convention or averaging method used to characterize a polymer." ;
+                                        rdfs:label "Polymer Molecular Weight Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerPlasticType
+polymodo-ont:PolymerPlasticType rdf:type owl:Class ;
+                                rdfs:subClassOf owl:Thing ;
+                                rdfs:comment "A classification describing polymeric plastics according to their thermal, curing, or cross-linking behavior." ;
+                                rdfs:label "Polymer Plastic Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PolymerType
+polymodo-ont:PolymerType rdf:type owl:Class ;
+                         rdfs:subClassOf owl:Thing ;
+                         rdfs:comment "A classification describing a polymer according to its monomer composition or compositional organization." ;
+                         rdfs:label "Polymer Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PopulationDensity
+polymodo-ont:PopulationDensity rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:ParticleSurfaceTreatmentProperty ;
+                               rdfs:comment "A particle surface treatment property expressing the number of surface-associated entities per unit surface area." ;
+                               rdfs:label "Population Density" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Process
+polymodo-ont:Process rdf:type owl:Class ;
+                     rdfs:subClassOf owl:Thing ;
+                     rdfs:comment "Process is an activity that transforms, prepares, analyzes, simulates, or otherwise acts on materials or data within polymer research." ;
+                     rdfs:label "Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Property
+polymodo-ont:Property rdf:type owl:Class ;
+                      rdfs:subClassOf owl:Thing ;
+                      rdfs:comment "A characteristic associated with an entity that may be described, measured, calculated, predicted, or otherwise represented. A property instance may carry an associated quantity and contextual conditions where applicable." ;
+                      rdfs:label "Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SpecificSurfaceArea
+polymodo-ont:SpecificSurfaceArea rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:SurfaceArea ;
+                                 rdfs:comment "A property expressing the surface area per unit mass of a material." ;
+                                 rdfs:label "Specific Surface Area" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SurfaceArea
+polymodo-ont:SurfaceArea rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:FillerProperty ;
+                         rdfs:comment "A property describing the extent of the surface of a material or material component." ;
+                         rdfs:label "Surface Area" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TacticityType
+polymodo-ont:TacticityType rdf:type owl:Class ;
+                           rdfs:subClassOf owl:Thing ;
+                           rdfs:comment "A classification describing the stereochemical arrangement of repeating units along a polymer chain." ;
+                           rdfs:label "Tacticity Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TotalSurfaceArea
+polymodo-ont:TotalSurfaceArea rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:SurfaceArea ;
+                              rdfs:comment "A property expressing the total surface area of a specified material or material component." ;
+                              rdfs:label "Total Surface Area" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VirtualProcess
+polymodo-ont:VirtualProcess rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:Process ;
+                            rdfs:comment "A process performed within a digital or computational environment." ;
+                            rdfs:label "Virtual Process" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAdditiveComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComponentProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MaterialComponent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComputationForcefield ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFillerComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasFillerCompositionFractionType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:FillerCompositionFraction
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasMatrixComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasOutputMaterial ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasParticleSurfaceTreatmentComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPlasticType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolymerClassType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolymerMolecularWeightType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PolymerMolecularWeight
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolymerType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasProduct ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasTacticityType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MatrixProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasWaste ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PhysicalProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasAbbreviation ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasBuildingBlockType ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:ComputationForcefield
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasChemicalName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCoarseGrainedMapping ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:ComputationForcefield
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasCrystalPhase ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Filler
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasHardener ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Matrix
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasImplicitSolvent ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:ComputationForcefield
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasManufacturerName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPolydispersity ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Matrix
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasPubChemReference ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasSourceName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasTradeName ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

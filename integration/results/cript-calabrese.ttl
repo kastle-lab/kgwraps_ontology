@@ -1,0 +1,133 @@
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:polymodo:cript:27c111aaa895fa5c1392770d3e347b11e9b3e6592825b4963f59321d9f95aa03> a polymodo-ont:Project ;
+    polymodo-ont:hasExperiment <urn:polymodo:cript:9692166610be50bda10e9537601d9f2ec18a3cc59f8c1eb243fff887e2c2c19a>,
+        <urn:polymodo:cript:f4086656c69bf9a6b2aebbe02dbc284e3fd2a3156179e72a42ad4073499512a0> ;
+    polymodo-ont:hasName "CRIPT End-To-End Test Papers" .
+
+<urn:polymodo:cript:037e4a34fd549589490c12f1178e12676fa45cf3c56abee9e42e3ca26b84a276> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasIngredient <urn:polymodo:cript:506a1ee4c1b8ecef4441fde1b3f4e7c9cbfcb82579b0a2433fdc8ad3bf29255a>,
+        <urn:polymodo:cript:b76488dd8cf0d1097e98f5a0dfadbaee86059304ea3ed893af58eea29f4a2d36> ;
+    polymodo-ont:hasName "Lyophilization" ;
+    polymodo-ont:hasProduct <urn:polymodo:cript:570b537bc37385b1d457ed8e99787c9595080af867c30e0c5ff81c31db00b940> .
+
+<urn:polymodo:cript:0e4a6ef6852a975d458347a754a9c5ba5a680089812cdd436d8e4b5074b30497> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:7af8affc8ee7d70a3ddedcf3b3a4904c7380585d9c35cf2994f7bf540ae3c197> .
+
+<urn:polymodo:cript:1a7a55b583e0e632aebecc61bb771a1cb96e322e6f9d59af0d1fdf4cce801dc7> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasIngredient <urn:polymodo:cript:0e4a6ef6852a975d458347a754a9c5ba5a680089812cdd436d8e4b5074b30497>,
+        <urn:polymodo:cript:d886601b455d49efb4732179dc4818e8965edb2a961f2302f39e6b0ea4c04454> ;
+    polymodo-ont:hasName "SCA dry blend low cement" ;
+    polymodo-ont:hasProduct <urn:polymodo:cript:f5b16ffc9f11e5a7245d4f517ac47e07e7c829b56b9e2e0c83446b2bb3022c3b> .
+
+<urn:polymodo:cript:42d28aae0331ac86ad911f4debde389dbf4f94d04aa0bf21b0dadd055adcee7d> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:SCA dry" ;
+    polymodo-ont:hasName "SCA dry" .
+
+<urn:polymodo:cript:4af30121dbdef71f9b8a8fae61b5ce15e2c85ae5971968b85cbf914f361a7fd6> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:SCA wet toluene" ;
+    polymodo-ont:hasName "SCA wet toluene" .
+
+<urn:polymodo:cript:506a1ee4c1b8ecef4441fde1b3f4e7c9cbfcb82579b0a2433fdc8ad3bf29255a> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:8d296eb4c4c97dffb49594e80e6b1fcbd21eb62df99fc2f8fcd817333d83b202> .
+
+<urn:polymodo:cript:52c52af69bf5e2dc4b38ec93abb046c61e6f1ab0461c34ee5abfb94451dceb3c> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:7af8affc8ee7d70a3ddedcf3b3a4904c7380585d9c35cf2994f7bf540ae3c197> .
+
+<urn:polymodo:cript:53e32fb2daea449baae71176de6be6ae019c7dfcfee8d7ea8cf53fdb39380439> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:7af8affc8ee7d70a3ddedcf3b3a4904c7380585d9c35cf2994f7bf540ae3c197> .
+
+<urn:polymodo:cript:5498d8f5fa0777c0f740891cebbd357b75ec32c8073854627556ecbc0e565265> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:66be47dc9f25aa8abc451c9aabb637d6f7639699e3f3bac03fb54f70feed61a5> .
+
+<urn:polymodo:cript:570b537bc37385b1d457ed8e99787c9595080af867c30e0c5ff81c31db00b940> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Vulcanizing Fluid 760 solids fraction" ;
+    polymodo-ont:hasName "Vulcanizing Fluid 760 solids fraction" ;
+    polymodo-ont:hasProperty <urn:polymodo:cript:670764b086040947b428afb629e9b95fc0eba7a3e07b95b675f6c911226be7bb> .
+
+<urn:polymodo:cript:66be47dc9f25aa8abc451c9aabb637d6f7639699e3f3bac03fb54f70feed61a5> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:toluene" ;
+    polymodo-ont:hasName "toluene" .
+
+<urn:polymodo:cript:670764b086040947b428afb629e9b95fc0eba7a3e07b95b675f6c911226be7bb> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "mw_d" ;
+    polymodo-ont:hasQuantity <urn:polymodo:cript:670764b086040947b428afb629e9b95fc0eba7a3e07b95b675f6c911226be7bb:quantity> .
+
+<urn:polymodo:cript:670764b086040947b428afb629e9b95fc0eba7a3e07b95b675f6c911226be7bb:quantity> a polymodo-ont:Quantity ;
+    polymodo-ont:hasValue 1.0 .
+
+<urn:polymodo:cript:73785b18fed8c29a578befb71042abcd6131b62977902c547e98d9c68a354647> a polymodo-ont:Data ;
+    polymodo-ont:hasDescription "GPC of Vulcanizing Fluid 760 solids fraction" ;
+    polymodo-ont:hasIdentifier "_:GPC of Vulcanizing Fluid 760 solids fraction" .
+
+<urn:polymodo:cript:79f31af72d2e5302064e51a2c3564ad6060501bb14b9db3de5846f81f227ae6f> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasIngredient <urn:polymodo:cript:53e32fb2daea449baae71176de6be6ae019c7dfcfee8d7ea8cf53fdb39380439>,
+        <urn:polymodo:cript:ebff2c56234cb6d16f834e7f72e07dbabbfbef2842e9ad956fa9ac9a3f692851> ;
+    polymodo-ont:hasName "SCA dry blend" ;
+    polymodo-ont:hasProduct <urn:polymodo:cript:42d28aae0331ac86ad911f4debde389dbf4f94d04aa0bf21b0dadd055adcee7d> .
+
+<urn:polymodo:cript:8d296eb4c4c97dffb49594e80e6b1fcbd21eb62df99fc2f8fcd817333d83b202> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Liquid Nitrogen" ;
+    polymodo-ont:hasName "Liquid Nitrogen" .
+
+<urn:polymodo:cript:9496ff0629a31034d87aae4874164ec86ec846a6d86a421f40f26556678bd2b4> a polymodo-ont:Data ;
+    polymodo-ont:hasDescription "TGA of Cushion Gum" ;
+    polymodo-ont:hasIdentifier "_:TGA of Cushion Gum" .
+
+<urn:polymodo:cript:9692166610be50bda10e9537601d9f2ec18a3cc59f8c1eb243fff887e2c2c19a> a polymodo-ont:Experiment ;
+    polymodo-ont:hasData <urn:polymodo:cript:73785b18fed8c29a578befb71042abcd6131b62977902c547e98d9c68a354647>,
+        <urn:polymodo:cript:9496ff0629a31034d87aae4874164ec86ec846a6d86a421f40f26556678bd2b4>,
+        <urn:polymodo:cript:be7e6e8b10a4197a03bc9cfd370492af4e2dbb1c8eb262ae213b10d8aa481392> ;
+    polymodo-ont:hasName "Composition Analysis" ;
+    polymodo-ont:hasProcess <urn:polymodo:cript:037e4a34fd549589490c12f1178e12676fa45cf3c56abee9e42e3ca26b84a276> .
+
+<urn:polymodo:cript:b76488dd8cf0d1097e98f5a0dfadbaee86059304ea3ed893af58eea29f4a2d36> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:7af8affc8ee7d70a3ddedcf3b3a4904c7380585d9c35cf2994f7bf540ae3c197> .
+
+<urn:polymodo:cript:be7e6e8b10a4197a03bc9cfd370492af4e2dbb1c8eb262ae213b10d8aa481392> a polymodo-ont:Data ;
+    polymodo-ont:hasDescription "CHNS of Vulcanizing fluid 760 (cement)" ;
+    polymodo-ont:hasIdentifier "_:CHNS of Vulcanizing fluid 760 (cement)" .
+
+<urn:polymodo:cript:d7f4454ba187b14c29f5a741a305803cf8eb07c6b647331a0f0aa65836def5f9> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:ec872c30dcc6881b4dc3964242db120bed6a8ea5dc8e7ab6e6d2bdc339aaebd5> .
+
+<urn:polymodo:cript:d886601b455d49efb4732179dc4818e8965edb2a961f2302f39e6b0ea4c04454> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:ec872c30dcc6881b4dc3964242db120bed6a8ea5dc8e7ab6e6d2bdc339aaebd5> .
+
+<urn:polymodo:cript:e1d5ad871125f9a57aee533fe33918b91983be6a0d408e2c43a18cb32bd0036d> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasIngredient <urn:polymodo:cript:52c52af69bf5e2dc4b38ec93abb046c61e6f1ab0461c34ee5abfb94451dceb3c>,
+        <urn:polymodo:cript:5498d8f5fa0777c0f740891cebbd357b75ec32c8073854627556ecbc0e565265>,
+        <urn:polymodo:cript:d7f4454ba187b14c29f5a741a305803cf8eb07c6b647331a0f0aa65836def5f9> ;
+    polymodo-ont:hasName "SCA wet blend toluene" ;
+    polymodo-ont:hasProduct <urn:polymodo:cript:4af30121dbdef71f9b8a8fae61b5ce15e2c85ae5971968b85cbf914f361a7fd6> .
+
+<urn:polymodo:cript:ebff2c56234cb6d16f834e7f72e07dbabbfbef2842e9ad956fa9ac9a3f692851> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:ec872c30dcc6881b4dc3964242db120bed6a8ea5dc8e7ab6e6d2bdc339aaebd5> .
+
+<urn:polymodo:cript:f4086656c69bf9a6b2aebbe02dbc284e3fd2a3156179e72a42ad4073499512a0> a polymodo-ont:Experiment ;
+    polymodo-ont:hasName "SCA Preparation" ;
+    polymodo-ont:hasProcess <urn:polymodo:cript:1a7a55b583e0e632aebecc61bb771a1cb96e322e6f9d59af0d1fdf4cce801dc7>,
+        <urn:polymodo:cript:79f31af72d2e5302064e51a2c3564ad6060501bb14b9db3de5846f81f227ae6f>,
+        <urn:polymodo:cript:e1d5ad871125f9a57aee533fe33918b91983be6a0d408e2c43a18cb32bd0036d> .
+
+<urn:polymodo:cript:f5b16ffc9f11e5a7245d4f517ac47e07e7c829b56b9e2e0c83446b2bb3022c3b> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:SCA dry low cement" ;
+    polymodo-ont:hasName "SCA dry low cement" .
+
+<urn:polymodo:cript:f8032a77db594e743a67a17dbe12e0224b389fba781bb893e64d4effb05b2bfb> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "mw_d" ;
+    polymodo-ont:hasQuantity <urn:polymodo:cript:f8032a77db594e743a67a17dbe12e0224b389fba781bb893e64d4effb05b2bfb:quantity> .
+
+<urn:polymodo:cript:f8032a77db594e743a67a17dbe12e0224b389fba781bb893e64d4effb05b2bfb:quantity> a polymodo-ont:Quantity ;
+    polymodo-ont:hasValue 1.0 .
+
+<urn:polymodo:cript:ec872c30dcc6881b4dc3964242db120bed6a8ea5dc8e7ab6e6d2bdc339aaebd5> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Cushion Gum" ;
+    polymodo-ont:hasName "Cushion Gum" .
+
+<urn:polymodo:cript:7af8affc8ee7d70a3ddedcf3b3a4904c7380585d9c35cf2994f7bf540ae3c197> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Vulcanizing fluid 760 (cement)" ;
+    polymodo-ont:hasName "Vulcanizing fluid 760 (cement)" ;
+    polymodo-ont:hasProperty <urn:polymodo:cript:f8032a77db594e743a67a17dbe12e0224b389fba781bb893e64d4effb05b2bfb> .
+

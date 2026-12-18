@@ -1,0 +1,5 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+SELECT DISTINCT ?data ?material ?reference ?doi WHERE {
+  ?data a polymodo-ont:Data ; polymodo-ont:hasMaterial ?material ; polymodo-ont:hasCitation/polymodo-ont:asAcademicReference ?reference .
+  OPTIONAL { ?reference polymodo-ont:hasDOI ?doi }
+}

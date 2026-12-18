@@ -1,0 +1,5 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+SELECT DISTINCT ?process ?ingredient ?material ?product WHERE {
+  ?process polymodo-ont:hasIngredient ?ingredient ; polymodo-ont:hasProduct ?product .
+  ?ingredient polymodo-ont:hasSourceMaterial ?material .
+}

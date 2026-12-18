@@ -1,0 +1,1679 @@
+@prefix : <https://kastle-lab.org/polymodo/lod/ontology/modules/property#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@base <https://kastle-lab.org/polymodo/lod/ontology/modules/property> .
+
+<https://kastle-lab.org/polymodo/lod/ontology/modules/property> rdf:type owl:Ontology ;
+                                                                 owl:versionIRI <https://kastle-lab.org/polymodo/lod/ontology/modules/property/1.0.0> ;
+                                                                 dcterms:bibliographicCitation "Anmol Saini; Chris Davis Jaldi; Jeffrey Ethier; Cogan Shimizu. PolyMoDO Ontology." ;
+                                                                 dcterms:contributor "Anmol Saini" ,
+                                                                                     "Chris Davis Jaldi" ,
+                                                                                     "Cogan Shimizu" ,
+                                                                                     "Jeffrey Ethier" ;
+                                                                 dcterms:created "2026-12-10"^^xsd:date ;
+                                                                 dcterms:creator "Anmol Saini" ,
+                                                                                 "Chris Davis Jaldi" ,
+                                                                                 "Cogan Shimizu" ,
+                                                                                 "Jeffrey Ethier" ;
+                                                                 dcterms:description "Standalone locality module of PolyMoDO for Property."@en ;
+                                                                 dcterms:identifier "https://doi.org/10.5281/zenodo.25371705" ;
+                                                                 dcterms:issued "2026-12-10"^^xsd:date ;
+                                                                 dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                                                 dcterms:modified "2026-12-10" ;
+                                                                 dcterms:source <https://github.com/kastle-lab/polymodo> ;
+                                                                 dcterms:title "PolyMoDO Property Module"@en ;
+                                                                 bibo:doi "https://doi.org/10.5281/zenodo.25371705" ;
+                                                                 bibo:status <http://purl.org/ontology/bibo/status/published> ;
+                                                                 vann:preferredNamespacePrefix "polymodo-ont" ;
+                                                                 vann:preferredNamespaceUri "https://kastle-lab.org/polymodo/lod/ontology#" ;
+                                                                 rdfs:label "PolyMoDO Property Module"@en ;
+                                                                 rdfs:seeAlso <https://github.com/kastle-lab/polymodo> ;
+                                                                 owl:versionInfo "1.0.0" ;
+                                                                 foaf:logo <https://raw.githubusercontent.com/kastle-lab/polymodo/refs/heads/master/documentation/polymodo-logo.svg> ;
+                                                                 schema:publisher "PENDING: publisher name" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/contributor
+dcterms:contributor rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/identifier
+dcterms:identifier rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+dcterms:issued rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+dcterms:modified rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/doi
+bibo:doi rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+bibo:status rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+vann:preferredNamespacePrefix rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+vann:preferredNamespaceUri rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#altLabel
+skos:altLabel rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/logo
+foaf:logo rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/publisher
+schema:publisher rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://purl.org/dc/terms/publisher
+dcterms:publisher rdf:type owl:ObjectProperty ;
+                  owl:inverseOf polymodo-ont:inverseOfPublisher ;
+                  rdfs:domain polymodo-ont:Reference ;
+                  rdfs:comment "Relates a reference to its publisher." ;
+                  rdfs:label "publisher" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#asAcademicReference
+polymodo-ont:asAcademicReference rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:inverseOfAsAcademicReference ;
+                                 rdfs:domain polymodo-ont:Citation ;
+                                 rdfs:range polymodo-ont:Reference ;
+                                 rdfs:comment "Relates a citation to the academic reference it represents." ;
+                                 rdfs:label "as academic reference" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#atQuantity
+polymodo-ont:atQuantity rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf polymodo-ont:hasQuantity ;
+                        owl:inverseOf polymodo-ont:inverseOfAtQuantity ;
+                        rdfs:domain polymodo-ont:Ingredient ;
+                        rdfs:range polymodo-ont:Quantity ;
+                        rdfs:comment "Relates an ingredient to the quantity at which it is used." ;
+                        rdfs:label "at quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#contains
+polymodo-ont:contains rdf:type owl:ObjectProperty ;
+                      owl:inverseOf polymodo-ont:inverseOfContains ;
+                      rdfs:domain polymodo-ont:TemporalExtent ;
+                      rdfs:range polymodo-ont:ComplexTemporalExtent ;
+                      rdfs:comment "Relates a temporal extent to a temporal specification it contains." ;
+                      rdfs:label "contains" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#dependsOnCondition
+polymodo-ont:dependsOnCondition rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf polymodo-ont:hasCondition ;
+                                owl:inverseOf polymodo-ont:inverseOfDependsOnCondition ;
+                                rdfs:domain polymodo-ont:ConditionalProperty ;
+                                rdfs:range polymodo-ont:Condition ;
+                                rdfs:comment "Relates a conditional property to a condition on which its value or applicability depends." ;
+                                rdfs:label "depends on condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#endsAt
+polymodo-ont:endsAt rdf:type owl:ObjectProperty ;
+                    owl:inverseOf polymodo-ont:inverseOfEndsAt ;
+                    rdfs:domain polymodo-ont:TimeInterval ;
+                    rdfs:range polymodo-ont:PointInTime ;
+                    rdfs:comment "Relates a time interval to its ending point." ;
+                    rdfs:label "ends at" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCitation
+polymodo-ont:hasCitation rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasCitation ;
+                         rdfs:range polymodo-ont:Citation ;
+                         rdfs:comment "Relates data, an experiment, a process, or a property to a citation associated with that entity." ;
+                         rdfs:label "has citation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComponent
+polymodo-ont:hasComponent rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasComponent ;
+                          rdfs:domain polymodo-ont:Material ;
+                          rdfs:range polymodo-ont:MaterialComponent ;
+                          rdfs:comment "Relates a material system to a material component that constitutes part of it." ;
+                          rdfs:label "has component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasComponentProperty
+polymodo-ont:hasComponentProperty rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                                  owl:inverseOf polymodo-ont:inverseOfHasComponentProperty ;
+                                  rdfs:domain polymodo-ont:MaterialComponent ;
+                                  rdfs:range polymodo-ont:ComponentProperty ;
+                                  rdfs:comment "Relates a material component to a property characterizing that component or its contribution to a material system." ;
+                                  rdfs:label "has component property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasCondition
+polymodo-ont:hasCondition rdf:type owl:ObjectProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasCondition ;
+                          rdfs:range polymodo-ont:Condition ;
+                          rdfs:comment "Relates an experiment, process, or property to a contextual condition associated with its execution, description, assertion, or measurement, as appropriate." ;
+                          rdfs:label "has condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasJIntegral
+polymodo-ont:hasJIntegral rdf:type owl:ObjectProperty ;
+                          rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                          owl:inverseOf polymodo-ont:inverseOfHasJIntegral ;
+                          rdfs:domain polymodo-ont:PlasticElasticProcess ;
+                          rdfs:range polymodo-ont:JIntegral ;
+                          rdfs:comment "Relates an elastic-plastic fracture process to the J-integral property associated with its fracture characterization." ;
+                          rdfs:label "has j integral" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasKFactor
+polymodo-ont:hasKFactor rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                        owl:inverseOf polymodo-ont:inverseOfHasKFactor ;
+                        rdfs:domain polymodo-ont:LinearElasticProcess ;
+                        rdfs:range polymodo-ont:KFactor ;
+                        rdfs:comment "Relates a linear elastic fracture process to the stress-intensity-factor property associated with its fracture characterization." ;
+                        rdfs:label "has k factor" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasOutputData
+polymodo-ont:hasOutputData rdf:type owl:ObjectProperty ;
+                           owl:inverseOf polymodo-ont:inverseOfHasOutputData ;
+                           rdfs:domain [ rdf:type owl:Class ;
+                                         owl:unionOf ( polymodo-ont:Process
+                                                       polymodo-ont:VirtualProcess
+                                                     )
+                                       ] ;
+                           rdfs:comment "Relates a process to data produced as an output of its execution." ;
+                           rdfs:label "has output data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasProperty
+polymodo-ont:hasProperty rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasProperty ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:Filler
+                                                     polymodo-ont:Material
+                                                     polymodo-ont:Matrix
+                                                     polymodo-ont:Process
+                                                   )
+                                     ] ;
+                         rdfs:range [ rdf:type owl:Class ;
+                                      owl:unionOf ( polymodo-ont:FillerProperty
+                                                    polymodo-ont:MatrixProperty
+                                                    polymodo-ont:Property
+                                                  )
+                                    ] ;
+                         rdfs:comment "Relates a material, material component, process, or experiment to a property that characterizes it or is associated with its research context." ;
+                         rdfs:label "has property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasQuantity
+polymodo-ont:hasQuantity rdf:type owl:ObjectProperty ;
+                         owl:inverseOf polymodo-ont:inverseOfHasQuantity ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( polymodo-ont:Condition
+                                                     polymodo-ont:Property
+                                                     polymodo-ont:ResultData
+                                                   )
+                                     ] ;
+                         rdfs:range polymodo-ont:Quantity ;
+                         rdfs:comment "Relates a condition, property, or result data resource to a quantity representing its associated value, unit, and uncertainty where applicable." ;
+                         rdfs:label "has quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasReferenceSystem
+polymodo-ont:hasReferenceSystem rdf:type owl:ObjectProperty ;
+                                owl:inverseOf polymodo-ont:inverseOfHasReferenceSystem ;
+                                rdfs:domain polymodo-ont:PointInTime ;
+                                rdfs:range polymodo-ont:ReferenceSystem ;
+                                rdfs:comment "Relates a point in time to a temporal reference system used to interpret its value." ;
+                                rdfs:label "has reference system" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasResultData
+polymodo-ont:hasResultData rdf:type owl:ObjectProperty ;
+                           rdfs:subPropertyOf polymodo-ont:hasOutputData ;
+                           owl:inverseOf polymodo-ont:inverseOfHasResultData ;
+                           rdfs:domain polymodo-ont:CharacterizationProcess ;
+                           rdfs:range polymodo-ont:ResultData ;
+                           rdfs:comment "Relates a characterization process to data recording its observations, measurements, or derived results." ;
+                           rdfs:label "has result data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasSampleShape
+polymodo-ont:hasSampleShape rdf:type owl:ObjectProperty ;
+                            rdfs:subPropertyOf polymodo-ont:hasProperty ;
+                            owl:inverseOf polymodo-ont:inverseOfHasSampleShape ;
+                            rdfs:domain [ rdf:type owl:Class ;
+                                          owl:unionOf ( polymodo-ont:LinearElasticProcess
+                                                        polymodo-ont:PlasticElasticProcess
+                                                      )
+                                        ] ;
+                            rdfs:range polymodo-ont:SampleShape ;
+                            rdfs:comment "Relates a linear elastic or elastic-plastic fracture process to a descriptor of the specimen's geometrical form." ;
+                            rdfs:label "has sample shape" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasUncertaintyType
+polymodo-ont:hasUncertaintyType rdf:type owl:ObjectProperty ;
+                                owl:inverseOf polymodo-ont:inverseOfHasUncertaintyType ;
+                                rdfs:domain polymodo-ont:Quantity ;
+                                rdfs:range polymodo-ont:UncertaintyType ;
+                                rdfs:comment "Relates a quantity to the classification specifying how its uncertainty is expressed or interpreted." ;
+                                rdfs:label "has uncertainty type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfAsAcademicReference
+polymodo-ont:inverseOfAsAcademicReference rdf:type owl:ObjectProperty ;
+                                          rdfs:domain polymodo-ont:Reference ;
+                                          rdfs:range polymodo-ont:Citation ;
+                                          rdfs:comment "Relates a bibliographic reference to a citation that refers to it." ;
+                                          rdfs:label "inverse of as academic reference" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfAtQuantity
+polymodo-ont:inverseOfAtQuantity rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:Quantity ;
+                                 rdfs:range polymodo-ont:Ingredient ;
+                                 rdfs:comment "Relates a quantity to an ingredient whose amount for use it specifies." ;
+                                 rdfs:label "inverse of at quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfContains
+polymodo-ont:inverseOfContains rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:ComplexTemporalExtent ;
+                               rdfs:range polymodo-ont:TemporalExtent ;
+                               rdfs:comment "Relates a temporal specification to the temporal extent that contains it." ;
+                               rdfs:label "inverse of contains" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfDependsOnCondition
+polymodo-ont:inverseOfDependsOnCondition rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:Condition ;
+                                         rdfs:range polymodo-ont:ConditionalProperty ;
+                                         rdfs:comment "Relates a condition to a conditional property whose value or applicability depends on it." ;
+                                         rdfs:label "inverse of depends on condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfEndsAt
+polymodo-ont:inverseOfEndsAt rdf:type owl:ObjectProperty ;
+                             rdfs:domain polymodo-ont:PointInTime ;
+                             rdfs:range polymodo-ont:TimeInterval ;
+                             rdfs:comment "Relates a point in time to a time interval for which it is the ending point." ;
+                             rdfs:label "inverse of ends at" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCitation
+polymodo-ont:inverseOfHasCitation rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Citation ;
+                                  rdfs:comment "Relates a citation to data, an experiment, a process, or a property with which it is associated." ;
+                                  rdfs:label "inverse of has citation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComponent
+polymodo-ont:inverseOfHasComponent rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:MaterialComponent ;
+                                   rdfs:range polymodo-ont:Material ;
+                                   rdfs:comment "Relates a material component to a material system of which it forms part." ;
+                                   rdfs:label "inverse of has component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasComponentProperty
+polymodo-ont:inverseOfHasComponentProperty rdf:type owl:ObjectProperty ;
+                                           rdfs:domain polymodo-ont:ComponentProperty ;
+                                           rdfs:range polymodo-ont:MaterialComponent ;
+                                           rdfs:comment "Relates a component property to a material component it characterizes." ;
+                                           rdfs:label "inverse of has component property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasCondition
+polymodo-ont:inverseOfHasCondition rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:Condition ;
+                                   rdfs:comment "Relates a condition to an experiment, process, or property for which it provides relevant context." ;
+                                   rdfs:label "inverse of has condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasJIntegral
+polymodo-ont:inverseOfHasJIntegral rdf:type owl:ObjectProperty ;
+                                   rdfs:domain polymodo-ont:JIntegral ;
+                                   rdfs:range polymodo-ont:PlasticElasticProcess ;
+                                   rdfs:comment "Relates a J-integral property to an elastic-plastic fracture process with which it is associated." ;
+                                   rdfs:label "inverse of has j integral" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasKFactor
+polymodo-ont:inverseOfHasKFactor rdf:type owl:ObjectProperty ;
+                                 rdfs:domain polymodo-ont:KFactor ;
+                                 rdfs:range polymodo-ont:LinearElasticProcess ;
+                                 rdfs:comment "Relates a stress-intensity-factor property to a linear elastic fracture process with which it is associated." ;
+                                 rdfs:label "inverse of has k factor" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasOutputData
+polymodo-ont:inverseOfHasOutputData rdf:type owl:ObjectProperty ;
+                                    rdfs:range [ rdf:type owl:Class ;
+                                                 owl:unionOf ( polymodo-ont:Process
+                                                               polymodo-ont:VirtualProcess
+                                                             )
+                                               ] ;
+                                    rdfs:comment "Relates data to a process that produces it as an output." ;
+                                    rdfs:label "inverse of has output data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasProperty
+polymodo-ont:inverseOfHasProperty rdf:type owl:ObjectProperty ;
+                                  rdfs:domain [ rdf:type owl:Class ;
+                                                owl:unionOf ( polymodo-ont:FillerProperty
+                                                              polymodo-ont:MatrixProperty
+                                                              polymodo-ont:Property
+                                                            )
+                                              ] ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:Filler
+                                                             polymodo-ont:Material
+                                                             polymodo-ont:Matrix
+                                                             polymodo-ont:Process
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates a property to a material, component, process, or experiment that it characterizes or with which it is associated." ;
+                                  rdfs:label "inverse of has property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasQuantity
+polymodo-ont:inverseOfHasQuantity rdf:type owl:ObjectProperty ;
+                                  rdfs:domain polymodo-ont:Quantity ;
+                                  rdfs:range [ rdf:type owl:Class ;
+                                               owl:unionOf ( polymodo-ont:Condition
+                                                             polymodo-ont:Property
+                                                             polymodo-ont:ResultData
+                                                           )
+                                             ] ;
+                                  rdfs:comment "Relates a quantity to a condition, property, or result data resource for which it represents an associated value." ;
+                                  rdfs:label "inverse of has quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasReferenceSystem
+polymodo-ont:inverseOfHasReferenceSystem rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:ReferenceSystem ;
+                                         rdfs:range polymodo-ont:PointInTime ;
+                                         rdfs:comment "Relates a temporal reference system to a point in time interpreted within that system." ;
+                                         rdfs:label "inverse of has reference system" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasResultData
+polymodo-ont:inverseOfHasResultData rdf:type owl:ObjectProperty ;
+                                    rdfs:domain polymodo-ont:ResultData ;
+                                    rdfs:range polymodo-ont:CharacterizationProcess ;
+                                    rdfs:comment "Relates result data to a characterization process whose results it records." ;
+                                    rdfs:label "inverse of has result data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasSampleShape
+polymodo-ont:inverseOfHasSampleShape rdf:type owl:ObjectProperty ;
+                                     rdfs:domain polymodo-ont:SampleShape ;
+                                     rdfs:range [ rdf:type owl:Class ;
+                                                  owl:unionOf ( polymodo-ont:LinearElasticProcess
+                                                                polymodo-ont:PlasticElasticProcess
+                                                              )
+                                                ] ;
+                                     rdfs:comment "Relates a sample-shape descriptor to a fracture process in which the specified specimen geometry is used." ;
+                                     rdfs:label "inverse of has sample shape" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfHasUncertaintyType
+polymodo-ont:inverseOfHasUncertaintyType rdf:type owl:ObjectProperty ;
+                                         rdfs:domain polymodo-ont:UncertaintyType ;
+                                         rdfs:range polymodo-ont:Quantity ;
+                                         rdfs:comment "Relates an uncertainty type to a quantity whose uncertainty is expressed or interpreted according to that classification." ;
+                                         rdfs:label "inverse of has uncertainty type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfIsMeasuredUnderCondition
+polymodo-ont:inverseOfIsMeasuredUnderCondition rdf:type owl:ObjectProperty ;
+                                               owl:inverseOf polymodo-ont:isMeasuredUnderCondition ;
+                                               rdfs:domain polymodo-ont:Condition ;
+                                               rdfs:range polymodo-ont:Property ;
+                                               rdfs:comment "Relates a condition to a property measured under that condition, without necessarily asserting dependency." ;
+                                               rdfs:label "inverse of is measured under condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfPublisher
+polymodo-ont:inverseOfPublisher rdf:type owl:ObjectProperty ;
+                                rdfs:range polymodo-ont:Reference ;
+                                rdfs:comment "Relates a publisher to a reference for a work it publishes." ;
+                                rdfs:label "inverse of publisher" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfQualifiesProperty
+polymodo-ont:inverseOfQualifiesProperty rdf:type owl:ObjectProperty ;
+                                        owl:inverseOf polymodo-ont:qualifiesProperty ;
+                                        rdfs:domain polymodo-ont:ConditionalProperty ;
+                                        rdfs:range polymodo-ont:Condition ;
+                                        rdfs:comment "Relates a conditional property to a condition that qualifies its value or applicability." ;
+                                        rdfs:label "inverse of qualifies property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#inverseOfStartsFrom
+polymodo-ont:inverseOfStartsFrom rdf:type owl:ObjectProperty ;
+                                 owl:inverseOf polymodo-ont:startsFrom ;
+                                 rdfs:domain polymodo-ont:PointInTime ;
+                                 rdfs:range polymodo-ont:TimeInterval ;
+                                 rdfs:comment "Relates a point in time to a time interval for which it is the starting point." ;
+                                 rdfs:label "inverse of starts from" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#isMeasuredUnderCondition
+polymodo-ont:isMeasuredUnderCondition rdf:type owl:ObjectProperty ;
+                                      rdfs:subPropertyOf polymodo-ont:hasCondition ;
+                                      rdfs:domain polymodo-ont:Property ;
+                                      rdfs:range polymodo-ont:Condition ;
+                                      rdfs:comment "Relates a measured property to a condition under which it is measured. This records measurement context without necessarily asserting that the property depends on the condition." ;
+                                      rdfs:label "is measured under condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#qualifiesProperty
+polymodo-ont:qualifiesProperty rdf:type owl:ObjectProperty ;
+                               rdfs:domain polymodo-ont:Condition ;
+                               rdfs:range polymodo-ont:ConditionalProperty ;
+                               rdfs:comment "Relates a condition to a conditional property whose value or applicability is qualified by that condition." ;
+                               rdfs:label "qualifies property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#startsFrom
+polymodo-ont:startsFrom rdf:type owl:ObjectProperty ;
+                        rdfs:domain polymodo-ont:TimeInterval ;
+                        rdfs:range polymodo-ont:PointInTime ;
+                        rdfs:comment "Relates a time interval to its starting point in time." ;
+                        rdfs:label "starts from" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://kastle-lab.org/polymodo/lod/ontology#asString
+polymodo-ont:asString rdf:type owl:DatatypeProperty ;
+                      rdfs:range xsd:string ;
+                      rdfs:comment "Provides a string representation of an entity." ;
+                      rdfs:label "as string" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasDescription
+polymodo-ont:hasDescription rdf:type owl:DatatypeProperty ;
+                            rdfs:range xsd:string ;
+                            rdfs:comment "Provides the description of an entity." ;
+                            rdfs:label "has description" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasUncertaintyValue
+polymodo-ont:hasUncertaintyValue rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain polymodo-ont:Quantity ;
+                                 rdfs:comment "Provides the reported uncertainty value of a quantity, interpreted using its associated uncertainty type and applicable unit where specified." ;
+                                 rdfs:label "has uncertainty value" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasUnit
+polymodo-ont:hasUnit rdf:type owl:DatatypeProperty ;
+                     rdfs:domain polymodo-ont:Quantity ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Provides a textual representation of the unit in which a quantity is expressed." ;
+                     rdfs:label "has unit" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#hasValue
+polymodo-ont:hasValue rdf:type owl:DatatypeProperty ;
+                      rdfs:domain [ rdf:type owl:Class ;
+                                    owl:unionOf ( polymodo-ont:PointInTime
+                                                  polymodo-ont:Quantity
+                                                )
+                                  ] ;
+                      rdfs:comment "Provides the literal value of a quantity or temporal position represented by a point in time." ;
+                      rdfs:label "has value" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/2002/07/owl#Thing
+owl:Thing rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:asAcademicReference ;
+                            owl:allValuesFrom polymodo-ont:Reference
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:atQuantity ;
+                            owl:allValuesFrom polymodo-ont:Quantity
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:contains ;
+                            owl:allValuesFrom polymodo-ont:ComplexTemporalExtent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:dependsOnCondition ;
+                            owl:allValuesFrom polymodo-ont:Condition
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:endsAt ;
+                            owl:allValuesFrom polymodo-ont:PointInTime
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCitation ;
+                            owl:allValuesFrom polymodo-ont:Citation
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComponent ;
+                            owl:allValuesFrom polymodo-ont:MaterialComponent
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasComponentProperty ;
+                            owl:allValuesFrom polymodo-ont:ComponentProperty
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasCondition ;
+                            owl:allValuesFrom polymodo-ont:Condition
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasJIntegral ;
+                            owl:allValuesFrom polymodo-ont:JIntegral
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasKFactor ;
+                            owl:allValuesFrom polymodo-ont:KFactor
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasProperty ;
+                            owl:allValuesFrom polymodo-ont:Property
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasQuantity ;
+                            owl:allValuesFrom polymodo-ont:Quantity
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasReferenceSystem ;
+                            owl:allValuesFrom polymodo-ont:ReferenceSystem
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasResultData ;
+                            owl:allValuesFrom polymodo-ont:ResultData
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasSampleShape ;
+                            owl:allValuesFrom polymodo-ont:SampleShape
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUncertaintyType ;
+                            owl:allValuesFrom polymodo-ont:UncertaintyType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:isMeasuredUnderCondition ;
+                            owl:allValuesFrom polymodo-ont:Condition
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:qualifiesProperty ;
+                            owl:allValuesFrom polymodo-ont:ConditionalProperty
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:startsFrom ;
+                            owl:allValuesFrom polymodo-ont:PointInTime
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:asAcademicReference ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:endsAt ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasReferenceSystem ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:startsFrom ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:asString ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasDescription ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUnit ;
+                            owl:allValuesFrom xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty polymodo-ont:hasUnit ;
+                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                          ] .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ACDielectricDispersion
+polymodo-ont:ACDielectricDispersion rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:DielectricProperty ,
+                                                    polymodo-ont:ElectricalProperty ;
+                                    rdfs:comment "AC dielectric dispersion is the frequency-dependent dielectric response of a material to an alternating electric field, including its permittivity and dielectric-loss behavior." ;
+                                    rdfs:label "AC Dielectric Dispersion" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#AdditiveProperty
+polymodo-ont:AdditiveProperty rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                              rdfs:comment "An additive property is a component property that characterizes an additive used in a material formulation." ;
+                              rdfs:label "Additive Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ArcResistance
+polymodo-ont:ArcResistance rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                           rdfs:comment "A property characterizing the resistance of an insulating material to deterioration caused by electrical arcing." ;
+                           rdfs:label "Arc Resistance" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CharacterizationProcess
+polymodo-ont:CharacterizationProcess rdf:type owl:Class ;
+                                     rdfs:subClassOf polymodo-ont:PhysicalProcess ;
+                                     rdfs:comment "A characterization process is a physical process performed to determine, measure, or assess one or more material properties." ;
+                                     rdfs:label "Characterization Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CharpyImpactEnergy
+polymodo-ont:CharpyImpactEnergy rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                rdfs:comment "The energy absorbed by a specimen during a Charpy impact test." ;
+                                rdfs:label "Charpy Impact Energy" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Citation
+polymodo-ont:Citation rdf:type owl:Class ;
+                      rdfs:subClassOf owl:Thing ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:asAcademicReference ;
+                                        owl:someValuesFrom polymodo-ont:Reference
+                                      ] ;
+                      owl:disjointWith polymodo-ont:Reference ;
+                      rdfs:comment "An information entity representing the contextual association between a research record and a referenced work." ;
+                      rdfs:label "Citation Occurrence"@en ;
+                      skos:altLabel "Citation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComplexTemporalExtent
+polymodo-ont:ComplexTemporalExtent rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:TemporalExtent ;
+                                   rdfs:comment "A temporal specification representing a point in time or time interval that may constitute part of a temporal extent." ;
+                                   rdfs:label "Complex Temporal Extent" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentCompositionVolumeFraction
+polymodo-ont:ComponentCompositionVolumeFraction rdf:type owl:Class ;
+                                                rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                                                rdfs:comment "The ratio of the volume of a specified material component to the volume of its reference material system." ;
+                                                rdfs:label "Component Composition Volume Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentCompositionWeightFraction
+polymodo-ont:ComponentCompositionWeightFraction rdf:type owl:Class ;
+                                                rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                                                rdfs:comment "The ratio of the mass of a specified material component to the mass of its reference material system." ;
+                                                rdfs:label "Component Composition Weight Fraction" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ComponentProperty
+polymodo-ont:ComponentProperty rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Property ;
+                               rdfs:comment "A property characterizing a material component or its contribution to a material system." ;
+                               rdfs:label "Component Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressionModulus
+polymodo-ont:CompressionModulus rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                rdfs:comment "A mechanical property expressing material stiffness in compression, determined from the relationship between compressive stress and strain according to a specified elastic modulus convention." ;
+                                rdfs:label "Compression Modulus" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressionStressAtBreak
+polymodo-ont:CompressionStressAtBreak rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                      rdfs:comment "The compressive stress at which a specimen fractures under specified loading conditions." ;
+                                      rdfs:label "Compression Stress At Break" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressionStressAtYield
+polymodo-ont:CompressionStressAtYield rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                      rdfs:comment "The compressive stress corresponding to the specified yield point of a material." ;
+                                      rdfs:label "Compression Stress At Yield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepProperty
+polymodo-ont:CompressiveCreepProperty rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:RheologicalProperty ;
+                                      rdfs:comment "A rheological property characterizing time-dependent material deformation under sustained compressive loading." ;
+                                      rdfs:label "Compressive Creep Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepRuptureStrength
+polymodo-ont:CompressiveCreepRuptureStrength rdf:type owl:Class ;
+                                             rdfs:subClassOf polymodo-ont:CompressiveCreepProperty ;
+                                             rdfs:comment "The compressive stress associated with rupture after a specified duration under creep conditions." ;
+                                             rdfs:label "Compressive Creep Rupture Strength" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepRuptureTime
+polymodo-ont:CompressiveCreepRuptureTime rdf:type owl:Class ;
+                                         rdfs:subClassOf polymodo-ont:CompressiveCreepProperty ;
+                                         rdfs:comment "The time elapsed before rupture under specified sustained compressive loading conditions." ;
+                                         rdfs:label "Compressive Creep Rupture Time" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveCreepStrain
+polymodo-ont:CompressiveCreepStrain rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:CompressiveCreepProperty ;
+                                    rdfs:comment "The time-dependent strain developed in a material under sustained compressive loading." ;
+                                    rdfs:label "Compressive Creep Strain" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveProperty
+polymodo-ont:CompressiveProperty rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                 rdfs:comment "A compressive property is a mechanical property that characterizes material behavior under compression." ;
+                                 rdfs:label "Compressive Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CompressiveToughness
+polymodo-ont:CompressiveToughness rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                  rdfs:comment "A mechanical property expressing the energy absorbed per unit volume of a material under compressive loading up to a specified failure point." ;
+                                  rdfs:label "Compressive Toughness" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Condition
+polymodo-ont:Condition rdf:type owl:Class ;
+                       rdfs:subClassOf owl:Thing ;
+                       rdfs:comment "Condition is a contextual state, setting, or constraint under which a process occurs or a property is asserted or measured." ;
+                       rdfs:label "Condition" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ConditionalProperty
+polymodo-ont:ConditionalProperty rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:Property ,
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty polymodo-ont:dependsOnCondition ;
+                                                   owl:someValuesFrom polymodo-ont:Condition
+                                                 ] ;
+                                 rdfs:comment "A property whose value or applicability depends on one or more specified conditions. A property may be measured under a condition without necessarily being classified as a conditional property." ;
+                                 rdfs:label "Conditional Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Conductivity
+polymodo-ont:Conductivity rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                          rdfs:comment "An electrical property characterizing a material's ability to conduct electric current, expressed as the proportionality between current density and electric field in the applicable regime." ;
+                          rdfs:label "Conductivity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#CurrentDensity
+polymodo-ont:CurrentDensity rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                            rdfs:comment "A property expressing electric current per unit cross-sectional area." ;
+                            rdfs:label "Current Density" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DCDielectricConstant
+polymodo-ont:DCDielectricConstant rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:DielectricProperty ,
+                                                  polymodo-ont:ElectricalProperty ;
+                                  rdfs:comment "A dielectric property expressing the relative permittivity of a material under static or specified low-frequency electrical conditions." ;
+                                  rdfs:label "DC Dielectric Constant" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Data
+polymodo-ont:Data rdf:type owl:Class ;
+                  rdfs:subClassOf owl:Thing ;
+                  rdfs:comment "Data is an information resource generated, used, curated, or referenced by a polymer research activity or process." ;
+                  rdfs:label "Data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Density
+polymodo-ont:Density rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:Property ;
+                     rdfs:comment "Density is a property that expresses mass per unit volume of a material or material component." ;
+                     rdfs:label "Density" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DielectricBreakdownStrength
+polymodo-ont:DielectricBreakdownStrength rdf:type owl:Class ;
+                                         rdfs:subClassOf polymodo-ont:DielectricProperty ,
+                                                         polymodo-ont:ElectricalProperty ;
+                                         rdfs:comment "A dielectric property expressing the electric field strength at which dielectric breakdown occurs under specified conditions." ;
+                                         rdfs:label "Dielectric Breakdown Strength" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#DielectricProperty
+polymodo-ont:DielectricProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                                rdfs:comment "A dielectric property is an electrical property that characterizes a material's polarization, permittivity, dielectric loss, or breakdown behavior." ;
+                                rdfs:label "Dielectric Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ElectricalProperty
+polymodo-ont:ElectricalProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:Property ;
+                                rdfs:comment "A property that characterizes a material's electrical response, charge transport, or dielectric behavior." ;
+                                rdfs:label "Electrical Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ElongationAtBreak
+polymodo-ont:ElongationAtBreak rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                               rdfs:comment "The relative increase in specimen length at fracture during tensile deformation." ;
+                               rdfs:label "Elongation At Break" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ElongationAtYield
+polymodo-ont:ElongationAtYield rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                               rdfs:comment "The relative increase in specimen length at the specified tensile yield point." ;
+                               rdfs:label "Elongation At Yield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#EnergyDensity
+polymodo-ont:EnergyDensity rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                           rdfs:comment "An electrical property expressing the electrical energy stored or recoverable per unit volume of a material." ;
+                           rdfs:label "Energy Density" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#EssentialWorkOfFractureProcess
+polymodo-ont:EssentialWorkOfFractureProcess rdf:type owl:Class ;
+                                            rdfs:subClassOf polymodo-ont:FractureProcess ;
+                                            rdfs:comment "A fracture characterization process that distinguishes the essential work associated with fracture from non-essential energy dissipation." ;
+                                            rdfs:label "Essential Work Of Fracture Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FiberTensileElongation
+polymodo-ont:FiberTensileElongation rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                    rdfs:comment "The relative increase in fiber length under specified tensile loading conditions." ;
+                                    rdfs:label "Fiber Tensile Elongation" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FiberTensileModulus
+polymodo-ont:FiberTensileModulus rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                 rdfs:comment "A mechanical property expressing the axial tensile stiffness of a fiber, determined from its tensile stress-strain relationship according to a specified elastic modulus convention." ;
+                                 rdfs:label "Fiber Tensile Modulus" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FiberTensileStrength
+polymodo-ont:FiberTensileStrength rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                  rdfs:comment "The maximum tensile stress sustained by a fiber during tensile loading." ;
+                                  rdfs:label "Fiber Tensile Strength" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Filler
+polymodo-ont:Filler rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:MaterialComponent ;
+                    rdfs:comment "Filler is a constituent material added to a polymer matrix to modify the composition, structure, or performance of a composite." ;
+                    rdfs:label "Filler" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FillerProperty
+polymodo-ont:FillerProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                            rdfs:comment "A component property characterizing a filler within a material formulation." ;
+                            rdfs:label "Filler Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepProperty
+polymodo-ont:FlexuralCreepProperty rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:RheologicalProperty ;
+                                   rdfs:comment "A rheological property characterizing time-dependent material deformation under sustained flexural loading." ;
+                                   rdfs:label "Flexural Creep Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepRuptureStrain
+polymodo-ont:FlexuralCreepRuptureStrain rdf:type owl:Class ;
+                                        rdfs:subClassOf polymodo-ont:FlexuralCreepProperty ;
+                                        rdfs:comment "The flexural strain at rupture under specified sustained loading conditions." ;
+                                        rdfs:label "Flexural Creep Rupture Strain" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepRuptureStrength
+polymodo-ont:FlexuralCreepRuptureStrength rdf:type owl:Class ;
+                                          rdfs:subClassOf polymodo-ont:FlexuralCreepProperty ;
+                                          rdfs:comment "The flexural stress associated with rupture after a specified duration under creep conditions." ;
+                                          rdfs:label "Flexural Creep Rupture Strength" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralCreepRuptureTime
+polymodo-ont:FlexuralCreepRuptureTime rdf:type owl:Class ;
+                                      rdfs:subClassOf polymodo-ont:FlexuralCreepProperty ;
+                                      rdfs:comment "The time elapsed before rupture under specified sustained flexural loading conditions." ;
+                                      rdfs:label "Flexural Creep Rupture Time" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralModulus
+polymodo-ont:FlexuralModulus rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                             rdfs:comment "A mechanical property expressing a material's stiffness in bending, determined from the flexural stress-strain relationship according to a specified modulus convention." ;
+                             rdfs:label "Flexural Modulus" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralProperty
+polymodo-ont:FlexuralProperty rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                              rdfs:comment "A flexural property is a mechanical property that characterizes material behavior under bending." ;
+                              rdfs:label "Flexural Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralStressAtBreak
+polymodo-ont:FlexuralStressAtBreak rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                   rdfs:comment "The flexural stress at which a specimen fractures during bending." ;
+                                   rdfs:label "Flexural Stress At Break" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralStressAtYield
+polymodo-ont:FlexuralStressAtYield rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                   rdfs:comment "The flexural stress corresponding to the specified yield point during bending." ;
+                                   rdfs:label "Flexural Stress At Yield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FlexuralToughness
+polymodo-ont:FlexuralToughness rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                               rdfs:comment "The energy absorbed by a specimen during flexural deformation up to a specified failure point, according to the normalization used by the test method." ;
+                               rdfs:label "Flexural Toughness" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#FractureProcess
+polymodo-ont:FractureProcess rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:PhysicalProcess ;
+                             rdfs:comment "A physical process performed to investigate crack initiation, crack propagation, or fracture behavior in a material." ;
+                             rdfs:label "Fracture Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Hardness
+polymodo-ont:Hardness rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                      rdfs:comment "A mechanical property that characterizes a material's resistance to localized plastic deformation, indentation, or scratching." ;
+                      rdfs:label "Hardness" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#IZODArea
+polymodo-ont:IZODArea rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                      rdfs:comment "A geometrical property specifying the reference area of a specimen associated with an Izod impact test." ;
+                      rdfs:label "IZOD Area" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#IZODImpactEnergy
+polymodo-ont:IZODImpactEnergy rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                              rdfs:comment "The energy absorbed by a specimen during an Izod impact test." ;
+                              rdfs:label "IZOD Impact Energy" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ImpactProperty
+polymodo-ont:ImpactProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                            rdfs:comment "An impact property is a mechanical property that characterizes a material's response to impact or sudden loading." ;
+                            rdfs:label "Impact Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ImpactToughness
+polymodo-ont:ImpactToughness rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                             rdfs:comment "A mechanical property characterizing the ability of a material to absorb energy under impact loading, according to the applicable test method." ;
+                             rdfs:label "Impact Toughness" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Impedance
+polymodo-ont:Impedance rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                       rdfs:comment "Impedance is an electrical property that characterizes opposition to alternating current, including resistive and reactive contributions." ;
+                       rdfs:label "Impedance" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Ingredient
+polymodo-ont:Ingredient rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Material ;
+                        rdfs:comment "A material intended for or introduced into a physical process, optionally with a specified quantity." ;
+                        rdfs:label "Ingredient" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#JIntegral
+polymodo-ont:JIntegral rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                       rdfs:comment "A fracture mechanics parameter characterizing the energy release rate associated with crack extension under applicable conditions." ;
+                       rdfs:label "J Integral" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#KFactor
+polymodo-ont:KFactor rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                     rdfs:comment "A fracture mechanics parameter characterizing the intensity of the stress field near a crack tip." ;
+                     rdfs:label "K Factor" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LinearElasticProcess
+polymodo-ont:LinearElasticProcess rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:FractureProcess ;
+                                  rdfs:comment "A fracture characterization process that evaluates fracture behavior using linear elastic fracture mechanics." ;
+                                  rdfs:label "Linear Elastic Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LossPermittivity
+polymodo-ont:LossPermittivity rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:DielectricProperty ;
+                              rdfs:comment "The loss component of complex permittivity associated with dielectric energy dissipation." ;
+                              rdfs:label "Loss Permittivity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#LossTangent
+polymodo-ont:LossTangent rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:DielectricProperty ;
+                         rdfs:comment "A dimensionless dielectric property expressing the ratio of the dielectric-loss component to the real component of complex permittivity." ;
+                         rdfs:label "Loss Tangent" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Material
+polymodo-ont:Material rdf:type owl:Class ;
+                      rdfs:subClassOf owl:Thing ;
+                      rdfs:comment "A physical substance or material system that may participate in or be investigated through a research activity." ;
+                      rdfs:label "Material" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MaterialComponent
+polymodo-ont:MaterialComponent rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:Material ,
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty polymodo-ont:inverseOfHasComponent ;
+                                                 owl:someValuesFrom polymodo-ont:Material
+                                               ] ;
+                               rdfs:comment "A material that constitutes part of another material system or formulation." ;
+                               rdfs:label "Material Component" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Matrix
+polymodo-ont:Matrix rdf:type owl:Class ;
+                    rdfs:subClassOf polymodo-ont:MaterialComponent ;
+                    rdfs:comment "Matrix is the continuous polymer phase of a composite material that embeds or surrounds one or more component materials." ;
+                    rdfs:label "Matrix" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MatrixProperty
+polymodo-ont:MatrixProperty rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                            rdfs:comment "A component property characterizing the matrix of a material formulation." ;
+                            rdfs:label "Matrix Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#MechanicalProperty
+polymodo-ont:MechanicalProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:Property ;
+                                rdfs:comment "A property that characterizes a material's response to mechanical loading or deformation, or describes specimen characteristics relevant to mechanical characterization." ;
+                                rdfs:label "Mechanical Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Notch
+polymodo-ont:Notch rdf:type owl:Class ;
+                   rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                   rdfs:comment "A descriptor indicating the presence of a deliberately introduced geometric discontinuity in a specimen." ;
+                   rdfs:label "Notch" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ParticleSurfaceTreatmentProperty
+polymodo-ont:ParticleSurfaceTreatmentProperty rdf:type owl:Class ;
+                                              rdfs:subClassOf polymodo-ont:ComponentProperty ;
+                                              rdfs:comment "A component property characterizing a material applied to the surface of a filler particle." ;
+                                              rdfs:label "Particle Surface Treatment Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PercolationThreshold
+polymodo-ont:PercolationThreshold rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                                  rdfs:comment "The critical concentration of a constituent at which a connected network enabling macroscopic electrical conduction emerges." ;
+                                  rdfs:label "Percolation Threshold" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PhysicalProcess
+polymodo-ont:PhysicalProcess rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Process ;
+                             rdfs:comment "Physical process is a process carried out in the physical world that acts on materials, equipment, or samples." ;
+                             rdfs:label "Physical Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PlasticElasticProcess
+polymodo-ont:PlasticElasticProcess rdf:type owl:Class ;
+                                   rdfs:subClassOf polymodo-ont:FractureProcess ;
+                                   rdfs:comment "A fracture characterization process that evaluates fracture behavior while accounting for elastic and plastic deformation." ;
+                                   rdfs:label "Plastic Elastic Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PointInTime
+polymodo-ont:PointInTime rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:ComplexTemporalExtent ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty polymodo-ont:hasValue ;
+                                           owl:someValuesFrom rdfs:Literal
+                                         ] ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty polymodo-ont:hasValue ;
+                                           owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                         ] ;
+                         owl:disjointWith polymodo-ont:TimeInterval ;
+                         rdfs:comment "A temporal specification with no duration that identifies a particular temporal position by a single literal value, interpretable using a temporal reference system where specified." ;
+                         rdfs:label "Point In Time" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#PoissonRatio
+polymodo-ont:PoissonRatio rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                          rdfs:comment "Poisson ratio is a mechanical property expressing the negative ratio of transverse strain to axial strain under uniaxial loading." ;
+                          rdfs:label "Poisson Ratio" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Preload
+polymodo-ont:Preload rdf:type owl:Class ;
+                     rdfs:subClassOf polymodo-ont:Condition ;
+                     rdfs:comment "Preload is a condition specifying the load applied to a specimen before the principal loading or measurement begins." ;
+                     rdfs:label "Preload" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Pressure
+polymodo-ont:Pressure rdf:type owl:Class ;
+                      rdfs:subClassOf polymodo-ont:Condition ;
+                      rdfs:comment "A condition specifying the normal force per unit area under which a process occurs or a property is measured." ;
+                      rdfs:label "Pressure" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Process
+polymodo-ont:Process rdf:type owl:Class ;
+                     rdfs:subClassOf owl:Thing ;
+                     rdfs:comment "Process is an activity that transforms, prepares, analyzes, simulates, or otherwise acts on materials or data within polymer research." ;
+                     rdfs:label "Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Property
+polymodo-ont:Property rdf:type owl:Class ;
+                      rdfs:subClassOf owl:Thing ;
+                      rdfs:comment "A characteristic associated with an entity that may be described, measured, calculated, predicted, or otherwise represented. A property instance may carry an associated quantity and contextual conditions where applicable." ;
+                      rdfs:label "Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Quantity
+polymodo-ont:Quantity rdf:type owl:Class ;
+                      rdfs:subClassOf owl:Thing ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasValue ;
+                                        owl:someValuesFrom rdfs:Literal
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty polymodo-ont:hasValue ;
+                                        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                      ] ;
+                      rdfs:comment "A value-bearing representation of an associated property, condition, ingredient amount, or result, having exactly one literal value and an associated unit and uncertainty where applicable." ;
+                      rdfs:label "Quantity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#RealPermittivity
+polymodo-ont:RealPermittivity rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:DielectricProperty ;
+                              rdfs:comment "The real component of complex permittivity associated with the energy-storage contribution of a material's dielectric response." ;
+                              rdfs:label "Real Permittivity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Reference
+polymodo-ont:Reference rdf:type owl:Class ;
+                       rdfs:subClassOf owl:Thing ;
+                       rdfs:comment "A bibliographic information entity describing a referenced work." ;
+                       rdfs:label "Bibliographic Reference"@en ;
+                       skos:altLabel "Reference" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ReferenceSystem
+polymodo-ont:ReferenceSystem rdf:type owl:Class ;
+                             rdfs:subClassOf owl:Thing ;
+                             rdfs:comment "A temporal reference convention used to interpret the value of a point in time, including points specifying temporal intervals." ;
+                             rdfs:label "Reference System" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ResultData
+polymodo-ont:ResultData rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Data ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty polymodo-ont:inverseOfHasResultData ;
+                                          owl:someValuesFrom polymodo-ont:CharacterizationProcess
+                                        ] ;
+                        rdfs:comment "Result data is data produced by a characterization process that records its observations, measurements, or derived results." ;
+                        rdfs:label "Result Data" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#RheologicalProperty
+polymodo-ont:RheologicalProperty rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                 rdfs:comment "Rheological property is a property that characterizes how a material deforms or flows under applied stress or strain." ;
+                                 rdfs:label "Rheological Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SampleShape
+polymodo-ont:SampleShape rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                         rdfs:comment "A descriptor characterizing the geometrical form of a specimen used in a process or characterization." ;
+                         rdfs:label "Sample Shape" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearModulus
+polymodo-ont:ShearModulus rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                          rdfs:comment "A mechanical property expressing material stiffness in shear, determined from the relationship between shear stress and strain according to a specified elastic modulus convention." ;
+                          rdfs:label "Shear Modulus" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearProperty
+polymodo-ont:ShearProperty rdf:type owl:Class ;
+                           rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                           rdfs:comment "A shear property is a mechanical property that characterizes a material's response to shear stress or strain." ;
+                           rdfs:label "Shear Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearStressAtBreak
+polymodo-ont:ShearStressAtBreak rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                rdfs:comment "The shear stress at which a specimen fractures under shear loading." ;
+                                rdfs:label "Shear Stress At Break" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ShearStressAtYield
+polymodo-ont:ShearStressAtYield rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                rdfs:comment "The shear stress corresponding to the specified yield point under shear loading." ;
+                                rdfs:label "Shear Stress At Yield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#StrainRate
+polymodo-ont:StrainRate rdf:type owl:Class ;
+                        rdfs:subClassOf polymodo-ont:Condition ;
+                        rdfs:comment "Strain rate is a condition specifying the rate of change of strain with respect to time during a process or measurement." ;
+                        rdfs:label "Strain Rate" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#SurfaceResistivity
+polymodo-ont:SurfaceResistivity rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                                rdfs:comment "An electrical property characterizing resistance to electrical conduction along a material's surface, normalized for the applicable electrode geometry." ;
+                                rdfs:label "Surface Resistivity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Temperature
+polymodo-ont:Temperature rdf:type owl:Class ;
+                         rdfs:subClassOf polymodo-ont:Condition ;
+                         rdfs:comment "Temperature is a thermal condition under which a process occurs or a property is measured." ;
+                         rdfs:label "Temperature" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TemporalExtent
+polymodo-ont:TemporalExtent rdf:type owl:Class ;
+                            rdfs:subClassOf owl:Thing ;
+                            rdfs:comment "A temporal context or span associated with an agent role, experiment, project, or other modeled entity, which may contain temporal specifications such as points in time and intervals." ;
+                            rdfs:label "Temporal Extent" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepCompliance
+polymodo-ont:TensileCreepCompliance rdf:type owl:Class ;
+                                    rdfs:subClassOf polymodo-ont:TensileCreepProperty ;
+                                    rdfs:comment "The ratio of time-dependent tensile strain to applied tensile stress under specified creep conditions." ;
+                                    rdfs:label "Tensile Creep Compliance" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepModulus
+polymodo-ont:TensileCreepModulus rdf:type owl:Class ;
+                                 rdfs:subClassOf polymodo-ont:TensileCreepProperty ;
+                                 rdfs:comment "A time-dependent property expressing the ratio of applied tensile stress to the corresponding creep strain under specified conditions." ;
+                                 rdfs:label "Tensile Creep Modulus" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepProperty
+polymodo-ont:TensileCreepProperty rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:RheologicalProperty ;
+                                  rdfs:comment "A rheological property characterizing time-dependent material deformation under sustained tensile loading." ;
+                                  rdfs:label "Tensile Creep Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepRecovery
+polymodo-ont:TensileCreepRecovery rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:TensileCreepProperty ;
+                                  rdfs:comment "A property describing the recovery of tensile deformation following removal of sustained loading." ;
+                                  rdfs:label "Tensile Creep Recovery" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepRuptureStrength
+polymodo-ont:TensileCreepRuptureStrength rdf:type owl:Class ;
+                                         rdfs:subClassOf polymodo-ont:TensileCreepProperty ;
+                                         rdfs:comment "The tensile stress associated with rupture after a specified duration under creep conditions." ;
+                                         rdfs:label "Tensile Creep Rupture Strength" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepRuptureTime
+polymodo-ont:TensileCreepRuptureTime rdf:type owl:Class ;
+                                     rdfs:subClassOf polymodo-ont:TensileCreepProperty ;
+                                     rdfs:comment "The time elapsed before rupture under specified sustained tensile loading conditions." ;
+                                     rdfs:label "Tensile Creep Rupture Time" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileCreepStrain
+polymodo-ont:TensileCreepStrain rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:TensileCreepProperty ;
+                                rdfs:comment "The time-dependent strain developed in a material under sustained tensile loading." ;
+                                rdfs:label "Tensile Creep Strain" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileModulus
+polymodo-ont:TensileModulus rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                            rdfs:comment "A mechanical property expressing material stiffness in tension, determined from the tensile stress-strain relationship according to a specified elastic modulus convention." ;
+                            rdfs:label "Tensile Modulus" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileProperty
+polymodo-ont:TensileProperty rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                             rdfs:comment "A tensile property is a mechanical property that characterizes material behavior under tension." ;
+                             rdfs:label "Tensile Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileStressAtBreak
+polymodo-ont:TensileStressAtBreak rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                  rdfs:comment "The tensile stress at which a specimen fractures." ;
+                                  rdfs:label "Tensile Stress At Break" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileStressAtYield
+polymodo-ont:TensileStressAtYield rdf:type owl:Class ;
+                                  rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                                  rdfs:comment "The tensile stress corresponding to the specified yield point of a material." ;
+                                  rdfs:label "Tensile Stress At Yield" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TensileToughness
+polymodo-ont:TensileToughness rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:MechanicalProperty ;
+                              rdfs:comment "The energy absorbed per unit volume of a material during tensile deformation up to fracture." ;
+                              rdfs:label "Tensile Toughness" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#ThermalProperty
+polymodo-ont:ThermalProperty rdf:type owl:Class ;
+                             rdfs:subClassOf polymodo-ont:Property ;
+                             rdfs:comment "A thermal property is a property that characterizes a material's response to temperature, heat transfer, or thermal energy." ;
+                             rdfs:label "Thermal Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#TimeInterval
+polymodo-ont:TimeInterval rdf:type owl:Class ;
+                          rdfs:subClassOf polymodo-ont:ComplexTemporalExtent ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty polymodo-ont:endsAt ;
+                                            owl:someValuesFrom polymodo-ont:PointInTime
+                                          ] ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty polymodo-ont:startsFrom ;
+                                            owl:someValuesFrom polymodo-ont:PointInTime
+                                          ] ;
+                          rdfs:comment "Time interval is a temporal extent with a start and end point." ;
+                          rdfs:label "Time Interval" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#UncertaintyType
+polymodo-ont:UncertaintyType rdf:type owl:Class ;
+                             rdfs:subClassOf owl:Thing ;
+                             rdfs:comment "An uncertainty type is a classification describing how uncertainty associated with a quantity is expressed or interpreted." ;
+                             rdfs:label "Uncertainty Type" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VirtualProcess
+polymodo-ont:VirtualProcess rdf:type owl:Class ;
+                            rdfs:subClassOf polymodo-ont:Process ;
+                            rdfs:comment "A process performed within a digital or computational environment." ;
+                            rdfs:label "Virtual Process" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#Viscosity
+polymodo-ont:Viscosity rdf:type owl:Class ;
+                       rdfs:subClassOf polymodo-ont:RheologicalProperty ;
+                       rdfs:comment "A rheological property that characterizes a material's resistance to flow under shear." ;
+                       rdfs:label "Viscosity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VolumeResistivity
+polymodo-ont:VolumeResistivity rdf:type owl:Class ;
+                               rdfs:subClassOf polymodo-ont:ElectricalProperty ;
+                               rdfs:comment "A property characterizing resistance to electrical conduction through the bulk of a material, normalized by specimen geometry." ;
+                               rdfs:label "Volume Resistivity" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#VolumetricProperty
+polymodo-ont:VolumetricProperty rdf:type owl:Class ;
+                                rdfs:subClassOf polymodo-ont:Property ;
+                                rdfs:comment "A volumetric property is a property that characterizes a material's volume, volume fraction, or volume response." ;
+                                rdfs:label "Volumetric Property" .
+
+
+###  https://kastle-lab.org/polymodo/lod/ontology#WeibullParameter
+polymodo-ont:WeibullParameter rdf:type owl:Class ;
+                              rdfs:subClassOf polymodo-ont:Property ;
+                              rdfs:comment "A property representing a parameter of a Weibull distribution used or estimated in a Weibull analysis, such as a shape or scale parameter. When estimated from measurement data, it represents a derived statistical property rather than a direct material measurement." ;
+                              rdfs:label "Weibull Parameter" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty dcterms:publisher ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Reference
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:asAcademicReference ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Citation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:atQuantity ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Ingredient
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:contains ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:TemporalExtent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:dependsOnCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:ConditionalProperty
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:endsAt ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:TimeInterval
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComponent ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Material
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasComponentProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:MaterialComponent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasJIntegral ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PlasticElasticProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasKFactor ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:LinearElasticProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasOutputData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Process
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasReferenceSystem ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:PointInTime
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasResultData ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:CharacterizationProcess
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasUncertaintyType ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:isMeasuredUnderCondition ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Property
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:qualifiesProperty ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:Condition
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:startsFrom ;
+  owl:someValuesFrom owl:Thing ;
+  rdfs:subClassOf polymodo-ont:TimeInterval
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasUncertaintyValue ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty polymodo-ont:hasUnit ;
+  owl:someValuesFrom rdfs:Literal ;
+  rdfs:subClassOf polymodo-ont:Quantity
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,25 @@
+# External sources for PolyMoDO ABox integration
+
+| Source | Data form and entry point | Scope and next mapping | Status |
+|---|---|---|---|
+| NanoMine / MaterialsMine (same polymer KG lineage) | [MaterialsMine](https://materialsmine.org/nm/); [MaterialsMine OWL](https://bioportal.bioontology.org/ontologies/MATERIALSMINE); [NanoMine XML schema](https://github.com/Duke-MatSci/nanomine-schema) | Formulation (Matrix, Filler, Additive, surface treatment), fractions, characterization, provenance; obtain authorized RDF slice and inspect actual RDF classes/predicates. XML is fallback, not a second independent evaluation. | Query UI sign-in; ToDo Item not ingested |
+| CRIPT | [Public historical example graphs](https://github.com/C-Accel-Project-Old-Version/criptscripts/tree/master/cript_graph_json/JSON); [CRIPT](https://www.criptapp.org/) | Project, Experiment, Process, ingredients, products, property, quantity, data; JSON→staging RDF→CONSTRUCT. Current API requires credentials. | Two selected workflow excerpts tested |
+| PoLyInfo Bio Linkage | [Official RDF Portal](https://rdfportal.github.io/website/dataset/polyinfo/); [PoLyInfo ontology and conceptual schema](https://mdr.nims.go.jp/collections/a51b1ec2-8614-47b0-b251-f82c778994db?locale=en) | Polymer identity, curated biodegradation records and publications; expand with authorized richer polymer property/sample datasets if available. | Three official open dumps tested |
+| PolyMat | [Source example RDF at pinned change](https://gitlab.com/dlr-dw/poly-ontologies/polymat-ontology/-/blob/ce94af7f6ad0462b09bb3296984957c016729ce7/data/example_data.ttl); [Zenodo](https://zenodo.org/records/12586383) | Polymer membrane materials, physical synthesis, measurements, OM quantities, results. Repository README CC BY-NC 4.0: preserve that license for any redistributed adapted data. | Selected RDF triples tested, RDFS failure |
+| PolyLab | [Ontology release](https://zenodo.org/records/21709031) | ELN lab workflow, experimental execution, data/provenance. Inspect release for independently authored ABox before counting it. | ToDo |
+| Platform MaterialDigital (PMDco) | [Public KG interface](https://materialdigital.github.io/pmdkg/); [Cross-project PA6GF30 Catena-X integration dataset](https://dataportal.material-digital.de/dataset/cross-project-use-case) | Map sample/material, property/value/unit, process, characterization; distinguish intermediate SAMM RDF and final PMDco data. A test payload is not a complete external research dataset. | ToDO |
+| Hyperdimensional Polymer Ontology (HPO/EMMO) | [Ontology](https://github.com/emmo-repo/hyperdimensional-polymer-ontology) | Polymer classifications and descriptors. Can inform mappings; must obtain instantiated data for an ABox test. | ToDo |
+| MDS-Onto | [Portal](https://mdsonto-portal.com/ontologies/MDS-ONTO) | Characterization and materials-data-science classes; obtain method-specific RDF examples. | ToDo |
+| PolyDAT | [MIT record](https://dspace.mit.edu/entities/publication/10e41307-94cb-44a4-807b-0edcdad056d5) | Polymer characterization data schema; obtain real records and stage JSON/tabular into RDF. | ToDo |
+| MDO | [Materials Design Ontology](https://github.com/LiUSemWeb/Materials-Design-Ontology) | Computational materials, calculated properties, structure/workflow; published MDO work uses Materials Project RDF. Obtain ABox, not just ontology. | ToDo |
+| atomRDF / CMSO / ASMO | [MatWerk public endpoint description](https://nfdi.fiz-karlsruhe.de/matwerk/federated_queries/atomrdf/), [simulation data archive](https://zenodo.org/records/19358156) | ComputationalProcess, calculated Property, Quantity, simulation provenance; metallic materials only in documented graph, not polymer evidence. CC BY 4.0 per endpoint documentation. | ToDo, direct RDF |
+
+## Supplementary external datasources
+
+| Source | Entry point | Scope and guardrails |
+|---|---|---|
+| OpenPoly | [Official benchmark repository](https://github.com/WangGroupFDU/Openpoly_benchmark) | Experimental polymer property records; use documented units and original references, do not map PSMILES to BigSMILES. Verify data license separately from code. |
+| PolyMetriX | [Dataset documentation](https://lamalab-org.github.io/PolyMetriX/datasets/), [Zenodo data](https://doi.org/10.5281/zenodo.15210035) | Curated Tg values, source and uncertainty/dispersion. Map to ThermalProperty if no exact Tg subclass and label context. |
+| polyOne / Polymer Genome family | [Zenodo](https://zenodo.org/records/7766806) | Hypothetical polymers and predicted properties. Model as predictions, not synthesized samples or measured values. Use stratified slice. |
+| PubChem RDF / ChEBI | [PubChem RDF](https://pubchem.ncbi.nlm.nih.gov/docs/rdf-intro), [ChEBI](https://www.ebi.ac.uk/chebi/) | Identity/chemical names and identifiers, not polymer experimental conformance; distinguish class IRIs, compounds and actual material samples. No automatic owl:sameAs. |
+| OntoSpecies | [The World Avatar](https://www.theworldavatar.com/) | Species and descriptors, secondary identity linkage; select actual RDF/export and check license. |

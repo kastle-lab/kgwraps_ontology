@@ -1,0 +1,63 @@
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+
+<urn:polymodo:cript:9bca241713cff4b17e52b7f98524178ddb00f38f398e140b40c6523a768d812f> a polymodo-ont:Project ;
+    polymodo-ont:hasExperiment <urn:polymodo:cript:10011b19509897a314fa115539b43858cdd461f8d8c41d27805269a455e4d74d> ;
+    polymodo-ont:hasName "CRIPT End-to-End Test Papers" .
+
+<urn:polymodo:cript:060e1eecefc9d8de0dc615c324b159b0cb7d8c787b2d42f4521fd4ebaaaed06e> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:19bf567695a405b8ecbee70cf29ed7817dea62e4b74576dc3f91bc95ca27d26f> .
+
+<urn:polymodo:cript:10011b19509897a314fa115539b43858cdd461f8d8c41d27805269a455e4d74d> a polymodo-ont:Experiment ;
+    polymodo-ont:hasName "Methacrylation" ;
+    polymodo-ont:hasProcess <urn:polymodo:cript:fabad4891d54511662cddda8e5eb19e4bbb38fe20109058f7bbfa31dc904dde5> .
+
+<urn:polymodo:cript:1097875db2c217b1261f16d86e6e872e3b7c87c97f6d8a1ba6c869ef3f9c475a> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Sodium hydroxide" ;
+    polymodo-ont:hasName "Sodium hydroxide" .
+
+<urn:polymodo:cript:19bf567695a405b8ecbee70cf29ed7817dea62e4b74576dc3f91bc95ca27d26f> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Whey protein isolate" ;
+    polymodo-ont:hasName "Whey protein isolate" .
+
+<urn:polymodo:cript:45068a7e520181c827b8fa6cb8a09572cd8e052a43d32a7beb875c2bc13ce2d3> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:Methacrylic anhydride" ;
+    polymodo-ont:hasName "Methacrylic anhydride" .
+
+<urn:polymodo:cript:4f25eb10086e6f6f2584b1474f73de65ed8dee3e61a3f435653da1c5537914b4> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:011d9b2f25d1ea2eb62ba61fff8f2edd78b3accc8c66340bebe5be36a33a67b0> .
+
+<urn:polymodo:cript:51fde8d76e4a9e941706ead44c6f9235182739da0656e28740fc700defdbae6f> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasIngredient <urn:polymodo:cript:060e1eecefc9d8de0dc615c324b159b0cb7d8c787b2d42f4521fd4ebaaaed06e>,
+        <urn:polymodo:cript:5c19f002ad9ed98ea603cd96df01fbb86ee4f6f4dc20b76242205712f02ae4e6> ;
+    polymodo-ont:hasName "WPI Centrifugation" ;
+    polymodo-ont:hasProduct <urn:polymodo:cript:011d9b2f25d1ea2eb62ba61fff8f2edd78b3accc8c66340bebe5be36a33a67b0> .
+
+<urn:polymodo:cript:5758ce3109b3c940e0401ba1a8ef4483fca549bdb6d942e7739bc55e60b0b9b0> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:water" ;
+    polymodo-ont:hasName "water" .
+
+<urn:polymodo:cript:5c19f002ad9ed98ea603cd96df01fbb86ee4f6f4dc20b76242205712f02ae4e6> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:5758ce3109b3c940e0401ba1a8ef4483fca549bdb6d942e7739bc55e60b0b9b0> .
+
+<urn:polymodo:cript:a0407dbb3bef2a8c3090e515b94e736c4862c2730aab555a8c4437aff0055121> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:WPI methacrylate" ;
+    polymodo-ont:hasName "WPI methacrylate" .
+
+<urn:polymodo:cript:ac8e67a55db105223442252a6701637afa690ddf85ce7217dbd6cceceda9918d> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:45068a7e520181c827b8fa6cb8a09572cd8e052a43d32a7beb875c2bc13ce2d3> .
+
+<urn:polymodo:cript:d9b5b0aacec362f30e65b131c06ffb47c56f36b23b1c7f5c285484535a673e29> a polymodo-ont:Ingredient ;
+    polymodo-ont:hasSourceMaterial <urn:polymodo:cript:1097875db2c217b1261f16d86e6e872e3b7c87c97f6d8a1ba6c869ef3f9c475a> .
+
+<urn:polymodo:cript:fabad4891d54511662cddda8e5eb19e4bbb38fe20109058f7bbfa31dc904dde5> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasIngredient <urn:polymodo:cript:4f25eb10086e6f6f2584b1474f73de65ed8dee3e61a3f435653da1c5537914b4>,
+        <urn:polymodo:cript:ac8e67a55db105223442252a6701637afa690ddf85ce7217dbd6cceceda9918d>,
+        <urn:polymodo:cript:d9b5b0aacec362f30e65b131c06ffb47c56f36b23b1c7f5c285484535a673e29> ;
+    polymodo-ont:hasName "WPI Methacrylation" ;
+    polymodo-ont:hasPrerequisiteProcess <urn:polymodo:cript:51fde8d76e4a9e941706ead44c6f9235182739da0656e28740fc700defdbae6f> ;
+    polymodo-ont:hasProduct <urn:polymodo:cript:a0407dbb3bef2a8c3090e515b94e736c4862c2730aab555a8c4437aff0055121> .
+
+<urn:polymodo:cript:011d9b2f25d1ea2eb62ba61fff8f2edd78b3accc8c66340bebe5be36a33a67b0> a polymodo-ont:Material ;
+    polymodo-ont:hasIdentifier "_:WPI supernatant" ;
+    polymodo-ont:hasName "WPI supernatant" .
+

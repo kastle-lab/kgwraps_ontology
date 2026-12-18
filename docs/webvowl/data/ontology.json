@@ -19,7 +19,7 @@
       "identifier" : [ {
         "identifier" : "identifier",
         "language" : "undefined",
-        "value" : "PENDING: registered persistent ontology URI",
+        "value" : "https://doi.org/10.5281/zenodo.25371705",
         "type" : "label"
       } ],
       "creator" : [ {
@@ -145,7 +145,7 @@
       "doi" : [ {
         "identifier" : "doi",
         "language" : "undefined",
-        "value" : "PENDING: Zenodo DOI for PolyMoDO",
+        "value" : "https://doi.org/10.5281/zenodo.25371705",
         "type" : "label"
       } ],
       "status" : [ {

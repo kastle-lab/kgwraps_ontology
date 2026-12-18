@@ -1,0 +1,9 @@
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+
+<http://example.org/polymat_example_data#experiment39> polymodo-ont:hasResultProperty <http://example.org/polymat_example_data#ultimateTensileStrength33> .
+
+<http://example.org/polymat_example_data#experiment40> polymodo-ont:hasResultProperty <http://example.org/polymat_example_data#carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane> .
+
+<http://example.org/polymat_example_data#experiment530> polymodo-ont:hasResultProperty <http://example.org/polymat_example_data#stress78>,
+        <http://example.org/polymat_example_data#ultimateTensileStrength23> .
+

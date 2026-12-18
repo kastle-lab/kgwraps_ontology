@@ -1,0 +1,7 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+PREFIX rdfs: <httpolymodo-ont://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?experiment ?process ?class ?equipment WHERE {
+  ?experiment polymodo-ont:hasProcess ?process ; polymodo-ont:hasEquipment ?equipment .
+  ?process a ?class .
+  ?class rdfs:subClassOf* polymodo-ont:CharacterizationProcess .
+}

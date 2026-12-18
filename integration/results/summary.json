@@ -1,0 +1,251 @@
+{
+  "polyinfo": {
+    "source_triples": 4786,
+    "triples": 3909,
+    "classes": {
+      "Citation": 512,
+      "Data": 372,
+      "Journal": 11,
+      "Polymer": 44,
+      "Reference": 335
+    },
+    "predicates": {
+      "asAcademicReference": 512,
+      "asString": 11,
+      "hasAbbreviation": 24,
+      "hasCitation": 512,
+      "hasDOI": 328,
+      "hasDescription": 372,
+      "hasIdentifier": 416,
+      "hasJournal": 11,
+      "hasMaterial": 372,
+      "hasName": 44,
+      "hasPublicationYear": 11,
+      "hasTitle": 11,
+      "hasVolume": 11,
+      "type": 1274
+    },
+    "coverage": {
+      "class_target_pairs_matched": 6,
+      "class_target_pairs_total": 199,
+      "subject_predicate_target_pairs_matched": 27,
+      "subject_predicate_target_pairs_total": 453
+    },
+    "none": {
+      "conforms": true,
+      "results": 0
+    },
+    "rdfs": {
+      "conforms": true,
+      "results": 0
+    }
+  },
+  "cript-calabrese": {
+    "source_triples": 108,
+    "triples": 99,
+    "classes": {
+      "Data": 3,
+      "Experiment": 2,
+      "Ingredient": 9,
+      "Material": 8,
+      "PhysicalProcess": 4,
+      "Project": 1,
+      "Property": 2,
+      "Quantity": 2
+    },
+    "predicates": {
+      "hasData": 3,
+      "hasDescription": 5,
+      "hasExperiment": 2,
+      "hasIdentifier": 11,
+      "hasIngredient": 9,
+      "hasName": 15,
+      "hasProcess": 4,
+      "hasProduct": 4,
+      "hasProperty": 2,
+      "hasQuantity": 2,
+      "hasSourceMaterial": 9,
+      "hasValue": 2,
+      "type": 31
+    },
+    "coverage": {
+      "class_target_pairs_matched": 9,
+      "class_target_pairs_total": 199,
+      "subject_predicate_target_pairs_matched": 25,
+      "subject_predicate_target_pairs_total": 453
+    },
+    "none": {
+      "conforms": true,
+      "results": 0
+    },
+    "rdfs": {
+      "conforms": true,
+      "results": 0
+    }
+  },
+  "cript-cao": {
+    "source_triples": 51,
+    "triples": 46,
+    "classes": {
+      "Experiment": 1,
+      "Ingredient": 5,
+      "Material": 6,
+      "PhysicalProcess": 2,
+      "Project": 1
+    },
+    "predicates": {
+      "hasExperiment": 1,
+      "hasIdentifier": 6,
+      "hasIngredient": 5,
+      "hasName": 10,
+      "hasPrerequisiteProcess": 1,
+      "hasProcess": 1,
+      "hasProduct": 2,
+      "hasSourceMaterial": 5,
+      "type": 15
+    },
+    "coverage": {
+      "class_target_pairs_matched": 6,
+      "class_target_pairs_total": 199,
+      "subject_predicate_target_pairs_matched": 16,
+      "subject_predicate_target_pairs_total": 453
+    },
+    "none": {
+      "conforms": true,
+      "results": 0
+    },
+    "rdfs": {
+      "conforms": true,
+      "results": 0
+    }
+  },
+  "polymat": {
+    "source_triples": 149,
+    "triples": 118,
+    "classes": {
+      "AtomicForceMicroscopy": 1,
+      "CharacterizationProcess": 1,
+      "Equipment": 3,
+      "Experiment": 8,
+      "Material": 1,
+      "MechanicalProperty": 2,
+      "PhysicalProcess": 3,
+      "Polymer": 3,
+      "Property": 6,
+      "Quantity": 10,
+      "ScanningElectronMicroscopy": 1,
+      "Temperature": 1,
+      "TensileProperty": 2,
+      "ThermalProperty": 1
+    },
+    "predicates": {
+      "hasAbbreviation": 1,
+      "hasChemicalName": 1,
+      "hasCondition": 1,
+      "hasDescription": 11,
+      "hasEquipment": 3,
+      "hasIdentifier": 1,
+      "hasMaterial": 4,
+      "hasProcess": 6,
+      "hasProduct": 3,
+      "hasProperty": 10,
+      "hasQuantity": 10,
+      "hasResultProperty": 4,
+      "hasUnit": 10,
+      "hasValue": 10,
+      "type": 43
+    },
+    "coverage": {
+      "class_target_pairs_matched": 17,
+      "class_target_pairs_total": 199,
+      "subject_predicate_target_pairs_matched": 30,
+      "subject_predicate_target_pairs_total": 453
+    },
+    "none": {
+      "conforms": true,
+      "results": 0
+    },
+    "rdfs": {
+      "conforms": false,
+      "results": 3
+    }
+  },
+  "combined": {
+    "triples": 4172,
+    "classes": {
+      "AtomicForceMicroscopy": 1,
+      "CharacterizationProcess": 1,
+      "Citation": 512,
+      "Data": 375,
+      "Equipment": 3,
+      "Experiment": 11,
+      "Ingredient": 14,
+      "Journal": 11,
+      "Material": 15,
+      "MechanicalProperty": 2,
+      "PhysicalProcess": 9,
+      "Polymer": 47,
+      "Project": 2,
+      "Property": 8,
+      "Quantity": 12,
+      "Reference": 335,
+      "ScanningElectronMicroscopy": 1,
+      "Temperature": 1,
+      "TensileProperty": 2,
+      "ThermalProperty": 1
+    },
+    "predicates": {
+      "asAcademicReference": 512,
+      "asString": 11,
+      "hasAbbreviation": 25,
+      "hasChemicalName": 1,
+      "hasCitation": 512,
+      "hasCondition": 1,
+      "hasDOI": 328,
+      "hasData": 3,
+      "hasDescription": 388,
+      "hasEquipment": 3,
+      "hasExperiment": 3,
+      "hasIdentifier": 434,
+      "hasIngredient": 14,
+      "hasJournal": 11,
+      "hasMaterial": 376,
+      "hasName": 69,
+      "hasPrerequisiteProcess": 1,
+      "hasProcess": 11,
+      "hasProduct": 9,
+      "hasProperty": 12,
+      "hasPublicationYear": 11,
+      "hasQuantity": 12,
+      "hasResultProperty": 4,
+      "hasSourceMaterial": 14,
+      "hasTitle": 11,
+      "hasUnit": 10,
+      "hasValue": 12,
+      "hasVolume": 11,
+      "type": 1363
+    },
+    "coverage": {
+      "class_target_pairs_matched": 23,
+      "class_target_pairs_total": 199,
+      "subject_predicate_target_pairs_matched": 59,
+      "subject_predicate_target_pairs_total": 453
+    },
+    "none": {
+      "conforms": true,
+      "results": 0
+    },
+    "rdfs": {
+      "conforms": false,
+      "results": 3
+    }
+  },
+  "negative_control": {
+    "conforms": false,
+    "results": 1
+  },
+  "hypothetical_widened_domain": {
+    "conforms": true,
+    "results": 0
+  }
+}

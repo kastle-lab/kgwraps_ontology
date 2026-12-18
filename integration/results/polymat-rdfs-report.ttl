@@ -1,0 +1,28 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://kastle-lab.org/polymodo/shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <http://example.org/polymat_example_data#experiment39> ;
+            sh:resultMessage "Node <http://example.org/polymat_example_data#experiment39> must conform to one or more shapes in [ sh:class polymodo-ont:Material ] , [ sh:class polymodo-ont:Process ]" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape shape:hasPropertyDomainShape ;
+            sh:value <http://example.org/polymat_example_data#experiment39> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://example.org/polymat_example_data#experiment530> ;
+            sh:resultMessage "Node <http://example.org/polymat_example_data#experiment530> must conform to one or more shapes in [ sh:class polymodo-ont:Material ] , [ sh:class polymodo-ont:Process ]" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape shape:hasPropertyDomainShape ;
+            sh:value <http://example.org/polymat_example_data#experiment530> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://example.org/polymat_example_data#experiment40> ;
+            sh:resultMessage "Node <http://example.org/polymat_example_data#experiment40> must conform to one or more shapes in [ sh:class polymodo-ont:Material ] , [ sh:class polymodo-ont:Process ]" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape shape:hasPropertyDomainShape ;
+            sh:value <http://example.org/polymat_example_data#experiment40> ] .
+

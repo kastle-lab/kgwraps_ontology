@@ -3712,7 +3712,7 @@
     "@value" : "An ontology for representing polymer materials research, including materials, processes, characterization, properties, and provenance."
   } ],
   "http://purl.org/dc/terms/identifier" : [ {
-    "@value" : "PENDING: registered persistent ontology URI"
+    "@value" : "https://doi.org/10.5281/zenodo.25371705"
   } ],
   "http://purl.org/dc/terms/issued" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
@@ -3732,7 +3732,7 @@
     "@value" : "PolyMoDO Ontology"
   } ],
   "http://purl.org/ontology/bibo/doi" : [ {
-    "@value" : "PENDING: Zenodo DOI for PolyMoDO"
+    "@value" : "https://doi.org/10.5281/zenodo.25371705"
   } ],
   "http://purl.org/ontology/bibo/status" : [ {
     "@id" : "http://purl.org/ontology/bibo/status/published"

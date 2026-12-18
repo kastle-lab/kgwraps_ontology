@@ -1,0 +1,16 @@
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://kastle-lab.org/polymodo/shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <urn:polymodo:negative-control> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:anyURI" ;
+            sh:resultPath polymodo-ont:hasDOI ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape shape:hasDOIRangeShape ;
+            sh:value "not typed as xsd:anyURI"^^xsd:string ] .
+

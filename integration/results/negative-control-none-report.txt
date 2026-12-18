@@ -1,0 +1,10 @@
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shape:hasDOIRangeShape
+	Focus Node: <urn:polymodo:negative-control>
+	Value Node: Literal("not typed as xsd:anyURI", datatype=xsd:string)
+	Result Path: polymodo-ont:hasDOI
+	Message: Value is not Literal with datatype xsd:anyURI

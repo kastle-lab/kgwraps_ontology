@@ -1,0 +1,44 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+PREFIX cr: <urn:cript:field:>
+PREFIX xsd: <httpolymodo-ont://www.w3.org/2001/XMLSchema#>
+CONSTRUCT {
+  ?project a polymodo-ont:Project ; polymodo-ont:hasName ?projectName ; polymodo-ont:hasExperiment ?experiment .
+  ?experiment a polymodo-ont:Experiment ; polymodo-ont:hasName ?experimentName ; polymodo-ont:hasProcess ?experimentProcess ; polymodo-ont:hasData ?experimentData .
+  ?process a polymodo-ont:PhysicalProcess ; polymodo-ont:hasName ?processName ; polymodo-ont:hasIngredient ?ingredient ; polymodo-ont:hasProduct ?product ; polymodo-ont:hasPrerequisiteProcess ?preceding .
+  ?ingredient a polymodo-ont:Ingredient ; polymodo-ont:hasSourceMaterial ?sourceMaterial .
+  ?m a polymodo-ont:Material ; polymodo-ont:hasName ?materialName ; polymodo-ont:hasIdentifier ?materialId ; polymodo-ont:hasProperty ?property .
+  ?property a polymodo-ont:Property ; polymodo-ont:hasDescription ?propertyKey ; polymodo-ont:hasQuantity ?quantity .
+  ?quantity a polymodo-ont:Quantity ; polymodo-ont:hasValue ?numericValue .
+  ?data a polymodo-ont:Data ; polymodo-ont:hasDescription ?dataDescription ; polymodo-ont:hasIdentifier ?dataId .
+}
+WHERE {
+  { ?project a cr:Project ; cr:name ?projectName ; cr:collection/cr:experiment ?experiment .
+    ?experiment a cr:Experiment ; cr:name ?experimentName .
+    OPTIONAL { ?experiment cr:process ?experimentProcess . ?experimentProcess a cr:Process }
+    OPTIONAL { ?experiment cr:process/cr:data ?experimentData . ?experimentData a cr:Data }
+  }
+  UNION {
+    ?process a cr:Process ; cr:name ?processName .
+    OPTIONAL { ?process cr:ingredient ?ingredient . ?ingredient a cr:Ingredient ; cr:material ?sourceMaterial . ?sourceMaterial a cr:Material }
+    OPTIONAL { ?process cr:product ?product . ?product a cr:Material }
+    OPTIONAL { ?process cr:prerequisite_process ?preceding . ?preceding a cr:Process }
+    
+  }
+  UNION {
+    ?m a cr:Material .
+    OPTIONAL { ?m cr:name ?materialName }
+    OPTIONAL { ?m cr:uid ?materialId }
+    OPTIONAL {
+      ?m cr:property ?property . ?property a cr:Property ; cr:key ?propertyKey ; cr:value ?value .
+      FILTER(?propertyKey = "mw_d")
+      FILTER(REGEX(STR(?value),"^[0-9]+(\\.[0-9]+)?$"))
+      BIND(xsd:decimal(?value) AS ?numericValue)
+      BIND(IRI(CONCAT(STR(?property),":quantity")) AS ?quantity)
+    }
+  }
+  UNION {
+    ?data a cr:Data .
+    OPTIONAL { ?data cr:name ?dataDescription }
+    OPTIONAL { ?data cr:uid ?dataId }
+  }
+}

@@ -1,0 +1,56 @@
+@prefix : <http://example.org/polymat_example_data#> .
+@prefix pmat: <https://w3id.org/polymat/> .
+@prefix om: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix ro: <http://purl.obolibrary.org/obo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+:butylRubber1 a ro:CHEBI_186868, pmat:BlockCopolymer ; ro:RO_0001019 :isobutylene42, :isoprene39 .
+:polyisobutylene42 a ro:CHEBI_53725, pmat:Homopolymer ; ro:RO_0001019 :isobutylene42 ; pmat:hasCASNr "9003-27-4"^^xsd:string .
+:polytetrafluoroethylene1 a ro:CHEBI_53251, pmat:Homopolymer ;
+ ro:RO_0000053 :meltingTemperature13, :modulusOfElasticity41, :solubilityOfPolytetrafluoroethyleneInFluorinert, :stress78, :ultimateTensileStrength23 ;
+ ro:RO_0001018 :polytetrafluoroethyleneMembrane5 ; ro:RO_0001019 :tetrafluoroethylene2 ;
+ pmat:hasAcronym "PTFE"^^xsd:string ; pmat:hasCASNr "9002-84-0"^^xsd:string ;
+ pmat:hasIUPACName "Poly(1,1,2,2-tetrafluoroethylene)"^^xsd:string ; pmat:hasProductID "MHp201203$"^^xsd:string .
+:polytetrafluoroethyleneMembrane5 a pmat:FlatSheetMembrane, pmat:MembraneForLiquids ; ro:RO_0000053 :PtThickness26, :carbonDioxideDiffusionCoefficientOfPolytetrafluoroethyleneMembrane, :carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane, :meanPoreDiameter168, :thickness45 ; ro:RO_0001019 :polytetrafluoroethylene1 .
+:meltingTemperature13 a pmat:MeltingTemperature ; ro:RO_0000052 :polytetrafluoroethylene1 ; om:hasValue :_327C .
+:modulusOfElasticity41 a om:ModulusOfElasticity ; ro:RO_0000052 :polytetrafluoroethylene1 ; ro:RO_0002353 :fitting31 ; ro:RO_0004017 :stress78 ; om:hasValue :_2GPa .
+:solubilityOfPolytetrafluoroethyleneInFluorinert a pmat:Solubility ; ro:RO_0000052 :polytetrafluoroethylene1 ; om:hasValue :_6wtpercent ; skos:related :fluorinert .
+:stress78 a pmat:Stress ; ro:RO_0000052 :polytetrafluoroethylene1 ; ro:RO_0002353 :experiment530 ; ro:RO_0004018 :modulusOfElasticity41 .
+:ultimateTensileStrength23 a pmat:UltimateTensileStrength ; ro:RO_0000052 :polytetrafluoroethylene1 ; ro:RO_0002353 :experiment530 ; om:hasValue :_333MPa .
+:ultimateTensileStrength33 a pmat:UltimateTensileStrength ; ro:RO_0002353 :experiment39 .
+:PtThickness26 a om:Thickness ; ro:RO_0000052 :polytetrafluoroethyleneMembrane5 ; om:hasValue :_3nm .
+:thickness45 a om:Thickness ; ro:RO_0000052 :polytetrafluoroethyleneMembrane5 ; om:hasValue :_300microm .
+:meanPoreDiameter168 a pmat:MeanPoreDiameter ; ro:RO_0000052 :polytetrafluoroethyleneMembrane5 ; om:hasValue :_50nm .
+:carbonDioxideDiffusionCoefficientOfPolytetrafluoroethyleneMembrane a pmat:DiffusionCoefficient ; ro:RO_0000052 :polytetrafluoroethyleneMembrane5 ; ro:RO_0002353 :arithmeticCalculation88 ; om:hasValue :_6.8E-10m2s ; skos:related :carbonDioxide .
+:carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane a pmat:Permeability-Diffusion ; ro:RO_0000052 :polytetrafluoroethyleneMembrane5 ; ro:RO_0002353 :experiment40 ; om:hasValue :_340Barrer ; skos:related :carbonDioxide .
+:_327C a pmat:Measure ; om:hasUnit om:degreeCelsius ; om:hasNumericalValue "327.0"^^xsd:double .
+:_2GPa a pmat:Measure ; om:hasUnit om:gigapascal ; om:hasNumericalValue "2.0"^^xsd:double .
+:_6wtpercent a pmat:Measure ; om:hasUnit om:percent ; om:hasNumericalValue "6.0"^^xsd:double .
+:_333MPa a pmat:Measure ; om:hasUnit om:megapascal ; om:hasNumericalValue "333.0"^^xsd:double .
+:_3nm a pmat:Measure ; om:hasUnit om:nanometre ; om:hasNumericalValue "3.0"^^xsd:double .
+:_300microm a pmat:Measure ; om:hasUnit om:micrometre ; om:hasNumericalValue "300.0"^^xsd:double .
+:_50nm a pmat:Measure ; om:hasUnit om:nanometre ; om:hasNumericalValue "50.0"^^xsd:double .
+:_6.8E-10m2s a pmat:Measure ; om:hasUnit :metreSquarePerSecond ; om:hasNumericalValue "6.8E-10"^^xsd:double .
+:_340Barrer a pmat:Measure ; om:hasUnit :Barrer ; om:hasNumericalValue "340.0"^^xsd:double .
+:experiment138 a pmat:Experiment ; prov:used :analysis30, :polytetrafluoroethyleneMembrane5, :scanningElectronMicroscopeMerlin .
+:experiment31 a pmat:Experiment ; prov:used :analysis40 .
+:experiment39 a pmat:Experiment ; ro:RO_0002234 :ultimateTensileStrength33 ; prov:used :polytetrafluoroethyleneMembrane5, :tensileTestMachine1 .
+:experiment40 a pmat:Experiment ; ro:RO_0002234 :carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane ; prov:used :AspenSimulation99, :MembraneSandwichExe, :PrInTest95, :polytetrafluoroethyleneMembrane5, :pressureIncreaseSetup1, :pressureIncreaseTest95 .
+:experiment43 a pmat:Experiment ; prov:generated :butylRubber1 ; prov:used :synthesis32 .
+:experiment530 a pmat:Experiment ; ro:RO_0002234 :stress78, :ultimateTensileStrength23 ; prov:used :polytetrafluoroethylene1, :tensileTest1001 .
+:experiment55 a pmat:Experiment ; prov:generated :polytetrafluoroethyleneMembrane5 ; prov:used :fabrication56 .
+:experiment70 a pmat:Experiment ; prov:generated :polytetrafluoroethylene1 ; prov:used :synthesis28 .
+:analysis30 a pmat:ImagingSEM .
+:analysis40 a pmat:ImagingAFM .
+:scanningElectronMicroscopeMerlin a pmat:ScanningElectronMicroscope .
+:tensileTestMachine1 a pmat:TensileTestMachine .
+:pressureIncreaseSetup1 a pmat:GasPermeationPressureIncreaseMachine .
+:PrInTest95 a pmat:PressureIncrease .
+:pressureIncreaseTest95 a pmat:PressureIncrease .
+:tensileTest1001 a pmat:TensileTest ; ro:RO_0000057 :stress78 .
+:synthesis28 a pmat:RadicalPolymerisation .
+:synthesis32 a pmat:CationicPolymerisation ; ro:RO_0000057 :massConcentrationOfIsobutyleneChloroform, :polymerisationTemperature8 .
+:fabrication56 a pmat:FlatSheetMembraneCasting .
+:polymerisationTemperature8 a om:Temperature ; ro:RO_0000052 :isobutylene42 ; om:hasValue :_negative100C .
+:_negative100C a pmat:Measure ; om:hasUnit om:degreeCelsius ; om:hasNumericalValue "-100.0"^^xsd:double .

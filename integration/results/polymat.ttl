@@ -1,0 +1,164 @@
+@prefix polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/polymat_example_data#experiment138> a polymodo-ont:Experiment ;
+    polymodo-ont:hasEquipment <http://example.org/polymat_example_data#scanningElectronMicroscopeMerlin> ;
+    polymodo-ont:hasMaterial <http://example.org/polymat_example_data#polytetrafluoroethyleneMembrane5> ;
+    polymodo-ont:hasProcess <http://example.org/polymat_example_data#analysis30> .
+
+<http://example.org/polymat_example_data#experiment31> a polymodo-ont:Experiment ;
+    polymodo-ont:hasProcess <http://example.org/polymat_example_data#analysis40> .
+
+<http://example.org/polymat_example_data#experiment39> a polymodo-ont:Experiment ;
+    polymodo-ont:hasEquipment <http://example.org/polymat_example_data#tensileTestMachine1> ;
+    polymodo-ont:hasMaterial <http://example.org/polymat_example_data#polytetrafluoroethyleneMembrane5> ;
+    polymodo-ont:hasResultProperty <http://example.org/polymat_example_data#ultimateTensileStrength33> .
+
+<http://example.org/polymat_example_data#experiment40> a polymodo-ont:Experiment ;
+    polymodo-ont:hasEquipment <http://example.org/polymat_example_data#pressureIncreaseSetup1> ;
+    polymodo-ont:hasMaterial <http://example.org/polymat_example_data#polytetrafluoroethyleneMembrane5> ;
+    polymodo-ont:hasResultProperty <http://example.org/polymat_example_data#carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane> .
+
+<http://example.org/polymat_example_data#experiment43> a polymodo-ont:Experiment ;
+    polymodo-ont:hasProcess <http://example.org/polymat_example_data#synthesis32> .
+
+<http://example.org/polymat_example_data#experiment530> a polymodo-ont:Experiment ;
+    polymodo-ont:hasMaterial <http://example.org/polymat_example_data#polytetrafluoroethylene1> ;
+    polymodo-ont:hasProcess <http://example.org/polymat_example_data#tensileTest1001> ;
+    polymodo-ont:hasResultProperty <http://example.org/polymat_example_data#stress78>,
+        <http://example.org/polymat_example_data#ultimateTensileStrength23> .
+
+<http://example.org/polymat_example_data#experiment55> a polymodo-ont:Experiment ;
+    polymodo-ont:hasProcess <http://example.org/polymat_example_data#fabrication56> .
+
+<http://example.org/polymat_example_data#experiment70> a polymodo-ont:Experiment ;
+    polymodo-ont:hasProcess <http://example.org/polymat_example_data#synthesis28> .
+
+<http://example.org/polymat_example_data#polyisobutylene42> a polymodo-ont:Polymer .
+
+<http://example.org/polymat_example_data#PtThickness26> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "Thickness" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_3nm> .
+
+<http://example.org/polymat_example_data#_2GPa> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "GPa" ;
+    polymodo-ont:hasValue 2e+00 .
+
+<http://example.org/polymat_example_data#_300microm> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "um" ;
+    polymodo-ont:hasValue 3e+02 .
+
+<http://example.org/polymat_example_data#_327C> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "degC" ;
+    polymodo-ont:hasValue 3.27e+02 .
+
+<http://example.org/polymat_example_data#_333MPa> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "MPa" ;
+    polymodo-ont:hasValue 3.33e+02 .
+
+<http://example.org/polymat_example_data#_340Barrer> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "Barrer" ;
+    polymodo-ont:hasValue 3.4e+02 .
+
+<http://example.org/polymat_example_data#_3nm> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "nm" ;
+    polymodo-ont:hasValue 3e+00 .
+
+<http://example.org/polymat_example_data#_50nm> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "nm" ;
+    polymodo-ont:hasValue 5e+01 .
+
+<http://example.org/polymat_example_data#_6.8E-10m2s> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "m2/s" ;
+    polymodo-ont:hasValue 6.8e-10 .
+
+<http://example.org/polymat_example_data#_6wtpercent> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "percent" ;
+    polymodo-ont:hasValue 6e+00 .
+
+<http://example.org/polymat_example_data#_negative100C> a polymodo-ont:Quantity ;
+    polymodo-ont:hasUnit "degC" ;
+    polymodo-ont:hasValue -1e+02 .
+
+<http://example.org/polymat_example_data#analysis30> a polymodo-ont:ScanningElectronMicroscopy .
+
+<http://example.org/polymat_example_data#analysis40> a polymodo-ont:AtomicForceMicroscopy .
+
+<http://example.org/polymat_example_data#butylRubber1> a polymodo-ont:Polymer .
+
+<http://example.org/polymat_example_data#carbonDioxideDiffusionCoefficientOfPolytetrafluoroethyleneMembrane> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "Diffusion coefficient" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_6.8E-10m2s> .
+
+<http://example.org/polymat_example_data#fabrication56> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasProduct <http://example.org/polymat_example_data#polytetrafluoroethyleneMembrane5> .
+
+<http://example.org/polymat_example_data#meanPoreDiameter168> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "Mean pore diameter" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_50nm> .
+
+<http://example.org/polymat_example_data#meltingTemperature13> a polymodo-ont:ThermalProperty ;
+    polymodo-ont:hasDescription "Melting temperature" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_327C> .
+
+<http://example.org/polymat_example_data#modulusOfElasticity41> a polymodo-ont:MechanicalProperty ;
+    polymodo-ont:hasDescription "Modulus of elasticity" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_2GPa> .
+
+<http://example.org/polymat_example_data#polymerisationTemperature8> a polymodo-ont:Temperature ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_negative100C> .
+
+<http://example.org/polymat_example_data#pressureIncreaseSetup1> a polymodo-ont:Equipment .
+
+<http://example.org/polymat_example_data#scanningElectronMicroscopeMerlin> a polymodo-ont:Equipment .
+
+<http://example.org/polymat_example_data#solubilityOfPolytetrafluoroethyleneInFluorinert> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "Solubility" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_6wtpercent> .
+
+<http://example.org/polymat_example_data#synthesis28> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasProduct <http://example.org/polymat_example_data#polytetrafluoroethylene1> .
+
+<http://example.org/polymat_example_data#synthesis32> a polymodo-ont:PhysicalProcess ;
+    polymodo-ont:hasCondition <http://example.org/polymat_example_data#polymerisationTemperature8> ;
+    polymodo-ont:hasProduct <http://example.org/polymat_example_data#butylRubber1> .
+
+<http://example.org/polymat_example_data#tensileTest1001> a polymodo-ont:CharacterizationProcess .
+
+<http://example.org/polymat_example_data#tensileTestMachine1> a polymodo-ont:Equipment .
+
+<http://example.org/polymat_example_data#thickness45> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "Thickness" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_300microm> .
+
+<http://example.org/polymat_example_data#ultimateTensileStrength33> a polymodo-ont:TensileProperty ;
+    polymodo-ont:hasDescription "Ultimate tensile strength" .
+
+<http://example.org/polymat_example_data#carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane> a polymodo-ont:Property ;
+    polymodo-ont:hasDescription "Permeability" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_340Barrer> .
+
+<http://example.org/polymat_example_data#polytetrafluoroethylene1> a polymodo-ont:Polymer ;
+    polymodo-ont:hasAbbreviation "PTFE"^^xsd:string ;
+    polymodo-ont:hasChemicalName "Poly(1,1,2,2-tetrafluoroethylene)"^^xsd:string ;
+    polymodo-ont:hasIdentifier "MHp201203$"^^xsd:string ;
+    polymodo-ont:hasProperty <http://example.org/polymat_example_data#meltingTemperature13>,
+        <http://example.org/polymat_example_data#modulusOfElasticity41>,
+        <http://example.org/polymat_example_data#solubilityOfPolytetrafluoroethyleneInFluorinert>,
+        <http://example.org/polymat_example_data#stress78>,
+        <http://example.org/polymat_example_data#ultimateTensileStrength23> .
+
+<http://example.org/polymat_example_data#stress78> a polymodo-ont:MechanicalProperty ;
+    polymodo-ont:hasDescription "Stress" .
+
+<http://example.org/polymat_example_data#ultimateTensileStrength23> a polymodo-ont:TensileProperty ;
+    polymodo-ont:hasDescription "Ultimate tensile strength" ;
+    polymodo-ont:hasQuantity <http://example.org/polymat_example_data#_333MPa> .
+
+<http://example.org/polymat_example_data#polytetrafluoroethyleneMembrane5> a polymodo-ont:Material ;
+    polymodo-ont:hasProperty <http://example.org/polymat_example_data#PtThickness26>,
+        <http://example.org/polymat_example_data#carbonDioxideDiffusionCoefficientOfPolytetrafluoroethyleneMembrane>,
+        <http://example.org/polymat_example_data#carbonDioxidePermeabilityOfPolytetrafluoroethyleneMembrane>,
+        <http://example.org/polymat_example_data#meanPoreDiameter168>,
+        <http://example.org/polymat_example_data#thickness45> .
+

@@ -1,0 +1,4 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+SELECT DISTINCT ?process ?prerequisite WHERE {
+  ?process polymodo-ont:hasPrerequisiteProcess ?prerequisite .
+}

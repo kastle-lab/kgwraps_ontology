@@ -22,13 +22,13 @@
                                                                 "Cogan Shimizu" ,
                                                                 "Jeffrey Ethier" ;
                                                 dcterms:description "An ontology for representing polymer materials research, including materials, processes, characterization, properties, and provenance."@en ;
-                                                dcterms:identifier "PENDING: registered persistent ontology URI" ;
+                                                dcterms:identifier "https://doi.org/10.5281/zenodo.25371705" ;
                                                 dcterms:issued "2026-12-10"^^xsd:date ;
                                                 dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
                                                 dcterms:modified "2026-12-10" ;
                                                 dcterms:source <https://github.com/kastle-lab/polymodo> ;
                                                 dcterms:title "PolyMoDO Ontology"@en ;
-                                                <http://purl.org/ontology/bibo/doi> "PENDING: Zenodo DOI for PolyMoDO" ;
+                                                <http://purl.org/ontology/bibo/doi> "https://doi.org/10.5281/zenodo.25371705" ;
                                                 <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> ;
                                                 <http://purl.org/vocab/vann/preferredNamespacePrefix> "polymodo-ont" ;
                                                 <http://purl.org/vocab/vann/preferredNamespaceUri> "https://kastle-lab.org/polymodo/lod/ontology#" ;

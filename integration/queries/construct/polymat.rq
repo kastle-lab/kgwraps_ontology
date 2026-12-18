@@ -1,0 +1,70 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+PREFIX pmat: <https://w3id.org/polymat/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX ro: <http://purl.obolibrary.org/obo/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX ex: <http://example.org/polymat_example_data#>
+
+CONSTRUCT {
+ ?mat a ?matClass ; polymodo-ont:hasAbbreviation ?ab ; polymodo-ont:hasChemicalName ?chemicalName ; polymodo-ont:hasIdentifier ?productId .
+ ?mat polymodo-ont:hasProperty ?prop .
+ ?prop a ?propClass ; polymodo-ont:hasDescription ?propName ; polymodo-ont:hasQuantity ?q .
+ ?q a polymodo-ont:Quantity ; polymodo-ont:hasValue ?value ; polymodo-ont:hasUnit ?unitStr .
+ ?exp a polymodo-ont:Experiment ; polymodo-ont:hasProcess ?proc ; polymodo-ont:hasMaterial ?usedMat ; polymodo-ont:hasEquipment ?equipment ; polymodo-ont:hasResultProperty ?expProp .
+ ?proc a ?procClass ; polymodo-ont:hasProduct ?product ; polymodo-ont:hasCondition ?temp .
+ ?equipment a polymodo-ont:Equipment .
+ ?temp a polymodo-ont:Temperature ; polymodo-ont:hasQuantity ?tq .
+ ?tq a polymodo-ont:Quantity ; polymodo-ont:hasValue ?tv ; polymodo-ont:hasUnit ?tu .
+}
+WHERE {
+ { VALUES (?sourceClass ?matClass) {
+     (pmat:Homopolymer polymodo-ont:Polymer) (pmat:BlockCopolymer polymodo-ont:Polymer)
+     (pmat:FlatSheetMembrane polymodo-ont:Material)
+   }
+   ?mat a ?sourceClass .
+   OPTIONAL { ?mat pmat:hasAcronym ?ab }
+   OPTIONAL { ?mat pmat:hasIUPACName ?chemicalName }
+   OPTIONAL { ?mat pmat:hasProductID ?productId }
+ }
+ UNION {
+   VALUES (?sourceProp ?propClass ?propName) {
+     (pmat:MeltingTemperature polymodo-ont:ThermalProperty "Melting temperature")
+     (om:ModulusOfElasticity polymodo-ont:MechanicalProperty "Modulus of elasticity")
+     (pmat:UltimateTensileStrength polymodo-ont:TensileProperty "Ultimate tensile strength")
+     (pmat:Stress polymodo-ont:MechanicalProperty "Stress")
+     (pmat:Solubility polymodo-ont:Property "Solubility")
+     (om:Thickness polymodo-ont:Property "Thickness")
+     (pmat:MeanPoreDiameter polymodo-ont:Property "Mean pore diameter")
+     (pmat:DiffusionCoefficient polymodo-ont:Property "Diffusion coefficient")
+     (pmat:Permeability-Diffusion polymodo-ont:Property "Permeability")
+   }
+   ?prop a ?sourceProp .
+   OPTIONAL {
+     ?prop ro:RO_0000052 ?mat .
+     ?mat a ?mtype .
+     FILTER(?mtype IN (pmat:Homopolymer,pmat:BlockCopolymer,pmat:FlatSheetMembrane))
+   }
+   OPTIONAL { ?prop om:hasValue ?q . ?q om:hasNumericalValue ?value ; om:hasUnit ?unit .
+     VALUES (?unit ?unitStr) {(om:degreeCelsius "degC") (om:gigapascal "GPa") (om:percent "percent") (om:megapascal "MPa") (om:nanometre "nm") (om:micrometre "um") (ex:metreSquarePerSecond "m2/s") (ex:Barrer "Barrer")} }
+ }
+ UNION {
+   ?exp a pmat:Experiment .
+   OPTIONAL { ?exp prov:used ?usedMat . ?usedMat a ?mtype . FILTER(?mtype IN (pmat:Homopolymer,pmat:BlockCopolymer,pmat:FlatSheetMembrane)) }
+   OPTIONAL {
+     ?exp prov:used ?proc . ?proc a ?ptype .
+     VALUES (?ptype ?procClass) {
+       (pmat:ImagingSEM polymodo-ont:ScanningElectronMicroscopy) (pmat:ImagingAFM polymodo-ont:AtomicForceMicroscopy)
+       (pmat:TensileTest polymodo-ont:CharacterizationProcess)
+       (pmat:RadicalPolymerisation polymodo-ont:PhysicalProcess) (pmat:CationicPolymerisation polymodo-ont:PhysicalProcess)
+       (pmat:FlatSheetMembraneCasting polymodo-ont:PhysicalProcess)
+     }
+     OPTIONAL { ?exp prov:generated ?product . FILTER(?procClass=polymodo-ont:PhysicalProcess) }
+     OPTIONAL {
+       ?proc ro:RO_0000057 ?temp . ?temp a om:Temperature ; om:hasValue ?tq .
+       ?tq om:hasNumericalValue ?tv ; om:hasUnit om:degreeCelsius . BIND("degC" AS ?tu)
+     }
+   }
+   OPTIONAL { ?exp prov:used ?equipment . ?equipment a ?etype . FILTER(?etype IN (pmat:ScanningElectronMicroscope,pmat:TensileTestMachine,pmat:GasPermeationPressureIncreaseMachine)) }
+   OPTIONAL { ?exp ro:RO_0002234 ?expProp . ?expProp a ?reportedType . FILTER(?reportedType IN (pmat:UltimateTensileStrength,pmat:Stress,pmat:Permeability-Diffusion)) }
+ }
+}

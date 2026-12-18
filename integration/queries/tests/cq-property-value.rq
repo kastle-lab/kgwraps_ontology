@@ -1,0 +1,7 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+SELECT DISTINCT ?material ?property ?value ?unit WHERE {
+  ?material polymodo-ont:hasProperty ?property .
+  ?property polymodo-ont:hasQuantity ?quantity .
+  ?quantity polymodo-ont:hasValue ?value .
+  OPTIONAL { ?quantity polymodo-ont:hasUnit ?unit }
+}

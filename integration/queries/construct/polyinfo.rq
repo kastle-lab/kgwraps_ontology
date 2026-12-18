@@ -1,0 +1,44 @@
+PREFIX polymodo-ont: <https://kastle-lab.org/polymodo/lod/ontology#>
+PREFIX pli: <http://dice.nims.go.jp/ontology/PoLyInfo-ont/Schema#>
+PREFIX bio: <http://dice.nims.go.jp/ontology/polymer-bio-ont/Schema#>
+PREFIX sio: <http://semanticscience.org/resource/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX prism: <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX bibo: <http://purl.org/ontology/bibo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?poly a polymodo-ont:Polymer ; polymodo-ont:hasName ?name ; polymodo-ont:hasIdentifier ?pid ; polymodo-ont:hasAbbreviation ?abbr .
+  ?data a polymodo-ont:Data ; polymodo-ont:hasDescription ?description ; polymodo-ont:hasIdentifier ?did ; polymodo-ont:hasMaterial ?participant ; polymodo-ont:hasCitation ?citation .
+  ?citation a polymodo-ont:Citation ; polymodo-ont:asAcademicReference ?article .
+  ?ref a polymodo-ont:Reference ; polymodo-ont:hasDOI ?doi ; polymodo-ont:hasTitle ?title ; polymodo-ont:hasPublicationYear ?year ; polymodo-ont:hasJournal ?journal ; polymodo-ont:hasVolume ?volume .
+  ?journal a polymodo-ont:Journal ; polymodo-ont:asString ?journalName .
+}
+WHERE {
+  {
+    ?poly a pli:Homopolymer ; rdfs:label ?label ; dct:identifier ?id .
+    BIND(STR(?label) AS ?name)
+    BIND(STR(?id) AS ?pid)
+    OPTIONAL { ?poly sio:SIO_000008 ?a . ?a a pli:Abbreviation ; sio:SIO_000300 ?ab . BIND(STR(?ab) AS ?abbr) }
+  }
+  UNION {
+    ?data a bio:BioDegradation .
+    OPTIONAL { ?data rdfs:label ?dl . BIND(STR(?dl) AS ?description) }
+    OPTIONAL { ?data dct:identifier ?di . BIND(STR(?di) AS ?did) }
+    OPTIONAL { ?data obo:RO_0000057 ?participant . ?participant a pli:Homopolymer }
+    OPTIONAL {
+      ?data dct:referecens ?article . ?article a bibo:Article .
+      BIND(IRI(CONCAT("urn:polymodo:polyinfo:citation:", SHA256(CONCAT(STR(?data), "|", STR(?article))))) AS ?citation)
+    }
+  }
+  UNION {
+    ?ref a bibo:Article .
+    OPTIONAL { ?ref prism:doi ?d . BIND(STRDT(STR(?d), xsd:anyURI) AS ?doi) }
+    OPTIONAL { ?ref dct:title ?t . BIND(STR(?t) AS ?title) }
+    OPTIONAL { ?ref prism:publicationDate ?y . FILTER(REGEX(STR(?y), "^[0-9]{4}$")) BIND(STRDT(STR(?y), xsd:gYear) AS ?year) }
+    OPTIONAL { ?ref prism:publicationName ?j . BIND(STR(?j) AS ?journalName) BIND(IRI(CONCAT("urn:polymodo:polyinfo:journal:", SHA256(?journalName))) AS ?journal) }
+    OPTIONAL { ?ref prism:volume ?v . BIND(STR(?v) AS ?volume) }
+  }
+}

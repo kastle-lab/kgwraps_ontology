@@ -25,13 +25,13 @@
         <terms:creator>Cogan Shimizu</terms:creator>
         <terms:creator>Jeffrey Ethier</terms:creator>
         <terms:description xml:lang="en">An ontology for representing polymer materials research, including materials, processes, characterization, properties, and provenance.</terms:description>
-        <terms:identifier>PENDING: registered persistent ontology URI</terms:identifier>
+        <terms:identifier>https://doi.org/10.5281/zenodo.25371705</terms:identifier>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-10</terms:issued>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <terms:modified>2026-12-10</terms:modified>
         <terms:source rdf:resource="https://github.com/kastle-lab/polymodo"/>
         <terms:title xml:lang="en">PolyMoDO Ontology</terms:title>
-        <bibo:doi>PENDING: Zenodo DOI for PolyMoDO</bibo:doi>
+        <bibo:doi>https://doi.org/10.5281/zenodo.25371705</bibo:doi>
         <bibo:status rdf:resource="http://purl.org/ontology/bibo/status/published"/>
         <vann:preferredNamespacePrefix>polymodo-ont</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://kastle-lab.org/polymodo/lod/ontology#</vann:preferredNamespaceUri>
